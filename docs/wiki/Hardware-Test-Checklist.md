@@ -2,7 +2,7 @@
 
 Everything so far was tested in emulators, and real PCs always find new ways to surprise you. This is the list I run
 on my Dell Latitude D810 and ASUS P5PE-VM with
-[v0.1-test7](https://github.com/deon81997/framelog/releases/tag/v0.1-test7). If you'd like to help, run any part of it
+[v0.1-test6](https://github.com/deon81997/framelog/releases/tag/v0.1-test6). If you'd like to help, run any part of it
 on your own machine and send me the results.
 
 Name the CSV files `game-machine.csv` (like `duke-d810.csv`) so they don't get mixed up.
@@ -34,6 +34,23 @@ Name the CSV files `game-machine.csv` (like `duke-d810.csv`) so they don't get m
 - [ ] D3D8TEST and D3D9TEST on a DirectX 8/9 card (the P5PE-VM's GeForce 6800).
 - [ ] Let FRAMELOG launch a game (`FRAMELOG game.exe`), then press Q while the game is still running. The game
       should carry on happily.
+
+## A PC with a Voodoo 1 or Voodoo2 (DOS Glide)
+
+Neither the D810 nor the P5PE-VM has a 3dfx card, so this needs a PC with a Voodoo Graphics or Voodoo2 PCI card
+(with its pass-through cable to the 2D card), MS-DOS 7.1, `HDPMI32I.EXE` (from NUKED SB-EMU's `FILES\HDPMI`) and the
+null-modem cable.
+
+- [ ] Note the card (Voodoo 1 or 2, how many MB), the 2D card, CPU and chipset.
+- [ ] Extreme Assault demo with its own DOS4GW, no HDPMI32I or FRAMELOG: does it run, and at what fps?
+- [ ] `HDPMI32I -r -x`, `FRAMELOG /COM:1`, then the same game logged with `fllog.py`. After it, `FRAMELOG /STATUS`:
+      "DLL start fixes" above 0, grBufferSwap calls equal to the frames logged, 0 lost?
+- [ ] The same with `FRAMELOG /NOGLIDE`: the game should stop with "DLL load aborted". Just confirm the message.
+- [ ] The Archimedean Dynasty demo (`DOS4GW FIGHT3 solo`) logged the same way.
+- [ ] Voodoo2 only: which `GLIDE2X.OVL` does the game use (size and date), and does it log?
+- [ ] Carmageddon (`CARM3DFX`), Tomb Raider 3Dfx or another game with Glide built in: does it log? What does the
+      "Static Glide" line in `/STATUS` say?
+- [ ] Any 3dfx glitch, hang or sound problem that only happens with FRAMELOG loaded.
 
 ## What to send back
 

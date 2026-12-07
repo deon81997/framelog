@@ -26,6 +26,11 @@ fllog.py COM3 -o run.csv --label D810
 The port can be `COM3`, `/dev/ttyUSB0`, or even a network address like `socket://127.0.0.1:4555` if your "game PC"
 is an emulator.
 
+While it records (since test9) it shows one status line that updates every second: frames so far, fps over the last
+second and since the start, the slowest recent frame and any lost frames. It also tells you when the game PC is
+connected but hasn't drawn anything yet. `--no-live` turns the line off; the CSV is the same either way. On Windows,
+`FLLOG.BAT` in the host zip does the same with a double-click.
+
 ### Labelling your runs
 
 Each CSV starts with a few `# key=value` lines describing the run. The game PC fills most of them in by itself (card,
@@ -83,16 +88,26 @@ numbers for "does it stutter?". The PNG shows every frame's time, so the hitches
 Give it several CSVs and they're compared on one graph. `--group-by gpu` pools runs per card, `--where game=Duke3D`
 filters, and `--skip 5` ignores the first five seconds (loading screens).
 
-## flreport.py: a web page per GPU
+## flreport.py: the Retro GPU Shootout
 
 ```
 flreport.py results/ -o report/
 ```
 
-Point it at a folder of CSVs and it builds a little website: one page per graphics card with numbers, a frame-time
-graph and a percentile curve for every game, a `compare.html` with all the cards side by side, and an index page.
-Graphs have hover tooltips, and the pages work offline in light or dark mode. If older CSVs lack a label, fill it
-in with `--default gpu="S3 Trio64"`.
+Point it at a folder of CSVs and it builds a little 90s-style website you can open offline:
+
+- `index.html`: a summary table per graphics card (CPU, driver, games, average fps, wins) and the list of games.
+- `game-<name>.html`: one page per game with every card and CPU it ran on: average, 1% low and 0.1% low bars,
+  the frame times of all of them on top of each other, percentile curves, a ranked table and the run notes.
+- `gpu-<name>.html`: one card's games, with its place in each game's shootout.
+- `run-<name>.html`: one run in detail: every metadata line, the stats, frame times, percentiles, a histogram
+  and the CSV itself.
+- `shootout.csv` and `shootout.json`: every run with its metadata and stats, for a spreadsheet or a script.
+
+Add `--3d` for 90s-magazine 3D charts too: 3D columns and a frame-time "waterfall" on every game page, and all
+games x all cards as 3D columns on `compare.html`. They sit next to the flat charts, which are easier to read exactly.
+
+If older CSVs lack a label, fill it in with `--default gpu="S3 Trio64"`.
 
 ## flcap.py: when the game can't be trapped
 
@@ -112,4 +127,5 @@ run over serial, `--serial run.csv` lines the two up. It needs `pip install open
 
 `flproto.py` speaks the wire format, including the run-info records, and recovers if line noise garbles a byte
 (see [[Serial Protocol]]). The tools have their own tests: `python3 -m unittest discover -s tests`. To play with the
-reports without any hardware, `python3 tests/synth.py /tmp/syn` makes some fake runs.
+reports without any hardware, `python3 tests/synth.py /tmp/syn` makes some fake runs (Voodoo 1/2/3, Radeon X300,
+GeForce 6800 look-alikes), and `tests/fixtures/86box-v3/` has real Quake II runs from 86Box.

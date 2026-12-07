@@ -30,7 +30,32 @@ You'll rarely need more than `/COM`, but here's the full list:
 | `/3DA[:ms]` | For games that never flip pages (see below). Costs some CPU, so it's off by default. |
 | `/NOVESA` | Leave VESA alone. Try this if a VESA game or UNIVBE acts up with FRAMELOG loaded. |
 | `/NOMETA` | Don't send the run info (card, resolution, CPU...). |
+| `/NOGLIDE` | Leave 3dfx Glide games alone (see "DOS Glide games" below). |
 | `/STATUS` | Show what the loaded copy has seen so far: flips, frames, lost frames, bytes sent and so on. |
+
+## DOS Glide (3dfx) games
+
+3dfx games don't flip pages the normal way, so FRAMELOG hooks Glide's buffer swap instead: every swap is a frame. It
+happens in memory while the game loads; nothing on disk is changed. It's on by default.
+
+Start things in this order:
+
+```
+C:\HDPMI\HDPMI32I.EXE -r -x
+C:\FRAMELOG\FRAMELOG /COM:1
+3DFX.BAT                         (or however the game starts)
+```
+
+- **Games that load `GLIDE2X.OVL`** (Extreme Assault, Archimedean Dynasty, Redguard) work since test8.
+- **Games with Glide built in** (Carmageddon, and in the next build Tomb Raider and Toshinden 2) work since test10.
+  FRAMELOG scans the game's files once while it loads, which takes a fraction of a second.
+- **"DLL load aborted" under HDPMI32i:** 3dfx's Glide files expect DOS/4GW and stop under HDPMI32i, even without
+  FRAMELOG. FRAMELOG fixes this as the game loads. With `/NOGLIDE` (or without FRAMELOG) run such a game with its
+  own DOS4GW instead.
+- **Check it worked:** `FRAMELOG /STATUS` shows "Glide hook" and "Static Glide" lines. The number of grBufferSwap
+  calls should equal the frames logged.
+- So far it's only tested with Voodoo Graphics (Voodoo 1) in 86Box. Voodoo2 is untested, and neither of my own test
+  machines has a 3dfx card.
 
 ## How it spots a frame
 
