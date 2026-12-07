@@ -4,7 +4,7 @@ Here's every game I've tried so far, whether FRAMELOG times it, and how to get a
 were tested in emulators (86Box with a Pentium II 450 unless it says otherwise). Real hardware is next.
 
 The full list with ready-made suite lines lives in serial-bench's
-[GAMES.md](https://github.com/deon81997/serial-bench/blob/main/docs/GAMES.md).
+GAMES.md.
 
 ## DOS games
 

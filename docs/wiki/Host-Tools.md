@@ -4,7 +4,7 @@
 
 The host is the second PC at the other end of the cable. It does everything the game PC shouldn't have to: saving
 the frames, crunching the numbers and drawing the graphs. The tools are small Python scripts from
-[serial-bench](https://github.com/deon81997/serial-bench), and a copy ships in the zip's `HOST` folder.
+serial-bench, and a copy ships in the zip's `HOST` folder.
 
 You need Python 3 and two libraries:
 
