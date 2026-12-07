@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRAMELOG for DOS ~ FRAMELOG Guide</title>
+<link rel="icon" href="../90s/vee-small.gif">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<!-- Made by docs/build_guide.py from the GitHub wiki. Edit the wiki, then run the script again. -->
+<div class="page guide">
+  <div class="guide-top">
+    <a href="../index.html" class="guide-home"><img src="../90s/vee-small.gif" width="40" alt=""> <b>FRAMELOG</b></a>
+    <span class="guide-crumbs"><a href="../index.html">Homepage</a> &raquo; <a href="Home.html">Guide</a> &raquo; FRAMELOG for DOS</span>
+    <span class="guide-links"><a href="https://github.com/deon81997/framelog/releases/latest">Latest download</a> &middot; <a href="https://github.com/deon81997/framelog/wiki/DOS-FRAMELOG">This page on GitHub</a></span>
+  </div>
+  <div class="guide-cols">
+    <nav class="guide-nav">
+      <details open class="guide-menu"><summary><b>~ Guide menu ~</b></summary>
+<p><strong>FRAMELOG</strong></p>
+<ul>
+<li><a href="Home.html">Home</a></li>
+<li><a href="Quick-Start.html">Quick Start</a></li>
+</ul>
+<p><strong>Using it</strong></p>
+<ul>
+<li><a href="DOS-FRAMELOG.html" class="here">DOS FRAMELOG</a></li>
+<li><a href="Windows-98-FRAMELOG.html">Windows 98 FRAMELOG</a></li>
+<li><a href="Host-Tools.html">Host Tools</a></li>
+</ul>
+<p><strong>Results</strong></p>
+<ul>
+<li><a href="Game-Coverage.html">Game Coverage</a></li>
+<li><a href="Measurements.html">Measurements</a></li>
+<li><a href="Hardware-Test-Checklist.html">Hardware Test Checklist</a></li>
+</ul>
+<p><strong>More</strong></p>
+<ul>
+<li><a href="Known-Issues-and-Roadmap.html">Known Issues and Roadmap</a></li>
+<li><a href="Changelog.html">Changelog</a></li>
+<li><a href="Serial-Protocol.html">Serial Protocol</a></li>
+</ul>
+<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test13">Download test13</a></strong></p>
+      </details>
+    </nav>
+    <main class="guide-body wiki">
+<p><img src="../90s/part-dos.gif" width="110" align="right" alt="DOS"></p>
+<h1 id="framelog-for-dos">FRAMELOG for DOS</h1>
+<p>FRAMELOG for DOS is a small program that stays in memory and watches the video card. Every time a game shows a new
+frame, it writes down the exact time and sends it over the serial port. It draws nothing on the screen, doesn't
+patch the game, and doesn't change any files. You load it once and then every game you start gets logged.</p>
+<h2 id="installing-it">Installing it</h2>
+<p>FRAMELOG runs inside HDPMI32i, the same DOS extender NUKED SB-EMU uses, so it goes after it in <code>AUTOEXEC.BAT</code>:</p>
+<pre><code>HDPMI32I.EXE -r -x
+C:\FRAMELOG\FRAMELOG /COM:1
+</code></pre>
+<p>With NUKED SB-EMU, put it after the SC55 line. When it loads it tells you which COM port and baud rate it uses and
+how fast it thinks your CPU is.</p>
+<h2 id="switches">Switches</h2>
+<p>You'll rarely need more than <code>/COM</code>, but here's the full list:</p>
+<div class="tablewrap"><table class="grid">
+<thead>
+<tr>
+<th>Switch</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/COM:n[,baud]</code></td>
+<td>Which COM port (1-4) and speed. Default: COM1 at 115200.</td>
+</tr>
+<tr>
+<td><code>/COM:hex[,baud]</code></td>
+<td>A COM port at an unusual address, e.g. <code>/COM:2F8</code>.</td>
+</tr>
+<tr>
+<td><code>/AUTO</code></td>
+<td>Start logging straight away instead of waiting for the host.</td>
+</tr>
+<tr>
+<td><code>/3DA[:ms]</code></td>
+<td>For games that never flip pages (see below). Costs some CPU, so it's off by default.</td>
+</tr>
+<tr>
+<td><code>/BANK</code></td>
+<td>For VESA games on older cards that copy each frame in banks instead of flipping (see below).</td>
+</tr>
+<tr>
+<td><code>/NOVESA</code></td>
+<td>Leave VESA alone. Try this if a VESA game or UNIVBE acts up with FRAMELOG loaded.</td>
+</tr>
+<tr>
+<td><code>/NOMETA</code></td>
+<td>Don't send the run info (card, resolution, CPU...).</td>
+</tr>
+<tr>
+<td><code>/NOGLIDE</code></td>
+<td>Leave 3dfx Glide games alone (see "DOS Glide games" below).</td>
+</tr>
+<tr>
+<td><code>/STATUS</code></td>
+<td>Show what the loaded copy has seen so far: flips, frames, lost frames, bytes sent, bytes from the host, VESA calls, bank switches, run info blocks and so on. It also hints when a game needs <code>/BANK</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="dos-glide-3dfx-games">DOS Glide (3dfx) games</h2>
+<p>3dfx games don't flip pages the normal way, so FRAMELOG hooks Glide's buffer swap instead: every swap is a frame. It
+happens in memory while the game loads; nothing on disk is changed. It's on by default.</p>
+<p>Start things in this order:</p>
+<pre><code>C:\HDPMI\HDPMI32I.EXE -r -x
+C:\FRAMELOG\FRAMELOG /COM:1
+3DFX.BAT                         (or however the game starts)
+</code></pre>
+<ul>
+<li><strong>Games that load <code>GLIDE2X.OVL</code></strong> (Extreme Assault, Archimedean Dynasty, Redguard) work since test8.</li>
+<li><strong>Games with Glide built in</strong> work too: Carmageddon since test10, and Tomb Raider 3Dfx and Toshinden 2 3Dfx (the
+  older Glide 2.03) since test12. When the game opens an <code>.EXE</code> or <code>.BDD</code> file, FRAMELOG scans it once for Glide's
+  buffer swap and patches it in memory only if it finds exactly one. That takes 0.2-0.3 seconds while the game loads
+  and nothing while it runs.</li>
+<li><strong>"DLL load aborted" under HDPMI32i:</strong> 3dfx's Glide files expect DOS/4GW and stop under HDPMI32i, even without
+  FRAMELOG. FRAMELOG fixes this as the game loads. With <code>/NOGLIDE</code> (or without FRAMELOG) run such a game with its
+  own DOS4GW instead.</li>
+<li><strong>Check it worked:</strong> <code>FRAMELOG /STATUS</code> shows "Glide hook" and "Static Glide" lines. The number of grBufferSwap
+  calls should equal the frames logged.</li>
+<li><strong>The "Static Glide" line</strong> shows the files scanned, how many got the hook, the last error and the scan time. The
+  last error codes:</li>
+</ul>
+<div class="tablewrap"><table class="grid">
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>No error</td>
+</tr>
+<tr>
+<td>20</td>
+<td>No Glide buffer swap in that file. That's normal for EXEs without Glide.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>More than one found (not patched)</td>
+</tr>
+<tr>
+<td>22</td>
+<td>File format not known (not patched)</td>
+</tr>
+<tr>
+<td>23</td>
+<td>A relocation sits in the bytes to patch (not patched)</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Read error (not patched)</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you see 21-24, the game wasn't hooked: please tell me which game it was. Very old Glide 2.1x builds without
+  the Pentium Pro write fence aren't covered yet.
+- So far it's only tested with Voodoo Graphics (Voodoo 1) in 86Box. Voodoo2 is untested, and neither of my own test
+  machines has a 3dfx card.</p>
+<h2 id="how-it-spots-a-frame">How it spots a frame</h2>
+<p>Most DOS games draw the next frame into a hidden page of video memory and then tell the card to show that page.
+That "show this page now" moment is what FRAMELOG times. Games do it in a few ways, and FRAMELOG catches all of them:</p>
+<ul>
+<li><strong>Plain VGA and Mode X</strong>: the game writes the new start address to the card (CRTC registers 0Ch/0Dh). This is
+  the default and covers games like Duke Nukem 3D and Rise of the Triad. Several writes within half a millisecond
+  count as one flip.</li>
+<li><strong>VESA</strong>: SVGA games ask the VESA BIOS to switch pages, either through INT 10h function 4F07h or through the
+  faster VBE 2.0 protected-mode interface. FRAMELOG hands the game a copy of the card's function table with one
+  small change: SetDisplayStart notes the time first, then runs the card's own code. That's how Duke Nukem 3D's
+  640x480 mode gets logged. This needs about 1.2 KB of DOS memory.</li>
+<li><strong>Banked VESA</strong> (<code>/BANK</code>, since test12): on older VESA cards (VBE 1.2, like the S3 Trio64 and ViRGE, Cirrus and
+  Tseng) there's no linear frame buffer, so Duke Nukem 3D at 640x480 copies each frame to the screen in 64 KB
+  banks and never flips. With <code>/BANK</code>, FRAMELOG counts a frame each time the game's bank switches wrap back to the
+  top of the screen. <code>/STATUS</code> counts bank switches, so if it shows bank switches but no frames, reboot and load
+  FRAMELOG with <code>/BANK</code>. On VBE 2.0 and newer cards (Voodoo3, ATI Mach64) the same Duke mode flips normally.</li>
+<li><strong>Games that never flip</strong> (<code>/3DA</code>): some games draw straight onto the visible screen. If they wait for the
+  vertical retrace before each frame, <code>/3DA</code> counts those waits instead. It's off by default because it slows the
+  game's own wait loops down a bit; the frame rate itself stays the same.</li>
+</ul>
+<p>A few games copy to the screen without waiting for anything (Heretic, Duke Nukem 3D in ScreenMode 2). There's
+nothing to trap there, so for those the plan is a VGA capture card plus <code>flcap.py</code> (see <a href="Host-Tools.html">Host Tools</a>).</p>
+<h2 id="run-info">Run info</h2>
+<p>When a log starts, FRAMELOG also tells the host what it's running on, so your CSV files label themselves:</p>
+<ul>
+<li><strong>gpu</strong>: the name from the card's VESA BIOS, or just "VGA" if there isn't one</li>
+<li><strong>driver</strong>: the VBE version and the card's software revision</li>
+<li><strong>res / depth / mode</strong>: the screen mode, including the odd ones like Mode X at 320x240</li>
+<li><strong>cpu</strong>: the CPU's name and the speed FRAMELOG measured</li>
+</ul>
+<p>If the game switches screen modes mid-run, a new block goes out and the CSV gets a <code># change@N=...</code> line at that
+frame. Anything you type on the host side (<code>--gpu</code>, <code>--res</code>, a suite file) wins over what the game PC reports.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>It works with <strong>protected-mode games</strong> (DOS4GW, DJGPP, PMODE/W and friends). Real-mode games aren't logged yet;
+  a <code>/RM</code> switch is in the works.</li>
+<li>Start and stop happen at the game's <strong>next</strong> frame, because that's when FRAMELOG looks at the serial port.</li>
+<li>Don't share the COM port with SBEMU's <code>/DBG</code> or with serial MIDI.</li>
+</ul>
+<h2 id="does-it-slow-the-game-down">Does it slow the game down?</h2>
+<p>Barely. On a Pentium II 450 page-flip logging costs about <strong>0.35%</strong> of the CPU at 70 fps. VESA flips and the run
+info cost nothing I could measure. SB-EMU and the SC-55 emulation run exactly as before; FRAMELOG doesn't touch the
+timer or the keyboard.</p>
+<h2 id="the-flip-test-program">The FLIP test program</h2>
+<p><code>FLIP.EXE</code> is a tiny fake game for checking your setup:</p>
+<pre><code>FLIP seconds fps [long] [M] [B] [K]
+</code></pre>
+<p>It flips the screen at a steady rate, and every <em>long</em>-th frame (default every 10th) takes twice as long, so you can
+see that FRAMELOG catches the hiccups too. <code>M</code> plays some MIDI on the MPU-401 at the same time, and <code>B</code> uses VESA
+flips at 640x480 instead, and <code>K</code> draws in banks like Duke Nukem 3D on a VBE 1.2 card (for testing <code>/BANK</code>).</p>
+      <div class="top"><a href="#">^ back to top ^</a></div>
+    </main>
+  </div>
+  <footer class="guide-footer">
+<p>Something wrong, missing or confusing? <a href="https://github.com/deon81997/framelog/issues">Open an issue</a>. Wiki sources live in <code>docs/wiki/</code> in the repo.</p>
+  </footer>
+</div>
+<script>
+// Phones: start with the guide menu folded so the page text comes first.
+if (window.matchMedia && matchMedia("(max-width: 760px)").matches) {
+  var m = document.querySelector(".guide-menu"); if (m) m.open = false;
+}
+</script>
+</body>
+</html>

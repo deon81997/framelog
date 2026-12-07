@@ -16,6 +16,8 @@
   <div><b>A note from the webmaster</b> The code, the docs and all the art on this page were made by <b>Claude</b>, an AI by <a href="https://www.anthropic.com/">Anthropic</a>, working with me: I pick what to build and test every build on my real PCs, Claude writes it and checks it in emulators first. Sister site: <a href="https://deon81997.github.io/NUKED-SBEMU/">NUKED SB-EMU</a> (a Roland SC-55 for your DOS games). FRAMELOG runs right next to it.</div>
 </div>
 
+<p class="center" style="margin:10px 0"><img src="90s/nav-start.gif" width="88" alt=""> <b><a href="guide/Home.html">~ Read the GUIDE ~</a></b> <small>(quick start, every switch, game coverage, troubleshooting)</small></p>
+
 <div class="hero">
   <div class="side">
     <img src="90s/part-glide.gif" width="110" alt="Glide">
@@ -73,6 +75,26 @@
   <img src="90s/bar.gif" width="600" alt="">
 </div>
 
+<!-- guide:start (made by build_guide.py) -->
+<section id="guide">
+<h2><img src="90s/star.gif" alt="*"> The Guide <img src="90s/star.gif" alt="*"></h2>
+<p>Everything from the wiki, right here: install steps, every switch, troubleshooting and more. Start at <a href="guide/Home.html"><b>the guide's front page</b></a> or jump straight in:</p>
+  <ul class="guide-toc">
+    <li><a href="guide/Home.html">Home</a></li>
+    <li><a href="guide/Quick-Start.html">Quick Start</a></li>
+    <li><a href="guide/DOS-FRAMELOG.html">DOS FRAMELOG</a></li>
+    <li><a href="guide/Windows-98-FRAMELOG.html">Windows 98 FRAMELOG</a></li>
+    <li><a href="guide/Host-Tools.html">Host Tools</a></li>
+    <li><a href="guide/Game-Coverage.html">Game Coverage</a></li>
+    <li><a href="guide/Measurements.html">Measurements</a></li>
+    <li><a href="guide/Hardware-Test-Checklist.html">Hardware Test Checklist</a></li>
+    <li><a href="guide/Known-Issues-and-Roadmap.html">Known Issues and Roadmap</a></li>
+    <li><a href="guide/Changelog.html">Changelog</a></li>
+    <li><a href="guide/Serial-Protocol.html">Serial Protocol</a></li>
+  </ul>
+</section>
+<!-- guide:end -->
+
 <section id="news" class="news">
 <h2><img src="90s/star.gif" alt="*"> What's New <img src="90s/star.gif" alt="*"></h2>
 
@@ -88,7 +110,7 @@
 
 <p><span class="new">NEW</span> <span class="date">11/18/2026: test8.</span> <b>DOS Glide games on a 3dfx Voodoo.</b> FRAMELOG now times DOS games that use 3dfx's GLIDE2X.OVL: every buffer swap is a frame. It also fixes the OVL's start code, which stops with "DLL load aborted" under HDPMI32i even without FRAMELOG. Tested on a Voodoo Graphics in 86Box: Extreme Assault and Archimedean Dynasty log every frame with 0 lost. Cost: under 0.1%.</p>
 
-<p><span class="new">NEW</span> <span class="date">11/18/2026: test7.</span> <b>Tested on three 3dfx cards.</b> Quake II (3dfx MiniGL, OpenGL ICD, software), Unreal Tournament (Glide), Expendable, Incoming and 3DMark99 on a Voodoo Graphics, a Voodoo2 and a Voodoo3: FRAMELOG matches the games' own numbers to within 0.1% (about 1% for Expendable, which times in whole seconds). Details on the <a href="https://github.com/deon81997/framelog/wiki/Game-Coverage">Game Coverage</a> page.</p>
+<p><span class="new">NEW</span> <span class="date">11/18/2026: test7.</span> <b>Tested on three 3dfx cards.</b> Quake II (3dfx MiniGL, OpenGL ICD, software), Unreal Tournament (Glide), Expendable, Incoming and 3DMark99 on a Voodoo Graphics, a Voodoo2 and a Voodoo3: FRAMELOG matches the games' own numbers to within 0.1% (about 1% for Expendable, which times in whole seconds). Details on the <a href="guide/Game-Coverage.html">Game Coverage</a> page.</p>
 <div class="top"><a href="#top"><img src="90s/star.gif" width="20" alt=""> back to top</a></div>
 </section>
 
@@ -160,7 +182,7 @@ C:\&gt; FRAMELOG C:\GAMES\QUAKE2\QUAKE2.EXE +timedemo 1
 host&gt; python3 fllog.py COM3 -o run.csv        play, then Ctrl+C
 host&gt; python3 flstats.py run.csv --png run.png
 host&gt; python3 fllog.py COM3 --suite suite.ini --report report/</pre>
-<p>Every switch, explained: the <b><a href="https://github.com/deon81997/framelog/wiki">wiki</a></b>. The same in the zip: <code>FRAMELOG\FRAMELOG.TXT</code> (DOS) and <code>WIN98\FRAMEL98.TXT</code> (Windows 98), each with a hardware test checklist.</p>
+<p>Every switch, explained: the <b><a href="guide/Home.html">wiki</a></b>. The same in the zip: <code>FRAMELOG\FRAMELOG.TXT</code> (DOS) and <code>WIN98\FRAMEL98.TXT</code> (Windows 98), each with a hardware test checklist.</p>
 <div class="top"><a href="#top">back to top</a></div>
 </section>
 
@@ -228,7 +250,7 @@ host&gt; python3 fllog.py COM3 --suite suite.ini --report report/</pre>
   <h3>~ Retro GPU WebRing ~</h3>
   <p class="webring">[ <a href="https://deon81997.github.io/NUKED-SBEMU/">NUKED SB-EMU</a> |
   <a href="https://deon81997.github.io/NUKED-SBEMU-AWE/">NUKED SB-EMU AWE32</a> |
-  <a href="https://github.com/deon81997/framelog/wiki">FRAMELOG wiki</a> |
+  <a href="guide/Home.html">FRAMELOG wiki</a> |
   <a href="https://86box.net/">86Box</a> |
   <a href="https://github.com/crazii/SBEMU">SBEMU</a> ]</p>
   <p class="buttons88">

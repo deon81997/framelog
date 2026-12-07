@@ -4,57 +4,70 @@ Here's every game I've tried so far, whether FRAMELOG times it, and how to get a
 were tested in emulators (86Box with a Pentium II 450 unless it says otherwise). Real hardware is next.
 
 The full list with ready-made suite lines lives in serial-bench's
-[GAMES.md](https://github.com/deon81997/serial-bench/blob/main/docs/GAMES.md).
+GAMES.md.
 
 ## DOS games
 
 | Game | How it draws | Works? | How to benchmark it |
 |---|---|---|---|
 | Duke Nukem 3D 1.3D | ScreenMode 0, 320x200 page flips | ✅ Yes: 2508 frames, none lost | Attract demo. In DUKE3D.CFG: `ScreenMode = 0`, Sound Blaster on IRQ 7 |
-| Duke Nukem 3D 1.3D | ScreenMode 1, 640x480 VESA | ✅ Yes: about 18 fps on 86Box's Voodoo3 | Attract demo, `ScreenMode = 1` |
+| Duke Nukem 3D 1.3D | ScreenMode 1, 640x480 VESA | ✅ Yes: flips on VBE 2.0 and newer cards (about 18 fps on 86Box's Voodoo3); on VBE 1.2 cards it copies in banks, so load FRAMELOG with `/BANK` (test12) | Attract demo, `ScreenMode = 1` |
 | Duke Nukem 3D 1.3D | ScreenMode 2, buffered | ❌ Not with a trap: never flips | Needs a capture card |
 | Rise of the Triad 1.3 | Mode X page flips | ⚠️ Mostly: about 30 fps, with regular ~65 ms hitches I can't explain yet | Attract demo. Run SNDSETUP first (8-bit sound effects) |
 | Heretic 1.2 | Copies to the screen | ❌ Not with a trap | Needs a capture card |
 | Doom | Page flips | ❔ Should work, not tried yet | `DOOM -timedemo demo3` |
 
+## DOS Glide (3dfx) games
+
+Tested on 86Box's Voodoo Graphics (Voodoo 1) with HDPMI32i. See [[DOS FRAMELOG]] for how to start them.
+
+| Game | Glide | Works? | How to benchmark it |
+|---|---|---|---|
+| Extreme Assault 1.1.1 demo | GLIDE2X.OVL | ✅ Yes: every swap logged, none lost, about 29.5 fps in a mission | `3DFX.BAT` |
+| Archimedean Dynasty demo | GLIDE2X.OVL | ✅ Yes: every swap logged, none lost, 95-148 fps | `DOS4GW FIGHT3 solo` |
+| Redguard demo | GLIDE2X.OVL (borrowed from Archimedean Dynasty) | ✅ Yes: 1275 of 1275 swaps, about 29 fps | `RGFX.EXE` |
+| Carmageddon Splat Pack demo | Built in (test10) | ✅ Yes: 6887 of 6887 swaps, race 41-52 fps | `CARM3DFX.EXE` |
+| Tomb Raider 3Dfx demo | Built in, Glide 2.03 (test12) | ✅ Yes: 2156 of 2156 swaps, about 30 fps | `TOMB.EXE` |
+| Battle Arena Toshinden 2 3Dfx demo | Built in, Glide 2.03 (test12) | ✅ Yes: 1761 of 1761 swaps, fights about 51 fps | `TSD -fx` |
+| Screamer 2 demo | None (software only) | ➖ Nothing to hook | — |
+
+## Video cards (test12)
+
+All on 86Box with a Pentium II 450. In DOS, `FLIP 20 70` and the VESA version `FLIP 20 70 10 B` logged every flip
+with none lost at 70.00 fps on every card, Duke Nukem 3D in ScreenMode 0 lost nothing, and each CSV named the card
+from its own VESA BIOS.
+
+| Card | VESA | Duke 3D 640x480 (ScreenMode 1) |
+|---|---|---|
+| Cirrus GD5446 | VBE 1.2 | copies in banks: logs with `/BANK`, none lost |
+| S3 Trio64 | VBE 1.2 | copies in banks: logs with `/BANK`, none lost |
+| S3 ViRGE/DX | VBE 1.2 | copies in banks: logs with `/BANK`, none lost |
+| Tseng ET4000/W32p | VBE 1.2 | copies in banks: logs with `/BANK`, none lost |
+| Matrox Mystique | VBE 2.0 | Duke stops at its title screen in 86Box, with or without FRAMELOG (an emulator problem) |
+| ATI Mach64 | VBE 2.0 | flips, none lost |
+| 3dfx Voodoo3 3000 | VBE 3.0 | flips, none lost |
+
+In Windows 98 (Windows' own drivers, and 3dfx's driver for the Voodoo3) the test programs logged exactly what they drew: DDTEST 599
+of 600 frames, D3DTEST 299 of 300 on the ViRGE, Mystique and Voodoo3, and GLTEST 299 of 300 on the Voodoo3's OpenGL
+driver, which is the expected N-1. And Quake II's software timedemo stayed within 0.3% of its own fps on every card.
+86Box has no nVidia Riva/TNT, ATI Rage or Tseng ET6000, so those need real cards. FRAMELOG reads any card's VESA
+names the same way. Want to run the same tests on your own card? See [[Quick Start]] (test13 does it without typing).
+
 ## Windows 98 games
 
-Tested on three 3dfx cards in 86Box: Voodoo Graphics (4 MB, driver 3.01.00) and Voodoo2 (12 MB, 3.02.02) as add-on
-cards next to a Cirrus 5446, and a Voodoo3 3000 (1.02.18). "Within" = FRAMELOG's frames per second over the same
-stretch the game times, against the game's own number, in the same run.
+Tested with a Voodoo3 3000 and the 3dfx 1.02.18 driver, and since test7 also with Voodoo Graphics, Voodoo2 and
+Voodoo Banshee.
 
-| Game | API | Voodoo Graphics | Voodoo2 | Voodoo3 | How to benchmark it |
-|---|---|---|---|---|---|
-| Quake II 3.14 demo | 3dfx MiniGL (`3dfxgl`) | ✅ 42.7 fps, within 0.1% | ✅ 41.4 fps, within 0.1% | ✅ 52.0 fps, within 0.1% | Timedemo below + `+set gl_driver 3dfxgl` |
-| Quake II 3.14 demo | 3dfx OpenGL ICD | ✅ 39.7 fps, within 0.1% | ✅ 40.6 fps, within 0.1% | ✅ 56.9 fps, within 0.1% | `+set gl_driver 3dfxogl` (Voodoo Graphics), `3dfxvgl` (Voodoo2), `opengl32` (Voodoo3) |
-| Quake II 3.14 demo | Software, 640x480 | (Cirrus) ✅ 24.5 fps, within 0.3% | (same) | ✅ 39.9 fps, same as the game | `+set vid_ref soft +set sw_mode 3` |
-| Unreal Tournament demo 338 | Glide | ✅ within 0.1%* | ✅ within 0.1%* | ✅ 72.5 fps, exact | See below |
-| Expendable demo | Direct3D | ✅ within 1.3% | ✅ within 0.9% | ✅ within 1.1% | `go.exe -timedemo` (press Enter on its box), result in `timedemo.txt` |
-| Incoming demo | Direct3D | ❔ not run | ✅ 41.82 fps, exact | ❌ 86Box shows garbage and hangs, also without FRAMELOG | `gameindex.exe -secondary -nosound` (Voodoo1/2), result in `fps.txt` |
-| Forsaken demo | Direct3D | ❔ not run | ❔ not run | ✅ within 0.5% | Play Demo, biodome.dmo |
-| 3DMark99 Max | Direct3D 6 | ❔ not run | ✅ runs to the end (3498 3DMarks), all frames logged | ❌ crashes 86Box, also without FRAMELOG | Run with the defaults; also fine on a Voodoo Banshee (4180) |
-
-\* Unreal Tournament's own timedemo number is 10% too high in Hardcore mode (the default): it divides the time by
-the game speed 1.1. With `bHardCoreMode=False` in `UnrealTournament.ini` it matches FRAMELOG exactly; with Hardcore on,
-divide its number by 1.1.
-
-Notes:
-
-- On the Voodoo Graphics, Expendable hangs with a black screen after writing its `timedemo.txt` (also without
-  FRAMELOG), so run it last.
-- Expendable and Incoming on a Voodoo Graphics / Voodoo2 need the 3dfx card picked: `DisplayDriver [1]` in
-  Expendable's `config.txt`, `-secondary` for Incoming.
-- 3DMark99 on an add-on card draws its title screens on the desktop card first. FRAMELOG now notices when the game
-  starts page-flipping on the 3dfx card and updates the run info (new in test7).
-- In 86Box the same game can run 5-15% faster or slower from one boot to the next, with or without FRAMELOG, so
-  "with" vs "without" numbers from the emulator only show there's no big slowdown. The real cost check is on the
-  [[Measurements]] page.
-
-## Unreal Tournament demo: a timedemo by hand
-
-The demo has no flyby, so time a fixed stretch: start `UnrealTournament.exe DM-TurbineDEMO.unr -nosound`, press Tab
-and type `timedemo 1`, wait a minute, then Tab `timedemo 0`. The game writes
-`N frames rendered in S seconds. X FPS average.` to `System\UnrealTournament.log`.
+| Game | API | Works? | How to benchmark it |
+|---|---|---|---|
+| Quake II 3.14 demo | OpenGL | ✅ Yes: within 1% of the game's own number | Timedemo, see below |
+| Quake II 3.14 demo | Software renderer, 640x480 | ✅ Yes (new in test6): 39.9 fps, same as the game | Timedemo + `+set vid_ref soft +set sw_mode 3` |
+| Forsaken demo | Direct3D | ✅ Yes: within 0.5% | Play Demo, biodome.dmo |
+| Quake II 3.14 demo | MiniGL / OpenGL on Voodoo 1, 2 and 3 (test7) | ✅ Yes: within 0.1 fps of the game everywhere | Timedemo |
+| Incoming | Direct3D on Voodoo2 | ✅ Yes: 41.82 fps, same as the game | Its own benchmark |
+| Unreal Tournament demo | Glide on Voodoo3 | ✅ Yes: 72.51 fps, same as the game | TimeDemo with Hardcore off (with Hardcore on, UT's own number is 1.1x too high) |
+| Expendable demo | Direct3D | ✅ Yes: about 1% off (the game's timer only counts whole seconds) | Timedemo |
+| 3DMark99 Max | Direct3D 6 | ⚠️ Runs to the end on Voodoo2 and Banshee in 86Box; crashes only on 86Box's Voodoo3 | Real hardware for per-test fps |
 
 The test programs in `WIN98\TEST` (DirectDraw, Direct3D 6/8/9, OpenGL, Glide 2) all log exactly what they draw.
 

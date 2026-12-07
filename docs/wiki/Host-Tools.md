@@ -4,7 +4,7 @@
 
 The host is the second PC at the other end of the cable. It does everything the game PC shouldn't have to: saving
 the frames, crunching the numbers and drawing the graphs. The tools are small Python scripts from
-[serial-bench](https://github.com/deon81997/serial-bench), and a copy ships in the zip's `HOST` folder.
+serial-bench, and a copy ships in the zip's `HOST` folder.
 
 You need Python 3 and two libraries:
 
@@ -25,6 +25,36 @@ fllog.py COM3 -o run.csv --label D810
 
 The port can be `COM3`, `/dev/ttyUSB0`, or even a network address like `socket://127.0.0.1:4555` if your "game PC"
 is an emulator.
+
+While it records (since test9) it shows one status line that updates every second: frames so far, fps over the last
+second and since the start, the slowest recent frame and any lost frames. It also tells you when the game PC is
+connected but hasn't drawn anything yet. `--no-live` turns the line off; the CSV is the same either way. On Windows,
+`FLLOG.BAT` in the host zip does the same with a double-click, and `REPORT.BAT` builds the report pages.
+
+### When nothing arrives (since test11)
+
+`fllog.py` tells you plainly what's wrong with the link instead of leaving you with an empty CSV:
+
+| It says | What it means |
+|---|---|
+| **PORT BUSY** | Another program has the COM port open (a terminal, a second logger). Close it. |
+| **NO SUCH PORT** | That port doesn't exist; it lists the ones that do. |
+| **NO BYTES AT ALL from the game PC** | Not one byte came over the cable: check the cable, the game PC's BIOS or the dock. It's not the game. The empty CSV is deleted. |
+| Bytes came but no FRAMELOG frame | The two ends use different baud rates. |
+
+If no byte arrives for 15 seconds while it waits, it says so on the live line too. `FLLOG.BAT` reacts to each of these
+(exit codes 2, 3 and 1).
+
+To test the cable on its own, double-click **`LINKTEST.BAT`** (or run `fllog.py COM3 --raw --baud 9600`): it prints
+every byte it receives. Then on the game PC, in plain DOS, type `MODE COM1:9600,N,8,1` and `ECHO HELLO > COM1`. HELLO
+on the host means the cable and both ports work. `HOST.TXT` in the zip has the whole "No bytes" checklist, and
+[[Quick Start]] has the short version.
+
+### The video-card test (since test13)
+
+`CARDS.BAT` drives the card test from the host: you give it the port and the PC's name once, then pick a part (1-3
+for DOS, 4 for Windows 98). Each step on the retro PC is logged to its own CSV in `results\<PC name>\`. The steps
+are on [[Quick Start]].
 
 ### Labelling your runs
 
@@ -83,16 +113,26 @@ numbers for "does it stutter?". The PNG shows every frame's time, so the hitches
 Give it several CSVs and they're compared on one graph. `--group-by gpu` pools runs per card, `--where game=Duke3D`
 filters, and `--skip 5` ignores the first five seconds (loading screens).
 
-## flreport.py: a web page per GPU
+## flreport.py: the Retro GPU Shootout
 
 ```
 flreport.py results/ -o report/
 ```
 
-Point it at a folder of CSVs and it builds a little website: one page per graphics card with numbers, a frame-time
-graph and a percentile curve for every game, a `compare.html` with all the cards side by side, and an index page.
-Graphs have hover tooltips, and the pages work offline in light or dark mode. If older CSVs lack a label, fill it
-in with `--default gpu="S3 Trio64"`.
+Point it at a folder of CSVs and it builds a little 90s-style website you can open offline:
+
+- `index.html`: a summary table per graphics card (CPU, driver, games, average fps, wins) and the list of games.
+- `game-<name>.html`: one page per game with every card and CPU it ran on: average, 1% low and 0.1% low bars,
+  the frame times of all of them on top of each other, percentile curves, a ranked table and the run notes.
+- `gpu-<name>.html`: one card's games, with its place in each game's shootout.
+- `run-<name>.html`: one run in detail: every metadata line, the stats, frame times, percentiles, a histogram
+  and the CSV itself.
+- `shootout.csv` and `shootout.json`: every run with its metadata and stats, for a spreadsheet or a script.
+
+Add `--3d` for 90s-magazine 3D charts too: 3D columns and a frame-time "waterfall" on every game page, and all
+games x all cards as 3D columns on `compare.html`. They sit next to the flat charts, which are easier to read exactly.
+
+If older CSVs lack a label, fill it in with `--default gpu="S3 Trio64"`.
 
 ## flcap.py: when the game can't be trapped
 
@@ -112,4 +152,5 @@ run over serial, `--serial run.csv` lines the two up. It needs `pip install open
 
 `flproto.py` speaks the wire format, including the run-info records, and recovers if line noise garbles a byte
 (see [[Serial Protocol]]). The tools have their own tests: `python3 -m unittest discover -s tests`. To play with the
-reports without any hardware, `python3 tests/synth.py /tmp/syn` makes some fake runs.
+reports without any hardware, `python3 tests/synth.py /tmp/syn` makes some fake runs (Voodoo 1/2/3, Radeon X300,
+GeForce 6800 look-alikes), and `tests/fixtures/86box-v3/` has real Quake II runs from 86Box.

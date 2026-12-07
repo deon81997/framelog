@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Start ~ FRAMELOG Guide</title>
+<link rel="icon" href="../90s/vee-small.gif">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<!-- Made by docs/build_guide.py from the GitHub wiki. Edit the wiki, then run the script again. -->
+<div class="page guide">
+  <div class="guide-top">
+    <a href="../index.html" class="guide-home"><img src="../90s/vee-small.gif" width="40" alt=""> <b>FRAMELOG</b></a>
+    <span class="guide-crumbs"><a href="../index.html">Homepage</a> &raquo; <a href="Home.html">Guide</a> &raquo; Quick Start</span>
+    <span class="guide-links"><a href="https://github.com/deon81997/framelog/releases/latest">Latest download</a> &middot; <a href="https://github.com/deon81997/framelog/wiki/Quick-Start">This page on GitHub</a></span>
+  </div>
+  <div class="guide-cols">
+    <nav class="guide-nav">
+      <details open class="guide-menu"><summary><b>~ Guide menu ~</b></summary>
+<p><strong>FRAMELOG</strong></p>
+<ul>
+<li><a href="Home.html">Home</a></li>
+<li><a href="Quick-Start.html" class="here">Quick Start</a></li>
+</ul>
+<p><strong>Using it</strong></p>
+<ul>
+<li><a href="DOS-FRAMELOG.html">DOS FRAMELOG</a></li>
+<li><a href="Windows-98-FRAMELOG.html">Windows 98 FRAMELOG</a></li>
+<li><a href="Host-Tools.html">Host Tools</a></li>
+</ul>
+<p><strong>Results</strong></p>
+<ul>
+<li><a href="Game-Coverage.html">Game Coverage</a></li>
+<li><a href="Measurements.html">Measurements</a></li>
+<li><a href="Hardware-Test-Checklist.html">Hardware Test Checklist</a></li>
+</ul>
+<p><strong>More</strong></p>
+<ul>
+<li><a href="Known-Issues-and-Roadmap.html">Known Issues and Roadmap</a></li>
+<li><a href="Changelog.html">Changelog</a></li>
+<li><a href="Serial-Protocol.html">Serial Protocol</a></li>
+</ul>
+<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test13">Download test13</a></strong></p>
+      </details>
+    </nav>
+    <main class="guide-body wiki">
+<h1 id="quick-start">Quick Start</h1>
+<p>This gets you from zero to your first frame-time graph. You need two PCs, one cable and about five minutes.</p>
+<p><img src="../90s/cable.gif" width="300" align="right" alt="Game PC and host PC joined by a null-modem cable"></p>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li><strong>The game PC</strong>: your retro machine, running DOS or Windows 98, with a COM port.</li>
+<li><strong>The host PC</strong>: anything that runs Python 3 (Windows or Linux), with a COM port or a cheap USB-serial adapter.</li>
+<li><strong>A null-modem cable.</strong> This is the one gotcha. A normal "straight" serial cable won't work; the send and receive
+  wires have to be crossed. If nothing arrives on the host, check the cable first.</li>
+<li><strong>The zip</strong>: <a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test13">FRAMELOG-0.1-test13.zip</a>. It has a
+  <code>FRAMELOG</code> folder (DOS), a <code>WIN98</code> folder and a <code>HOST</code> folder. The modern PC only needs the smaller
+  <a href="https://github.com/deon81997/framelog/releases/download/v0.1-test13/FRAMELOG-HOST-0.1-test13.zip">FRAMELOG-HOST-0.1-test13.zip</a>
+  from the same page.</li>
+</ul>
+<p><br clear="right"></p>
+<h2 id="the-double-click-way-windows-host">The double-click way (Windows host)</h2>
+<p>If your host PC runs Windows, you don't have to type commands at all:</p>
+<ul>
+<li><strong><code>FLLOG.BAT</code></strong>: double-click it, pick the serial port and a name for the run, then start the game on the game PC.
+  Press Ctrl+C when it's done. The run is saved as <code>NAME.csv</code> with its stats. The first time, it installs the two
+  Python libraries it needs by itself.</li>
+<li><strong><code>REPORT.BAT</code></strong>: builds the HTML report (the Retro GPU Shootout) from all the CSVs in the folder and opens it.</li>
+<li><strong><code>LINKTEST.BAT</code></strong>: checks the cable on its own, without FRAMELOG. Handy when nothing arrives (see "Nothing
+  arrives?" below).</li>
+</ul>
+<h3 id="testing-your-own-video-card-test13">Testing your own video card (test13)</h3>
+<p>The card test runs every check from my emulator tests on your own PC, and you never type a command on either side:</p>
+<ol>
+<li>On the host, double-click <strong><code>CARDS.BAT</code></strong>. Give it the serial port and a name for the PC once, then pick a part.</li>
+<li>On the game PC, in MS-DOS mode: <code>CD \FRAMELOG</code>, then <strong><code>CARDS1</code></strong> (part 1). Reboot and run <strong><code>CARDS2</code></strong> (part 2).
+   Run <strong><code>CARDS3</code></strong> only if CARDS2 tells you to (that's for older cards that draw in banks).</li>
+<li>In Windows 98: pick part 4 on the host, then double-click <strong><code>WIN98\CARDS98.BAT</code></strong>.</li>
+</ol>
+<p>Each step waits for a key press on the retro PC. When Duke Nukem 3D is running, press Esc, Q, Y after about a minute.
+Duke's screen mode is set for you and put back afterwards. The CSVs end up in <code>results\&lt;PC name&gt;\</code> on the host, and
+the retro PC's files in <code>C:\FLRES</code>. Send me both folders.</p>
+<p>The batch files look for <code>HDPMI32I.EXE</code> in the FRAMELOG folder, <code>C:\HDPMI</code>, <code>C:\SC55</code> or <code>C:\NUKEDSB</code>, and for Duke
+Nukem 3D in <code>C:\DUKE3D</code> (or <code>CARDS1 D:\GAMES\DUKE3D</code>). CARDS98 looks for Quake II in <code>C:\QUAKE2</code>.</p>
+<p>The rest of this page is the same thing by hand, which works on Linux too.</p>
+<h2 id="step-1-set-up-the-host">Step 1: set up the host</h2>
+<p>Install Python 3, then the two libraries the tools need:</p>
+<pre><code>pip install pyserial matplotlib
+</code></pre>
+<p>Copy the <code>HOST</code> folder over and start the logger. It's fine to start it before the game; it just waits.</p>
+<pre><code>py fllog.py COM3 -o run.csv --label D810
+</code></pre>
+<p>On Linux that's <code>python3 fllog.py /dev/ttyUSB0 -o run.csv --label D810</code>. On Windows there's also a shortcut,
+<code>LOG.BAT COM3 run.csv D810</code>.</p>
+<h2 id="step-2a-a-dos-game-pc">Step 2a: a DOS game PC</h2>
+<p>Copy <code>FRAMELOG.EXE</code> to something like <code>C:\FRAMELOG</code>, and add this to <code>AUTOEXEC.BAT</code>:</p>
+<pre><code>C:\FRAMELOG\FRAMELOG /COM:1
+</code></pre>
+<p>It has to come <strong>after</strong> the <code>HDPMI32I.EXE -r -x</code> line (or after the SC55 line if you use NUKED SB-EMU), because
+FRAMELOG lives inside HDPMI32i. Reboot and you should see it print its COM port, baud rate and CPU speed.</p>
+<p>Want to try it before a real game? Run <code>FLIP 20 70</code>. It flips the screen 70 times a second for 20 seconds, so your
+log should show a nice flat line at 70 fps.</p>
+<h2 id="step-2b-a-windows-98-game-pc">Step 2b: a Windows 98 game PC</h2>
+<p>Copy <code>FRAMELOG.EXE</code> and <code>FLHOOK.DLL</code> into one folder. Then you have two choices:</p>
+<ul>
+<li>Run <code>FRAMELOG /COM:1</code>, then start your games the usual way. Every game that draws something gets logged in
+  turn.</li>
+<li>Or let FRAMELOG launch one game for you:</li>
+</ul>
+<p><code>FRAMELOG /COM:1 C:\QUAKE2\QUAKE2.EXE +timedemo 1 +demomap q2demo1.dm2</code></p>
+<p>When you're done, quit FRAMELOG with <strong>Q</strong>, <strong>Esc</strong> or <strong>Ctrl+C</strong> (or <code>FRAMELOG /STOP</code> from a batch file).
+Please always quit it before you shut down; it puts Windows' DirectDraw tables back the way it found them.</p>
+<p>To check the setup, <code>WIN98\TEST\DDTEST 600 30</code> should give you 599 frames at 33.3 ms each.</p>
+<h2 id="step-3-look-at-the-results">Step 3: look at the results</h2>
+<p>Press Ctrl+C on the host when the run is over, then:</p>
+<pre><code>py flstats.py run.csv --png run.png
+</code></pre>
+<p>You get average fps, the 1% and 0.1% lows (the numbers that tell you about stutter), and a frame-time graph. Give it
+several CSVs and it compares them. For a whole folder of runs there's an HTML report too:</p>
+<pre><code>py flreport.py results/ -o report/
+</code></pre>
+<p>All of that is explained on <strong><a href="Host-Tools.html">Host Tools</a></strong>.</p>
+<h2 id="nothing-arrives">Nothing arrives?</h2>
+<p>If <code>fllog.py</code> (or <code>FLLOG.BAT</code>) says <strong>NO BYTES AT ALL from the game PC</strong>, not one byte crossed the cable, so the
+problem is the link, not the game. Check in this order:</p>
+<ol>
+<li><strong>The port on the host.</strong> "PORT BUSY" means another program has it open (a terminal, a second logger), so close
+   that. "NO SUCH PORT" lists the ports that do exist.</li>
+<li><strong>The cable.</strong> It has to be a null-modem cable. A straight cable plus a null-modem adapter works too.</li>
+<li><strong>The game PC's COM port.</strong> It must be enabled in the BIOS (COM1 = 3F8). On a Dell D810 the serial port is on
+   the dock: dock it before you power on. FRAMELOG says "no UART at 3F8" when there's no port there.</li>
+<li><strong>A two-minute test without FRAMELOG.</strong> Double-click <code>LINKTEST.BAT</code> on the host, then on the game PC, in plain DOS:</li>
+</ol>
+<p><code>MODE COM1:9600,N,8,1
+   ECHO HELLO &gt; COM1</code></p>
+<p>HELLO on the host means the cable and both ports work. Nothing means the cable, the BIOS or the dock. Try
+   <code>COM2</code> in case the dock's port is COM2, and then use <code>FRAMELOG /COM:2</code>.</p>
+<p>If bytes arrive but no frames, the two ends are at different speeds: use the same baud on both
+(<code>FRAMELOG /COM:1,115200</code> and <code>fllog.py --baud 115200</code>, the default). There's more in <code>HOST.TXT</code> in the zip.</p>
+      <div class="top"><a href="#">^ back to top ^</a></div>
+    </main>
+  </div>
+  <footer class="guide-footer">
+<p>Something wrong, missing or confusing? <a href="https://github.com/deon81997/framelog/issues">Open an issue</a>. Wiki sources live in <code>docs/wiki/</code> in the repo.</p>
+  </footer>
+</div>
+<script>
+// Phones: start with the guide menu folded so the page text comes first.
+if (window.matchMedia && matchMedia("(max-width: 760px)").matches) {
+  var m = document.querySelector(".guide-menu"); if (m) m.open = false;
+}
+</script>
+</body>
+</html>

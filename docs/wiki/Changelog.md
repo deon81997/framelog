@@ -3,22 +3,70 @@
 Every build so far is a test build. They're on the [releases page](https://github.com/deon81997/framelog/releases),
 and each zip has the DOS, Windows 98 and host parts together.
 
+## test13 (November 23, 2026)
+
+**Test your own video card without typing.** On the host, double-click `CARDS.BAT`. On the retro PC run `CARDS1`,
+`CARDS2` (and `CARDS3` if it asks) in DOS, and double-click `WIN98\CARDS98.BAT` in Windows 98. Each step waits for a
+key press, Duke Nukem 3D's screen mode is set for you and put back afterwards, and the CSVs and logs land in one
+folder per PC. The steps are on [[Quick Start]]. `FRAMELOG.EXE` itself is the same as in test12.
+
+## test12 (November 23, 2026)
+
+**Tested on seven video cards, and banked VESA games log now.** FLIP, VESA flips, Duke Nukem 3D and Windows 98
+(DirectDraw, Direct3D, OpenGL and Quake II) ran on 86Box with a Cirrus, an S3 Trio64 and ViRGE, a Tseng ET4000, a
+Matrox Mystique, an ATI Mach64 and a Voodoo3. No frames were lost anywhere, Quake II stayed within 0.3% of its own
+fps, and every CSV named the right card. The results are on [[Game Coverage]].
+
+On older VESA cards (VBE 1.2: S3, Cirrus, Tseng) Duke Nukem 3D at 640x480 doesn't flip pages. It copies each frame
+to the screen in 64 KB banks. The new `FRAMELOG /BANK` counts a frame each time the game's bank switches wrap back to
+the top of the screen, and `/STATUS` now counts bank switches, so it tells you when you need `/BANK`.
+
+This build's FRAMELOG.EXE also finds **Glide 2.03**, the older Glide that the Tomb Raider 3Dfx and Battle Arena
+Toshinden 2 3Dfx demos have built in. On 86Box's Voodoo Graphics every buffer swap was logged with none lost: Tomb
+Raider ran at about 30 fps and Toshinden 2's fights at about 51 fps.
+
+## test11 (November 23, 2026)
+
+**Clear answers when the serial link is dead.** `FLLOG.BAT` now tells three problems apart: "PORT BUSY" (another
+program has the COM port), "NO SUCH PORT", and "NO BYTES AT ALL from the game PC" (the cable, the BIOS or the dock,
+not the game). Before, you got a Python error or an empty CSV. Bytes without frames means the two ends use different
+baud rates. The new `LINKTEST.BAT` listens at 9600 baud while the game PC types `MODE COM1:9600,N,8,1` and
+`ECHO HELLO > COM1`: HELLO on screen means the cable and ports work. `HOST.TXT` has a "No bytes" checklist. Only
+the host files changed; the DOS and Windows 98 files are test10's.
+
+## test10 (November 18, 2026)
+
+**Games with Glide built in.** Some 3dfx games don't load `GLIDE2X.OVL`; Glide is linked straight into the game,
+like Carmageddon. FRAMELOG now scans the game's own files once while it loads, finds Glide's buffer swap and hooks
+it in memory (the files on disk aren't changed). Carmageddon logged every one of 6887 swaps, with the race at 41-52
+fps. The scan takes about a third of a second at load and costs nothing while you play. `/STATUS` has a new "Static
+Glide" line.
+
+## test9 (November 18, 2026)
+
+**A live status line in the host logger.** While it records, `fllog.py` now shows one line that updates every
+second: frames so far, fps over the last second and since the start, the slowest recent frame and any lost frames.
+It also tells you when the game PC is connected but hasn't drawn yet. `--no-live` turns it off. The CSV files don't
+change.
+
+Every release now also comes with a separate **FRAMELOG-HOST** zip with just the host tools, including
+double-click `FLLOG.BAT` and `REPORT.BAT`.
+
+## test8 (November 18, 2026)
+
+**DOS Glide games.** FRAMELOG for DOS now logs 3dfx games that load Glide from `GLIDE2X.OVL`: every buffer swap is
+a frame. Tested on 86Box's Voodoo Graphics: the Extreme Assault and Archimedean Dynasty demos logged every swap with
+none lost, and the Redguard demo logged too. Cost: under 0.1% of the CPU.
+
+These games stop with "DLL load aborted" under HDPMI32i, even without FRAMELOG. FRAMELOG fixes that while the game
+loads, so they run with HDPMI32i (and NUKED SB-EMU) after all. `/NOGLIDE` turns the Glide hook off.
+
 ## test7 (November 18, 2026)
 
-**Three 3dfx cards, eight game setups.** Quake II (3dfx MiniGL, OpenGL ICD, software), Unreal Tournament (Glide),
-Expendable, Incoming and 3DMark99 ran on a Voodoo Graphics, a Voodoo2 and a Voodoo3 in 86Box. FRAMELOG matches the
-games' own numbers to within 0.1%, about 1% for Expendable. The whole list is on [[Game Coverage]].
-
-Fixes in the Windows 98 part:
-
-- A Voodoo2 or Voodoo3 running a Glide 2 game was named "Voodoo Graphics" (their Glide reports the old board type).
-  FRAMELOG now tells them apart.
-- The first DirectDraw game after FRAMELOG starts could lose its card name: Windows took over half a second to answer.
-  FRAMELOG now waits up to 3 seconds, without losing frames.
-- 3DMark99 on a Voodoo2 add-on card was logged as the desktop card, because its title screens come first. When a game
-  starts page-flipping, FRAMELOG now sends the run info again with the 3D card.
-
-The DOS part is the same as test6.
+**Every 3dfx card in Windows 98.** Tested on 86Box's Voodoo Graphics, Voodoo2, Voodoo Banshee and Voodoo3: Quake II
+(MiniGL and OpenGL), Incoming and Unreal Tournament all matched their own fps counters. Three Windows 98 fixes came
+out of it: the first DirectDraw game after a reboot sometimes lost its GPU name, Voodoo cards are now told apart
+correctly, and a program that switches from one way of drawing to another gets fresh run info.
 
 ## test6 (November 17, 2026)
 

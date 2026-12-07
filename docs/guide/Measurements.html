@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you trust the numbers? ~ FRAMELOG Guide</title>
+<link rel="icon" href="../90s/vee-small.gif">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<!-- Made by docs/build_guide.py from the GitHub wiki. Edit the wiki, then run the script again. -->
+<div class="page guide">
+  <div class="guide-top">
+    <a href="../index.html" class="guide-home"><img src="../90s/vee-small.gif" width="40" alt=""> <b>FRAMELOG</b></a>
+    <span class="guide-crumbs"><a href="../index.html">Homepage</a> &raquo; <a href="Home.html">Guide</a> &raquo; Can you trust the numbers?</span>
+    <span class="guide-links"><a href="https://github.com/deon81997/framelog/releases/latest">Latest download</a> &middot; <a href="https://github.com/deon81997/framelog/wiki/Measurements">This page on GitHub</a></span>
+  </div>
+  <div class="guide-cols">
+    <nav class="guide-nav">
+      <details open class="guide-menu"><summary><b>~ Guide menu ~</b></summary>
+<p><strong>FRAMELOG</strong></p>
+<ul>
+<li><a href="Home.html">Home</a></li>
+<li><a href="Quick-Start.html">Quick Start</a></li>
+</ul>
+<p><strong>Using it</strong></p>
+<ul>
+<li><a href="DOS-FRAMELOG.html">DOS FRAMELOG</a></li>
+<li><a href="Windows-98-FRAMELOG.html">Windows 98 FRAMELOG</a></li>
+<li><a href="Host-Tools.html">Host Tools</a></li>
+</ul>
+<p><strong>Results</strong></p>
+<ul>
+<li><a href="Game-Coverage.html">Game Coverage</a></li>
+<li><a href="Measurements.html" class="here">Measurements</a></li>
+<li><a href="Hardware-Test-Checklist.html">Hardware Test Checklist</a></li>
+</ul>
+<p><strong>More</strong></p>
+<ul>
+<li><a href="Known-Issues-and-Roadmap.html">Known Issues and Roadmap</a></li>
+<li><a href="Changelog.html">Changelog</a></li>
+<li><a href="Serial-Protocol.html">Serial Protocol</a></li>
+</ul>
+<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test13">Download test13</a></strong></p>
+      </details>
+    </nav>
+    <main class="guide-body wiki">
+<h1 id="can-you-trust-the-numbers">Can you trust the numbers?</h1>
+<p>A benchmark tool has two jobs. It has to <strong>see every frame</strong> the game draws, and it must <strong>not slow the game down</strong>
+while it watches. Here's how FRAMELOG does on both so far.</p>
+<p>These are all emulator results (86Box, Pentium II 450). Real hardware will be added once the
+<a href="Hardware-Test-Checklist.html">Hardware Test Checklist</a> runs are in.</p>
+<h2 id="does-it-see-every-frame">Does it see every frame?</h2>
+<p>The simplest check: the game counts its own frames, so compare.</p>
+<div class="tablewrap"><table class="grid">
+<thead>
+<tr>
+<th>Game</th>
+<th>The game says</th>
+<th>FRAMELOG says</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quake II, OpenGL timedemo</td>
+<td>58.3 fps</td>
+<td>56.7 fps over the whole run, including loading</td>
+<td>about 1%</td>
+</tr>
+<tr>
+<td>Quake II, software renderer</td>
+<td>39.9 fps</td>
+<td>39.88 fps over the same 632 demo frames</td>
+<td>under 0.1%</td>
+</tr>
+<tr>
+<td>Forsaken demo</td>
+<td>85.19 fps over 19162 frames</td>
+<td>84.80 fps over the same 19162 frames</td>
+<td>0.5%</td>
+</tr>
+<tr>
+<td>The test programs</td>
+<td>N frames, each 1000/FPS ms</td>
+<td>N-1 frames, each exactly 1000/FPS ms, none lost</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
+<p>Why "N-1"? When you press start on the host, the next frame is the starting line. The times are the gaps <em>between</em>
+frames, so N frames on screen make N-1 frame times.</p>
+<p>FRAMELOG usually logs a few more frames than a timedemo reports, because it also sees the loading screen and the
+console. Comparing the matching stretch gives the near-perfect numbers above.</p>
+<p>On DOS, Duke Nukem 3D, Rise of the Triad and the FLIP test program all log their page flips with no lost frames.
+The DOS Glide demos match swap for swap: Carmageddon 6887 of 6887, Tomb Raider 3Dfx 2156 of 2156, Toshinden 2 3Dfx
+1761 of 1761.</p>
+<p>Across seven emulated video cards (test12: Cirrus, S3 Trio64 and ViRGE, Tseng ET4000, Matrox Mystique, ATI Mach64,
+Voodoo3) no frames were lost, and Quake II's software timedemo stayed within 0.3% of its own fps on every card. The
+details are on <a href="Game-Coverage.html">Game Coverage</a>.</p>
+<h2 id="does-it-slow-the-game-down">Does it slow the game down?</h2>
+<p>To measure that, the test programs count how much spare CPU time they have between frames, once with FRAMELOG
+logging and once without. The difference is FRAMELOG's cost. The emulator wobbles by about half a percent between
+runs, so anything that small is just noise.</p>
+<div class="tablewrap"><table class="grid">
+<thead>
+<tr>
+<th>What</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOS page flips at 70 fps</td>
+<td>0.35%</td>
+</tr>
+<tr>
+<td>DOS VESA flips, run info</td>
+<td>nothing measurable</td>
+</tr>
+<tr>
+<td>DOS Glide (<code>GLIDE2X.OVL</code>) at 50 fps</td>
+<td>-0.08% and -0.06%, within the noise</td>
+</tr>
+<tr>
+<td>DOS Glide built into the game</td>
+<td>nothing measurable while playing; 0.2-0.3 s once while the game loads</td>
+</tr>
+<tr>
+<td>DOS <code>/BANK</code> on banked VESA</td>
+<td>-0.09%, within the noise</td>
+</tr>
+<tr>
+<td>Windows DirectDraw, Direct3D 6/8/9, OpenGL, Glide</td>
+<td>all within the noise</td>
+</tr>
+</tbody>
+</table></div>
+<p>And measured in the games themselves:</p>
+<div class="tablewrap"><table class="grid">
+<thead>
+<tr>
+<th>Game</th>
+<th>Without FRAMELOG</th>
+<th>With FRAMELOG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quake II, software renderer</td>
+<td>39.9 fps</td>
+<td>39.9 and 39.8 fps (two runs)</td>
+</tr>
+<tr>
+<td>Quake II, OpenGL</td>
+<td>56.1 fps</td>
+<td>56.7 fps</td>
+</tr>
+</tbody>
+</table></div>
+<p>With NUKED SB-EMU and the SC-55 emulation running alongside, their load doesn't change either.</p>
+<h2 id="is-the-cable-fast-enough">Is the cable fast enough?</h2>
+<p>Easily. Each frame is 9 bytes on the wire. At 115200 baud that's room for about 1280 frames per second, far beyond
+anything a 90s PC will draw. Even a slow 9600-baud link would manage 106.</p>
+      <div class="top"><a href="#">^ back to top ^</a></div>
+    </main>
+  </div>
+  <footer class="guide-footer">
+<p>Something wrong, missing or confusing? <a href="https://github.com/deon81997/framelog/issues">Open an issue</a>. Wiki sources live in <code>docs/wiki/</code> in the repo.</p>
+  </footer>
+</div>
+<script>
+// Phones: start with the guide menu folded so the page text comes first.
+if (window.matchMedia && matchMedia("(max-width: 760px)").matches) {
+  var m = document.querySelector(".guide-menu"); if (m) m.open = false;
+}
+</script>
+</body>
+</html>

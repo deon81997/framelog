@@ -10,10 +10,41 @@ This gets you from zero to your first frame-time graph. You need two PCs, one ca
 - **The host PC**: anything that runs Python 3 (Windows or Linux), with a COM port or a cheap USB-serial adapter.
 - **A null-modem cable.** This is the one gotcha. A normal "straight" serial cable won't work; the send and receive
   wires have to be crossed. If nothing arrives on the host, check the cable first.
-- **The zip**: [FRAMELOG-0.1-test7.zip](https://github.com/deon81997/framelog/releases/tag/v0.1-test7). It has a
-  `FRAMELOG` folder (DOS), a `WIN98` folder and a `HOST` folder.
+- **The zip**: [FRAMELOG-0.1-test13.zip](https://github.com/deon81997/framelog/releases/tag/v0.1-test13). It has a
+  `FRAMELOG` folder (DOS), a `WIN98` folder and a `HOST` folder. The modern PC only needs the smaller
+  [FRAMELOG-HOST-0.1-test13.zip](https://github.com/deon81997/framelog/releases/download/v0.1-test13/FRAMELOG-HOST-0.1-test13.zip)
+  from the same page.
 
 <br clear="right">
+
+## The double-click way (Windows host)
+
+If your host PC runs Windows, you don't have to type commands at all:
+
+- **`FLLOG.BAT`**: double-click it, pick the serial port and a name for the run, then start the game on the game PC.
+  Press Ctrl+C when it's done. The run is saved as `NAME.csv` with its stats. The first time, it installs the two
+  Python libraries it needs by itself.
+- **`REPORT.BAT`**: builds the HTML report (the Retro GPU Shootout) from all the CSVs in the folder and opens it.
+- **`LINKTEST.BAT`**: checks the cable on its own, without FRAMELOG. Handy when nothing arrives (see "Nothing
+  arrives?" below).
+
+### Testing your own video card (test13)
+
+The card test runs every check from my emulator tests on your own PC, and you never type a command on either side:
+
+1. On the host, double-click **`CARDS.BAT`**. Give it the serial port and a name for the PC once, then pick a part.
+2. On the game PC, in MS-DOS mode: `CD \FRAMELOG`, then **`CARDS1`** (part 1). Reboot and run **`CARDS2`** (part 2).
+   Run **`CARDS3`** only if CARDS2 tells you to (that's for older cards that draw in banks).
+3. In Windows 98: pick part 4 on the host, then double-click **`WIN98\CARDS98.BAT`**.
+
+Each step waits for a key press on the retro PC. When Duke Nukem 3D is running, press Esc, Q, Y after about a minute.
+Duke's screen mode is set for you and put back afterwards. The CSVs end up in `results\<PC name>\` on the host, and
+the retro PC's files in `C:\FLRES`. Send me both folders.
+
+The batch files look for `HDPMI32I.EXE` in the FRAMELOG folder, `C:\HDPMI`, `C:\SC55` or `C:\NUKEDSB`, and for Duke
+Nukem 3D in `C:\DUKE3D` (or `CARDS1 D:\GAMES\DUKE3D`). CARDS98 looks for Quake II in `C:\QUAKE2`.
+
+The rest of this page is the same thing by hand, which works on Linux too.
 
 ## Step 1: set up the host
 
@@ -79,3 +110,26 @@ py flreport.py results/ -o report/
 ```
 
 All of that is explained on **[[Host Tools]]**.
+
+## Nothing arrives?
+
+If `fllog.py` (or `FLLOG.BAT`) says **NO BYTES AT ALL from the game PC**, not one byte crossed the cable, so the
+problem is the link, not the game. Check in this order:
+
+1. **The port on the host.** "PORT BUSY" means another program has it open (a terminal, a second logger), so close
+   that. "NO SUCH PORT" lists the ports that do exist.
+2. **The cable.** It has to be a null-modem cable. A straight cable plus a null-modem adapter works too.
+3. **The game PC's COM port.** It must be enabled in the BIOS (COM1 = 3F8). On a Dell D810 the serial port is on
+   the dock: dock it before you power on. FRAMELOG says "no UART at 3F8" when there's no port there.
+4. **A two-minute test without FRAMELOG.** Double-click `LINKTEST.BAT` on the host, then on the game PC, in plain DOS:
+
+   ```
+   MODE COM1:9600,N,8,1
+   ECHO HELLO > COM1
+   ```
+
+   HELLO on the host means the cable and both ports work. Nothing means the cable, the BIOS or the dock. Try
+   `COM2` in case the dock's port is COM2, and then use `FRAMELOG /COM:2`.
+
+If bytes arrive but no frames, the two ends are at different speeds: use the same baud on both
+(`FRAMELOG /COM:1,115200` and `fllog.py --baud 115200`, the default). There's more in `HOST.TXT` in the zip.

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog ~ FRAMELOG Guide</title>
+<link rel="icon" href="../90s/vee-small.gif">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<!-- Made by docs/build_guide.py from the GitHub wiki. Edit the wiki, then run the script again. -->
+<div class="page guide">
+  <div class="guide-top">
+    <a href="../index.html" class="guide-home"><img src="../90s/vee-small.gif" width="40" alt=""> <b>FRAMELOG</b></a>
+    <span class="guide-crumbs"><a href="../index.html">Homepage</a> &raquo; <a href="Home.html">Guide</a> &raquo; Changelog</span>
+    <span class="guide-links"><a href="https://github.com/deon81997/framelog/releases/latest">Latest download</a> &middot; <a href="https://github.com/deon81997/framelog/wiki/Changelog">This page on GitHub</a></span>
+  </div>
+  <div class="guide-cols">
+    <nav class="guide-nav">
+      <details open class="guide-menu"><summary><b>~ Guide menu ~</b></summary>
+<p><strong>FRAMELOG</strong></p>
+<ul>
+<li><a href="Home.html">Home</a></li>
+<li><a href="Quick-Start.html">Quick Start</a></li>
+</ul>
+<p><strong>Using it</strong></p>
+<ul>
+<li><a href="DOS-FRAMELOG.html">DOS FRAMELOG</a></li>
+<li><a href="Windows-98-FRAMELOG.html">Windows 98 FRAMELOG</a></li>
+<li><a href="Host-Tools.html">Host Tools</a></li>
+</ul>
+<p><strong>Results</strong></p>
+<ul>
+<li><a href="Game-Coverage.html">Game Coverage</a></li>
+<li><a href="Measurements.html">Measurements</a></li>
+<li><a href="Hardware-Test-Checklist.html">Hardware Test Checklist</a></li>
+</ul>
+<p><strong>More</strong></p>
+<ul>
+<li><a href="Known-Issues-and-Roadmap.html">Known Issues and Roadmap</a></li>
+<li><a href="Changelog.html" class="here">Changelog</a></li>
+<li><a href="Serial-Protocol.html">Serial Protocol</a></li>
+</ul>
+<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test13">Download test13</a></strong></p>
+      </details>
+    </nav>
+    <main class="guide-body wiki">
+<h1 id="changelog">Changelog</h1>
+<p>Every build so far is a test build. They're on the <a href="https://github.com/deon81997/framelog/releases">releases page</a>,
+and each zip has the DOS, Windows 98 and host parts together.</p>
+<h2 id="test13-november-23-2026">test13 (November 23, 2026)</h2>
+<p><strong>Test your own video card without typing.</strong> On the host, double-click <code>CARDS.BAT</code>. On the retro PC run <code>CARDS1</code>,
+<code>CARDS2</code> (and <code>CARDS3</code> if it asks) in DOS, and double-click <code>WIN98\CARDS98.BAT</code> in Windows 98. Each step waits for a
+key press, Duke Nukem 3D's screen mode is set for you and put back afterwards, and the CSVs and logs land in one
+folder per PC. The steps are on <a href="Quick-Start.html">Quick Start</a>. <code>FRAMELOG.EXE</code> itself is the same as in test12.</p>
+<h2 id="test12-november-23-2026">test12 (November 23, 2026)</h2>
+<p><strong>Tested on seven video cards, and banked VESA games log now.</strong> FLIP, VESA flips, Duke Nukem 3D and Windows 98
+(DirectDraw, Direct3D, OpenGL and Quake II) ran on 86Box with a Cirrus, an S3 Trio64 and ViRGE, a Tseng ET4000, a
+Matrox Mystique, an ATI Mach64 and a Voodoo3. No frames were lost anywhere, Quake II stayed within 0.3% of its own
+fps, and every CSV named the right card. The results are on <a href="Game-Coverage.html">Game Coverage</a>.</p>
+<p>On older VESA cards (VBE 1.2: S3, Cirrus, Tseng) Duke Nukem 3D at 640x480 doesn't flip pages. It copies each frame
+to the screen in 64 KB banks. The new <code>FRAMELOG /BANK</code> counts a frame each time the game's bank switches wrap back to
+the top of the screen, and <code>/STATUS</code> now counts bank switches, so it tells you when you need <code>/BANK</code>.</p>
+<p>This build's FRAMELOG.EXE also finds <strong>Glide 2.03</strong>, the older Glide that the Tomb Raider 3Dfx and Battle Arena
+Toshinden 2 3Dfx demos have built in. On 86Box's Voodoo Graphics every buffer swap was logged with none lost: Tomb
+Raider ran at about 30 fps and Toshinden 2's fights at about 51 fps.</p>
+<h2 id="test11-november-23-2026">test11 (November 23, 2026)</h2>
+<p><strong>Clear answers when the serial link is dead.</strong> <code>FLLOG.BAT</code> now tells three problems apart: "PORT BUSY" (another
+program has the COM port), "NO SUCH PORT", and "NO BYTES AT ALL from the game PC" (the cable, the BIOS or the dock,
+not the game). Before, you got a Python error or an empty CSV. Bytes without frames means the two ends use different
+baud rates. The new <code>LINKTEST.BAT</code> listens at 9600 baud while the game PC types <code>MODE COM1:9600,N,8,1</code> and
+<code>ECHO HELLO &gt; COM1</code>: HELLO on screen means the cable and ports work. <code>HOST.TXT</code> has a "No bytes" checklist. Only
+the host files changed; the DOS and Windows 98 files are test10's.</p>
+<h2 id="test10-november-18-2026">test10 (November 18, 2026)</h2>
+<p><strong>Games with Glide built in.</strong> Some 3dfx games don't load <code>GLIDE2X.OVL</code>; Glide is linked straight into the game,
+like Carmageddon. FRAMELOG now scans the game's own files once while it loads, finds Glide's buffer swap and hooks
+it in memory (the files on disk aren't changed). Carmageddon logged every one of 6887 swaps, with the race at 41-52
+fps. The scan takes about a third of a second at load and costs nothing while you play. <code>/STATUS</code> has a new "Static
+Glide" line.</p>
+<h2 id="test9-november-18-2026">test9 (November 18, 2026)</h2>
+<p><strong>A live status line in the host logger.</strong> While it records, <code>fllog.py</code> now shows one line that updates every
+second: frames so far, fps over the last second and since the start, the slowest recent frame and any lost frames.
+It also tells you when the game PC is connected but hasn't drawn yet. <code>--no-live</code> turns it off. The CSV files don't
+change.</p>
+<p>Every release now also comes with a separate <strong>FRAMELOG-HOST</strong> zip with just the host tools, including
+double-click <code>FLLOG.BAT</code> and <code>REPORT.BAT</code>.</p>
+<h2 id="test8-november-18-2026">test8 (November 18, 2026)</h2>
+<p><strong>DOS Glide games.</strong> FRAMELOG for DOS now logs 3dfx games that load Glide from <code>GLIDE2X.OVL</code>: every buffer swap is
+a frame. Tested on 86Box's Voodoo Graphics: the Extreme Assault and Archimedean Dynasty demos logged every swap with
+none lost, and the Redguard demo logged too. Cost: under 0.1% of the CPU.</p>
+<p>These games stop with "DLL load aborted" under HDPMI32i, even without FRAMELOG. FRAMELOG fixes that while the game
+loads, so they run with HDPMI32i (and NUKED SB-EMU) after all. <code>/NOGLIDE</code> turns the Glide hook off.</p>
+<h2 id="test7-november-18-2026">test7 (November 18, 2026)</h2>
+<p><strong>Every 3dfx card in Windows 98.</strong> Tested on 86Box's Voodoo Graphics, Voodoo2, Voodoo Banshee and Voodoo3: Quake II
+(MiniGL and OpenGL), Incoming and Unreal Tournament all matched their own fps counters. Three Windows 98 fixes came
+out of it: the first DirectDraw game after a reboot sometimes lost its GPU name, Voodoo cards are now told apart
+correctly, and a program that switches from one way of drawing to another gets fresh run info.</p>
+<h2 id="test6-november-17-2026">test6 (November 17, 2026)</h2>
+<p><strong>Quake II's software renderer is logged now.</strong> It turned out Quake II never flips pages in its software mode. It
+copies each finished frame to the screen with DirectDraw's <code>BltFast</code>, which FRAMELOG wasn't watching. Now it is, and
+Quake II scores the same 39.9 fps with and without FRAMELOG.</p>
+<p>Also new: a <code>fast</code> mode for the DDTEST test program that draws the same way, and <code>/LOG</code> now shows how many Flip, Blt
+and BltFast calls each program made. The DOS part didn't change.</p>
+<h2 id="test5-november-17-2026">test5 (November 17, 2026)</h2>
+<p><strong>Direct3D 8 and 9.</strong> FRAMELOG catches <code>Present</code> in DirectX 8 and 9 games. This is also the first build tested
+against real games on an emulated Voodoo3: Quake II in OpenGL came within 1% of its own fps, and Forsaken within 0.5%.</p>
+<h2 id="test4-november-17-2026">test4 (November 17, 2026)</h2>
+<p><strong>Windows 98!</strong> The first Windows build, with DirectDraw, Direct3D 5-7, Glide 2 and 3, and OpenGL, plus a mode where
+FRAMELOG launches the game itself. The DOS version learned to send run info (card, driver, resolution, CPU), so CSV
+files label themselves. The HTML report tool joined the zip.</p>
+<h2 id="test3">test3</h2>
+<p><strong>VESA games.</strong> Page flips through the VESA BIOS, including the fast VBE 2.0 protected-mode interface that Duke
+Nukem 3D uses at 640x480. On by default; <code>/NOVESA</code> turns it off.</p>
+<h2 id="test2">test2</h2>
+<p><strong>Games that never flip.</strong> The <code>/3DA</code> switch counts vertical-retrace waits instead, for games that copy to the
+screen but wait for vsync first.</p>
+<h2 id="test1">test1</h2>
+<p><strong>The first package.</strong> The DOS program that times page flips and sends them over serial, the FLIP test game, the host
+logger and stats tool, and the first guide.</p>
+      <div class="top"><a href="#">^ back to top ^</a></div>
+    </main>
+  </div>
+  <footer class="guide-footer">
+<p>Something wrong, missing or confusing? <a href="https://github.com/deon81997/framelog/issues">Open an issue</a>. Wiki sources live in <code>docs/wiki/</code> in the repo.</p>
+  </footer>
+</div>
+<script>
+// Phones: start with the guide menu folded so the page text comes first.
+if (window.matchMedia && matchMedia("(max-width: 760px)").matches) {
+  var m = document.querySelector(".guide-menu"); if (m) m.open = false;
+}
+</script>
+</body>
+</html>

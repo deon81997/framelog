@@ -15,10 +15,6 @@ The simplest check: the game counts its own frames, so compare.
 | Quake II, OpenGL timedemo | 58.3 fps | 56.7 fps over the whole run, including loading | about 1% |
 | Quake II, software renderer | 39.9 fps | 39.88 fps over the same 632 demo frames | under 0.1% |
 | Forsaken demo | 85.19 fps over 19162 frames | 84.80 fps over the same 19162 frames | 0.5% |
-| Quake II, 3dfx MiniGL / ICD, Voodoo Graphics, Voodoo2, Voodoo3 | 39.7 to 56.9 fps | the same to 0.05 fps over the 632 demo frames | under 0.1% |
-| Incoming demo, Voodoo2 | 41.82 fps over 5000 frames | 41.82 fps over the same 5000 frames | none |
-| Unreal Tournament demo (Glide), Voodoo3, Hardcore off | 72.51 fps | 72.51 fps | none |
-| Expendable demo, three 3dfx cards | 42.07 / 55.64 / 55.24 fps | 41.52 / 55.15 / 54.65 fps over its 11226 frames | about 1% (the game times in whole seconds) |
 | The test programs | N frames, each 1000/FPS ms | N-1 frames, each exactly 1000/FPS ms, none lost | none |
 
 Why "N-1"? When you press start on the host, the next frame is the starting line. The times are the gaps *between*
@@ -28,6 +24,12 @@ FRAMELOG usually logs a few more frames than a timedemo reports, because it also
 console. Comparing the matching stretch gives the near-perfect numbers above.
 
 On DOS, Duke Nukem 3D, Rise of the Triad and the FLIP test program all log their page flips with no lost frames.
+The DOS Glide demos match swap for swap: Carmageddon 6887 of 6887, Tomb Raider 3Dfx 2156 of 2156, Toshinden 2 3Dfx
+1761 of 1761.
+
+Across seven emulated video cards (test12: Cirrus, S3 Trio64 and ViRGE, Tseng ET4000, Matrox Mystique, ATI Mach64,
+Voodoo3) no frames were lost, and Quake II's software timedemo stayed within 0.3% of its own fps on every card. The
+details are on [[Game Coverage]].
 
 ## Does it slow the game down?
 
@@ -39,6 +41,9 @@ runs, so anything that small is just noise.
 |---|---|
 | DOS page flips at 70 fps | 0.35% |
 | DOS VESA flips, run info | nothing measurable |
+| DOS Glide (`GLIDE2X.OVL`) at 50 fps | -0.08% and -0.06%, within the noise |
+| DOS Glide built into the game | nothing measurable while playing; 0.2-0.3 s once while the game loads |
+| DOS `/BANK` on banked VESA | -0.09%, within the noise |
 | Windows DirectDraw, Direct3D 6/8/9, OpenGL, Glide | all within the noise |
 
 And measured in the games themselves:
@@ -47,13 +52,6 @@ And measured in the games themselves:
 |---|---|---|
 | Quake II, software renderer | 39.9 fps | 39.9 and 39.8 fps (two runs) |
 | Quake II, OpenGL | 56.1 fps | 56.7 fps |
-| Quake II, MiniGL, Voodoo Graphics / Voodoo2 / Voodoo3 | 36.2 / 41.1 / 46.6 fps | 42.7 / 41.4 / 52.0 fps |
-| Incoming demo, Voodoo2 | 41.98 fps | 41.82 fps |
-| Unreal Tournament demo, Voodoo3 | 69.15 fps | 72.51 fps |
-
-On 86Box's 3dfx cards the same game moves 5-15% between runs, and the first game after Windows starts is usually the
-slow one (that's the "without" run here), so these only show there's no big slowdown. The spare-CPU numbers above are
-the real cost check.
 
 With NUKED SB-EMU and the SC-55 emulation running alongside, their load doesn't change either.
 

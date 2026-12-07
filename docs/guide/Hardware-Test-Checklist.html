@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware Test Checklist ~ FRAMELOG Guide</title>
+<link rel="icon" href="../90s/vee-small.gif">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<!-- Made by docs/build_guide.py from the GitHub wiki. Edit the wiki, then run the script again. -->
+<div class="page guide">
+  <div class="guide-top">
+    <a href="../index.html" class="guide-home"><img src="../90s/vee-small.gif" width="40" alt=""> <b>FRAMELOG</b></a>
+    <span class="guide-crumbs"><a href="../index.html">Homepage</a> &raquo; <a href="Home.html">Guide</a> &raquo; Hardware Test Checklist</span>
+    <span class="guide-links"><a href="https://github.com/deon81997/framelog/releases/latest">Latest download</a> &middot; <a href="https://github.com/deon81997/framelog/wiki/Hardware-Test-Checklist">This page on GitHub</a></span>
+  </div>
+  <div class="guide-cols">
+    <nav class="guide-nav">
+      <details open class="guide-menu"><summary><b>~ Guide menu ~</b></summary>
+<p><strong>FRAMELOG</strong></p>
+<ul>
+<li><a href="Home.html">Home</a></li>
+<li><a href="Quick-Start.html">Quick Start</a></li>
+</ul>
+<p><strong>Using it</strong></p>
+<ul>
+<li><a href="DOS-FRAMELOG.html">DOS FRAMELOG</a></li>
+<li><a href="Windows-98-FRAMELOG.html">Windows 98 FRAMELOG</a></li>
+<li><a href="Host-Tools.html">Host Tools</a></li>
+</ul>
+<p><strong>Results</strong></p>
+<ul>
+<li><a href="Game-Coverage.html">Game Coverage</a></li>
+<li><a href="Measurements.html">Measurements</a></li>
+<li><a href="Hardware-Test-Checklist.html" class="here">Hardware Test Checklist</a></li>
+</ul>
+<p><strong>More</strong></p>
+<ul>
+<li><a href="Known-Issues-and-Roadmap.html">Known Issues and Roadmap</a></li>
+<li><a href="Changelog.html">Changelog</a></li>
+<li><a href="Serial-Protocol.html">Serial Protocol</a></li>
+</ul>
+<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test13">Download test13</a></strong></p>
+      </details>
+    </nav>
+    <main class="guide-body wiki">
+<h1 id="hardware-test-checklist">Hardware Test Checklist</h1>
+<p>Everything so far was tested in emulators, and real PCs always find new ways to surprise you. This is the list I run
+on my Dell Latitude D810 and ASUS P5PE-VM with
+<a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test13">v0.1-test13</a>. If you'd like to help, run any part of
+it on your own machine and send me the results.</p>
+<p><strong>The quick way (test13):</strong> the card test does most of the DOS and Windows 98 steps below by itself: <code>CARDS.BAT</code> on
+the host, <code>CARDS1</code> / <code>CARDS2</code> / <code>CARDS3</code> in DOS and <code>WIN98\CARDS98.BAT</code> in Windows 98. The steps are on
+<a href="Quick-Start.html">Quick Start</a>. Send the host's <code>results\&lt;PC name&gt;\</code> folder and <code>C:\FLRES</code> from the retro PC. The lists below are
+the same checks by hand, plus the ones the card test doesn't cover.</p>
+<p>Name the CSV files <code>game-machine.csv</code> (like <code>duke-d810.csv</code>) so they don't get mixed up.</p>
+<h2 id="dos">DOS</h2>
+<ul>
+<li>[ ] Load FRAMELOG and run <code>FRAMELOG /STATUS</code> before starting anything. Note what it prints.</li>
+<li>[ ] <code>FLIP 20 70</code> while logging. Does the CSV show about 70 fps?</li>
+<li>[ ] <code>FLIP 20 70 10 B</code>, the same with VESA flips. Still about 70 fps?</li>
+<li>[ ] Duke Nukem 3D attract demo with <code>ScreenMode = 0</code>, once without FRAMELOG and once with it.</li>
+<li>[ ] Duke Nukem 3D in VESA (<code>ScreenMode = 1</code>, 640x480) with FRAMELOG, then <code>FRAMELOG /STATUS</code> again.</li>
+<li>[ ] If <code>/STATUS</code> shows bank switches but Duke logged no frames: reboot, load FRAMELOG with <code>/BANK</code>, run Duke at
+      640x480 again, then <code>FLIP 20 70 10 K</code>.</li>
+<li>[ ] Reboot, load FRAMELOG with <code>/3DA</code> and run <code>FLIP 20 35 10 V</code>.</li>
+<li>[ ] Doom: <code>DOOM -timedemo demo3</code> without and with FRAMELOG. The "realtics" number should match.</li>
+<li>[ ] Look at the top of a CSV: do the <code>gpu</code>, <code>driver</code>, <code>res</code>, <code>depth</code> and <code>cpu</code> lines match your card, CPU and the
+      game's mode? (Duke ScreenMode 0 should say 320x200 X; ScreenMode 1 should say 640x480 VESA.)</li>
+<li>[ ] <code>FRAMELOG /STATUS</code> once more after all the runs.</li>
+<li>[ ] SBDIAG reports with and without FRAMELOG, if you use NUKED SB-EMU.</li>
+</ul>
+<h2 id="windows-98">Windows 98</h2>
+<ul>
+<li>[ ] Start <code>FRAMELOG /LOG</code>, then run <code>DDTEST 600 30</code>, <code>DDTEST fast 300 30</code>, <code>D3DTEST hal 300 30</code> and
+      <code>GLTEST 300 30</code>. Each should give N-1 frames of 33.3 ms, with the right card and driver in the CSV.</li>
+<li>[ ] The Quake II OpenGL timedemo (command line on <a href="Game-Coverage.html">Game Coverage</a>). How does FRAMELOG's fps compare with Quake
+      II's own?</li>
+<li>[ ] The same with the <strong>software renderer</strong> (<code>+set vid_ref soft +set sw_mode 3</code>). This one works since test6.</li>
+<li>[ ] The Forsaken demo (Play Demo, biodome.dmo): its AVG fps against FRAMELOG's.</li>
+<li>[ ] 3DMark99 Max, Game 1 and Game 2. It doesn't run in the emulator, so this is its first real test. Registering it
+      as Pro lets you pick tests and buffering: Register, name <code>Futuremark</code>, code <code>78TR2-8DBDU-BMXXS</code> (a free key
+      Futuremark published).</li>
+<li>[ ] D3D8TEST and D3D9TEST on a DirectX 8/9 card (the P5PE-VM's GeForce 6800).</li>
+<li>[ ] Let FRAMELOG launch a game (<code>FRAMELOG game.exe</code>), then press Q while the game is still running. The game
+      should carry on happily.</li>
+</ul>
+<h2 id="a-pc-with-a-voodoo-1-or-voodoo2-dos-glide">A PC with a Voodoo 1 or Voodoo2 (DOS Glide)</h2>
+<p>Neither the D810 nor the P5PE-VM has a 3dfx card, so this needs a PC with a Voodoo Graphics or Voodoo2 PCI card
+(with its pass-through cable to the 2D card), MS-DOS 7.1, <code>HDPMI32I.EXE</code> (from NUKED SB-EMU's <code>FILES\HDPMI</code>) and the
+null-modem cable.</p>
+<ul>
+<li>[ ] Note the card (Voodoo 1 or 2, how many MB), the 2D card, CPU and chipset.</li>
+<li>[ ] Extreme Assault demo with its own DOS4GW, no HDPMI32I or FRAMELOG: does it run, and at what fps?</li>
+<li>[ ] <code>HDPMI32I -r -x</code>, <code>FRAMELOG /COM:1</code>, then the same game logged with <code>fllog.py</code>. After it, <code>FRAMELOG /STATUS</code>:
+      "DLL start fixes" above 0, grBufferSwap calls equal to the frames logged, 0 lost?</li>
+<li>[ ] The same with <code>FRAMELOG /NOGLIDE</code>: the game should stop with "DLL load aborted". Just confirm the message.</li>
+<li>[ ] The Archimedean Dynasty demo (<code>DOS4GW FIGHT3 solo</code>) logged the same way.</li>
+<li>[ ] Voodoo2 only: which <code>GLIDE2X.OVL</code> does the game use (size and date), and does it log?</li>
+<li>[ ] Carmageddon (<code>CARM3DFX</code>), Tomb Raider 3Dfx or another game with Glide built in: does it log? What does the
+      "Static Glide" line in <code>/STATUS</code> say?</li>
+<li>[ ] Any 3dfx glitch, hang or sound problem that only happens with FRAMELOG loaded.</li>
+</ul>
+<h2 id="what-to-send-back">What to send back</h2>
+<p>All the CSVs, <code>FRAMELOG.LOG</code> from Windows, the <code>/STATUS</code> output from DOS, any SBDIAG reports, and a few words about
+anything odd: hangs, sound glitches, missing frames, numbers that look wrong. Odd results are the most useful ones.</p>
+      <div class="top"><a href="#">^ back to top ^</a></div>
+    </main>
+  </div>
+  <footer class="guide-footer">
+<p>Something wrong, missing or confusing? <a href="https://github.com/deon81997/framelog/issues">Open an issue</a>. Wiki sources live in <code>docs/wiki/</code> in the repo.</p>
+  </footer>
+</div>
+<script>
+// Phones: start with the guide menu folded so the page text comes first.
+if (window.matchMedia && matchMedia("(max-width: 760px)").matches) {
+  var m = document.querySelector(".guide-menu"); if (m) m.open = false;
+}
+</script>
+</body>
+</html>

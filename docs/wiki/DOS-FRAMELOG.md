@@ -28,9 +28,51 @@ You'll rarely need more than `/COM`, but here's the full list:
 | `/COM:hex[,baud]` | A COM port at an unusual address, e.g. `/COM:2F8`. |
 | `/AUTO` | Start logging straight away instead of waiting for the host. |
 | `/3DA[:ms]` | For games that never flip pages (see below). Costs some CPU, so it's off by default. |
+| `/BANK` | For VESA games on older cards that copy each frame in banks instead of flipping (see below). |
 | `/NOVESA` | Leave VESA alone. Try this if a VESA game or UNIVBE acts up with FRAMELOG loaded. |
 | `/NOMETA` | Don't send the run info (card, resolution, CPU...). |
-| `/STATUS` | Show what the loaded copy has seen so far: flips, frames, lost frames, bytes sent and so on. |
+| `/NOGLIDE` | Leave 3dfx Glide games alone (see "DOS Glide games" below). |
+| `/STATUS` | Show what the loaded copy has seen so far: flips, frames, lost frames, bytes sent, bytes from the host, VESA calls, bank switches, run info blocks and so on. It also hints when a game needs `/BANK`. |
+
+## DOS Glide (3dfx) games
+
+3dfx games don't flip pages the normal way, so FRAMELOG hooks Glide's buffer swap instead: every swap is a frame. It
+happens in memory while the game loads; nothing on disk is changed. It's on by default.
+
+Start things in this order:
+
+```
+C:\HDPMI\HDPMI32I.EXE -r -x
+C:\FRAMELOG\FRAMELOG /COM:1
+3DFX.BAT                         (or however the game starts)
+```
+
+- **Games that load `GLIDE2X.OVL`** (Extreme Assault, Archimedean Dynasty, Redguard) work since test8.
+- **Games with Glide built in** work too: Carmageddon since test10, and Tomb Raider 3Dfx and Toshinden 2 3Dfx (the
+  older Glide 2.03) since test12. When the game opens an `.EXE` or `.BDD` file, FRAMELOG scans it once for Glide's
+  buffer swap and patches it in memory only if it finds exactly one. That takes 0.2-0.3 seconds while the game loads
+  and nothing while it runs.
+- **"DLL load aborted" under HDPMI32i:** 3dfx's Glide files expect DOS/4GW and stop under HDPMI32i, even without
+  FRAMELOG. FRAMELOG fixes this as the game loads. With `/NOGLIDE` (or without FRAMELOG) run such a game with its
+  own DOS4GW instead.
+- **Check it worked:** `FRAMELOG /STATUS` shows "Glide hook" and "Static Glide" lines. The number of grBufferSwap
+  calls should equal the frames logged.
+- **The "Static Glide" line** shows the files scanned, how many got the hook, the last error and the scan time. The
+  last error codes:
+
+  | Code | Meaning |
+  |---|---|
+  | 0 | No error |
+  | 20 | No Glide buffer swap in that file. That's normal for EXEs without Glide. |
+  | 21 | More than one found (not patched) |
+  | 22 | File format not known (not patched) |
+  | 23 | A relocation sits in the bytes to patch (not patched) |
+  | 24 | Read error (not patched) |
+
+  If you see 21-24, the game wasn't hooked: please tell me which game it was. Very old Glide 2.1x builds without
+  the Pentium Pro write fence aren't covered yet.
+- So far it's only tested with Voodoo Graphics (Voodoo 1) in 86Box. Voodoo2 is untested, and neither of my own test
+  machines has a 3dfx card.
 
 ## How it spots a frame
 
@@ -44,6 +86,11 @@ That "show this page now" moment is what FRAMELOG times. Games do it in a few wa
   faster VBE 2.0 protected-mode interface. FRAMELOG hands the game a copy of the card's function table with one
   small change: SetDisplayStart notes the time first, then runs the card's own code. That's how Duke Nukem 3D's
   640x480 mode gets logged. This needs about 1.2 KB of DOS memory.
+- **Banked VESA** (`/BANK`, since test12): on older VESA cards (VBE 1.2, like the S3 Trio64 and ViRGE, Cirrus and
+  Tseng) there's no linear frame buffer, so Duke Nukem 3D at 640x480 copies each frame to the screen in 64 KB
+  banks and never flips. With `/BANK`, FRAMELOG counts a frame each time the game's bank switches wrap back to the
+  top of the screen. `/STATUS` counts bank switches, so if it shows bank switches but no frames, reboot and load
+  FRAMELOG with `/BANK`. On VBE 2.0 and newer cards (Voodoo3, ATI Mach64) the same Duke mode flips normally.
 - **Games that never flip** (`/3DA`): some games draw straight onto the visible screen. If they wait for the
   vertical retrace before each frame, `/3DA` counts those waits instead. It's off by default because it slows the
   game's own wait loops down a bit; the frame rate itself stays the same.
@@ -81,9 +128,9 @@ timer or the keyboard.
 `FLIP.EXE` is a tiny fake game for checking your setup:
 
 ```
-FLIP seconds fps [long] [M] [B]
+FLIP seconds fps [long] [M] [B] [K]
 ```
 
 It flips the screen at a steady rate, and every *long*-th frame (default every 10th) takes twice as long, so you can
 see that FRAMELOG catches the hiccups too. `M` plays some MIDI on the MPU-401 at the same time, and `B` uses VESA
-flips at 640x480 instead.
+flips at 640x480 instead, and `K` draws in banks like Duke Nukem 3D on a VBE 1.2 card (for testing `/BANK`).
