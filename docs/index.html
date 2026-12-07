@@ -98,19 +98,10 @@
 <section id="news" class="news">
 <h2><img src="90s/star.gif" alt="*"> What's New <img src="90s/star.gif" alt="*"></h2>
 
-<p><span class="new">NEW</span> <span class="date">11/23/2026: test13.</span> <b>Test your own video card without typing.</b> On the host double-click <code>CARDS.BAT</code>; on the retro PC run <code>CARDS1</code>, <code>CARDS2</code> (and <code>CARDS3</code> if it asks) in DOS and double-click <code>WIN98\CARDS98.BAT</code> in Windows 98. Each step waits for a key press, Duke 3D's screen mode is set for you and put back afterwards, and the CSVs and logs land in one folder per PC.</p>
+<!-- news:start (made by build_guide.py from README.md) -->
+<!-- news:end -->
 
-<p><span class="new">NEW</span> <span class="date">11/23/2026: test12.</span> <b>Tested on seven video cards, and banked VESA games log now.</b> FLIP, VESA flips, Duke 3D and Windows 98 (DirectDraw, Direct3D, OpenGL, Quake II) were run on 86Box with Cirrus, S3 Trio64 and ViRGE, Tseng ET4000, Matrox Mystique, ATI Mach64 and Voodoo3: 0 lost frames everywhere, Quake II within 0.3% of its own fps, and the CSV names the right card. New <code>FRAMELOG /BANK</code> for VESA games on older cards that copy each frame in 64 KB banks instead of flipping (Duke 3D 640x480 on S3/Cirrus/Tseng); <code>/STATUS</code> tells you when to use it. Table: serial-bench docs/CARDS.md.</p>
-
-<p><span class="new">NEW</span> <span class="date">11/23/2026: test11.</span> <b>Clear answers when the serial link is dead.</b> <code>FLLOG.BAT</code> now tells "PORT BUSY" (another program has the COM port) from "NO SUCH PORT" and from "NO BYTES AT ALL from the game PC" (cable, BIOS or dock - not the game), instead of a traceback or an empty CSV; bytes without frames = baud mismatch. New <code>LINKTEST.BAT</code>: listens at 9600 baud while the game PC types <code>MODE COM1:9600,N,8,1</code> and <code>ECHO HELLO &gt; COM1</code> - HELLO on screen = cable and ports work. HOST.TXT has a "No bytes" checklist.</p>
-
-<p><span class="new">NEW</span> <span class="date">11/18/2026: test10.</span> <b>Carmageddon and other games with Glide built in.</b> Some DOS Glide games have no GLIDE2X.OVL: Glide is inside the game's own files (Carmageddon: CARM3DFX.EXE + 3DFX_DOS.BDD). FRAMELOG now scans .EXE and .BDD files once while the game loads, finds grBufferSwap and times every swap there too. Tested on a Voodoo Graphics in 86Box: Carmageddon 6887 swaps = 6887 frames, 0 lost; Extreme Assault and Archimedean Dynasty still exact. <code>FRAMELOG /STATUS</code> has a new "Static Glide" line.</p>
-
-<p><span class="new">NEW</span> <span class="date">11/18/2026: test9.</span> <b>Live stats while you log.</b> The host logger (<code>LOG COM3 run.csv NAME</code> or <code>fllog.py</code>) now redraws one status line every second: frames so far, fps over the last second and since the start, the last and the slowest frame time, and lost frames - so you can see it working before you press Ctrl+C. <code>--no-live</code> turns it off.</p>
-
-<p><span class="new">NEW</span> <span class="date">11/18/2026: test8.</span> <b>DOS Glide games on a 3dfx Voodoo.</b> FRAMELOG now times DOS games that use 3dfx's GLIDE2X.OVL: every buffer swap is a frame. It also fixes the OVL's start code, which stops with "DLL load aborted" under HDPMI32i even without FRAMELOG. Tested on a Voodoo Graphics in 86Box: Extreme Assault and Archimedean Dynasty log every frame with 0 lost. Cost: under 0.1%.</p>
-
-<p><span class="new">NEW</span> <span class="date">11/18/2026: test7.</span> <b>Tested on three 3dfx cards.</b> Quake II (3dfx MiniGL, OpenGL ICD, software), Unreal Tournament (Glide), Expendable, Incoming and 3DMark99 on a Voodoo Graphics, a Voodoo2 and a Voodoo3: FRAMELOG matches the games' own numbers to within 0.1% (about 1% for Expendable, which times in whole seconds). Details on the <a href="guide/Game-Coverage.html">Game Coverage</a> page.</p>
+<p>Older news: the <a href="guide/Changelog.html">Changelog</a> in the Guide.</p>
 <div class="top"><a href="#top"><img src="90s/star.gif" width="20" alt=""> back to top</a></div>
 </section>
 
@@ -126,15 +117,12 @@
 <section id="features">
 <h2><img src="90s/star.gif" alt="*"> Cool Features <img src="90s/star.gif" alt="*"></h2>
 <table class="grid features">
-<tr><td><img src="90s/part-dos.gif" alt=""><b>DOS page flips</b> - traps the VGA start-address writes (CRTC 0Ch/0Dh), 8- and 16-bit; resident under HDPMI32i, runs <b>next to NUKED SB-EMU + SC-55</b> without touching their ports or timers.</td></tr>
-<tr><td><img src="90s/part-vesa.gif" alt=""><b>VESA flips</b> - INT 10h 4F07h and the VBE 2.0 protected-mode interface (Duke 3D 640x480). Banked VESA games with <code>/BANK</code>.</td></tr>
-<tr><td><img src="90s/part-dos.gif" alt=""><b>Mode 13h games that never flip</b> - optional vsync-poll mode (<code>/3DA</code>): one frame per wait for retrace.</td></tr>
-<tr><td><img src="90s/part-glide.gif" alt=""><b>Glide 2 / Glide 3</b> - <code>grBufferSwap</code> on real 3dfx drivers, in Windows 98 and DOS (GLIDE2X.OVL and Glide built into the game).</td></tr>
-<tr><td><img src="90s/part-ddraw.gif" alt=""><b>DirectDraw, Direct3D 5-7, Direct3D 8 and 9</b> - Flip / Blt / BltFast to the screen / Present.</td></tr>
-<tr><td><img src="90s/part-opengl.gif" alt=""><b>OpenGL</b> - the card's ICD, 3dfx MiniGL, any <code>wglSwapBuffers</code>.</td></tr>
-<tr><td><img src="90s/part-capture.gif" alt=""><b>Run info</b> - card, driver, resolution, colour depth, CPU, game and API go into every CSV by themselves.</td></tr>
-<tr><td><img src="90s/btn-serial.gif" alt=""><b>Benchmark suites</b> - one batch of timedemos, one CSV per run, an HTML page per GPU and a side-by-side page. <b>Launch mode</b>: <code>FRAMELOG game.exe</code> catches even games that never open a normal window.</td></tr>
+<tr><td><img src="90s/part-dos.gif" alt=""><b>DOS games</b> - page flips, VESA flips (<code>/BANK</code> for older cards) and mode 13h games via vsync (<code>/3DA</code>). Runs <b>next to NUKED SB-EMU + SC-55</b>.</td></tr>
+<tr><td><img src="90s/part-glide.gif" alt=""><b>3dfx Glide</b> - Windows 98 and DOS, including games with Glide built into their own files.</td></tr>
+<tr><td><img src="90s/part-ddraw.gif" alt=""><b>DirectDraw and Direct3D 5-9</b>, plus <img src="90s/part-opengl.gif" alt="" style="float:none;width:32px"> <b>OpenGL</b> (ICD and MiniGL).</td></tr>
+<tr><td><img src="90s/btn-serial.gif" alt=""><b>Reports</b> - card, driver and CPU in every CSV, benchmark suites and side-by-side HTML pages per GPU.</td></tr>
 </table>
+<p>Full details in the Guide: <a href="guide/DOS-FRAMELOG.html">DOS FRAMELOG</a>, <a href="guide/Windows-98-FRAMELOG.html">Windows 98 FRAMELOG</a> and <a href="guide/Host-Tools.html">Host Tools</a>.</p>
 <div class="top"><a href="#top">back to top</a></div>
 </section>
 
@@ -152,6 +140,7 @@
 </table>
 </div>
 <p>Not yet: 3DMark99 (it crashes in the emulator even without FRAMELOG, so it waits for real hardware). <b>Real hardware results coming soon.</b></p>
+<p>Full details in the Guide: <a href="guide/Game-Coverage.html">Game Coverage</a> (every game and all seven video cards) and <a href="guide/Measurements.html">Measurements</a>.</p>
 <div class="top"><a href="#top">back to top</a></div>
 </section>
 
@@ -173,22 +162,19 @@
 <li>Plug a <b>null-modem cable</b> between COM1 of the game PC and the host (a USB-serial adapter is fine on the host).</li>
 <li>Start FRAMELOG on the game PC, then your game:</li>
 </ol>
-<pre class="dos">C:\&gt; HDPMI32I                 (or SC55, with NUKED SB-EMU)
+<pre class="dos">C:\&gt; HDPMI32I
 C:\&gt; FRAMELOG /COM:1           DOS: then start your game
+C:\&gt; FRAMELOG                  Windows 98: then start the game
 
-C:\&gt; FRAMELOG                  Windows 98: then start the game, or
-C:\&gt; FRAMELOG C:\GAMES\QUAKE2\QUAKE2.EXE +timedemo 1
-
-host&gt; python3 fllog.py COM3 -o run.csv        play, then Ctrl+C
-host&gt; python3 flstats.py run.csv --png run.png
-host&gt; python3 fllog.py COM3 --suite suite.ini --report report/</pre>
-<p>Every switch, explained: the <b><a href="guide/Home.html">wiki</a></b>. The same in the zip: <code>FRAMELOG\FRAMELOG.TXT</code> (DOS) and <code>WIN98\FRAMEL98.TXT</code> (Windows 98), each with a hardware test checklist.</p>
+host&gt; FLLOG.BAT                 play, then Ctrl+C; REPORT.BAT for the web pages</pre>
+<p>Full details in the Guide: <a href="guide/Quick-Start.html">Quick Start</a> (command lines, your own video card test, "nothing arrives?" checklist). The zip has the same as <code>FRAMELOG\FRAMELOG.TXT</code> and <code>WIN98\FRAMEL98.TXT</code>.</p>
 <div class="top"><a href="#top">back to top</a></div>
 </section>
 
 <section id="cable">
 <h2><img src="90s/star.gif" alt="*"> The Cable <img src="90s/star.gif" alt="*"></h2>
 <p>Any <b>null-modem</b> cable (RX/TX crossed), 115200 baud 8N1. Each frame is <b>9 bytes</b>, so the line carries up to 1280 fps. The host starts and stops the log by sending one byte back, so there are no hotkeys on the game PC to fight the game for the keyboard.</p>
+<p>Full details in the Guide: <a href="guide/Serial-Protocol.html">Serial Protocol</a>.</p>
 <div class="top"><a href="#top">back to top</a></div>
 </section>
 
@@ -225,17 +211,8 @@ host&gt; python3 fllog.py COM3 --suite suite.ini --report report/</pre>
 <section id="source">
 <h2><img src="90s/star.gif" alt="*"> For the Nerds: Source Code <img src="90s/star.gif" alt="*"></h2>
 <p>Wire format: <a href="https://github.com/deon81997/framelog/blob/main/docs/PROTOCOL.md">docs/PROTOCOL.md</a>. Glide notes: <a href="https://github.com/deon81997/framelog/blob/main/docs/GLIDE.md">docs/GLIDE.md</a>. DOS TSR: <a href="https://github.com/deon81997/framelog/tree/main/dos">dos/</a>. Windows 98: <a href="https://github.com/deon81997/framelog/tree/main/win98">win98/</a>. This page's art: <code>docs/90s/make90s.py</code> (Pillow). Everything is on <a href="https://github.com/deon81997/framelog">GitHub</a>.</p>
-<details>
-<summary><b>&gt;&gt; How it works (the long version) &lt;&lt;</b></summary>
-<ol>
-<li><b>DOS TSR</b> (DJGPP, resident under HDPMI32i, same model as SBEMU). Loaded once from AUTOEXEC.BAT or a batch file. Traps CRTC 3D4h/3D5h; a write to index 0Ch/0Dh (start address) is a page flip, in 8-bit and 16-bit <code>OUT</code> forms. Optional: the 3DAh vsync-poll trap (mode 13h games), the INT 10h 4F07h hook (VESA flips) and <code>/RM</code> via JEMM/QEMM. The trap handler only stores a TSC timestamp in a ring buffer.</li>
-<li><b>Win98 loader + hook DLL</b> (FRAMELOG.EXE + FLHOOK.DLL). Global window hooks load the DLL into every GUI process; the first one that presents is logged until it exits. DirectDraw/D3D 5-7 through the surface vtables; Glide <code>grBufferSwap</code> and <code>wglSwapBuffers</code> with a 5-byte JMP in the process's own copy; gdi32 <code>SwapBuffers</code> through the IAT. Per present: RDTSC into a lock-free shared ring, and the loader writes the COM port. No proxy DLLs, nothing replaced.</li>
-<li><b>Serial protocol</b>: a header (CPU clock from TSC calibration, DOS or Win98), a 9-byte record per frame (sync byte, frame count, TSC delta), start/stop markers.</li>
-<li><b>Host tools (Python)</b>: COM logger to CSV; stats (avg, min, 1% / 0.1% lows, frame-time graphs, multi-machine comparison). Later: an OpenCV analyzer for VGA capture recordings, merged with the serial timeline.</li>
-</ol>
-<p><b>Living next to NUKED SB-EMU:</b> FRAMELOG never hooks IRQ0 or touches the PIT, has no keyboard hotkeys or port 60h trap, uses its own COM port and traps VGA ports only. Measured cost on a Pentium II 450: about 0.35% of the game's CPU at 70 fps, no change to SBEMU / SC-55 load.</p>
-<p><b>Out of scope:</b> overlays, video recording, NT/2000, games in a Win98 DOS box (maybe later as a VxD).</p>
-</details>
+<p>How it works in one breath: the DOS part is a small resident program that spots page flips at the VGA ports; the Windows 98 part hooks the present calls of every 3D API inside the game. Both only stamp the time, and the host does all the maths. It never touches the timer, the keyboard or NUKED SB-EMU's ports, and costs about 0.35% of the CPU. Not planned: overlays, video recording, NT/2000/XP.</p>
+<p>Full details in the Guide: <a href="guide/Serial-Protocol.html">Serial Protocol</a> and <a href="guide/Known-Issues-and-Roadmap.html">Known Issues and Roadmap</a>.</p>
 <div class="top"><a href="#top">back to top</a></div>
 </section>
 
