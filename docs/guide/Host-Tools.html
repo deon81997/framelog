@@ -41,7 +41,7 @@
 <li><a href="Changelog.html">Changelog</a></li>
 <li><a href="Serial-Protocol.html">Serial Protocol</a></li>
 </ul>
-<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test10">Download test10</a></strong></p>
+<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test13">Download test13</a></strong></p>
       </details>
     </nav>
     <main class="guide-body wiki">
@@ -64,7 +64,45 @@ is an emulator.</p>
 <p>While it records (since test9) it shows one status line that updates every second: frames so far, fps over the last
 second and since the start, the slowest recent frame and any lost frames. It also tells you when the game PC is
 connected but hasn't drawn anything yet. <code>--no-live</code> turns the line off; the CSV is the same either way. On Windows,
-<code>FLLOG.BAT</code> in the host zip does the same with a double-click.</p>
+<code>FLLOG.BAT</code> in the host zip does the same with a double-click, and <code>REPORT.BAT</code> builds the report pages.</p>
+<h3 id="when-nothing-arrives-since-test11">When nothing arrives (since test11)</h3>
+<p><code>fllog.py</code> tells you plainly what's wrong with the link instead of leaving you with an empty CSV:</p>
+<div class="tablewrap"><table class="grid">
+<thead>
+<tr>
+<th>It says</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PORT BUSY</strong></td>
+<td>Another program has the COM port open (a terminal, a second logger). Close it.</td>
+</tr>
+<tr>
+<td><strong>NO SUCH PORT</strong></td>
+<td>That port doesn't exist; it lists the ones that do.</td>
+</tr>
+<tr>
+<td><strong>NO BYTES AT ALL from the game PC</strong></td>
+<td>Not one byte came over the cable: check the cable, the game PC's BIOS or the dock. It's not the game. The empty CSV is deleted.</td>
+</tr>
+<tr>
+<td>Bytes came but no FRAMELOG frame</td>
+<td>The two ends use different baud rates.</td>
+</tr>
+</tbody>
+</table></div>
+<p>If no byte arrives for 15 seconds while it waits, it says so on the live line too. <code>FLLOG.BAT</code> reacts to each of these
+(exit codes 2, 3 and 1).</p>
+<p>To test the cable on its own, double-click <strong><code>LINKTEST.BAT</code></strong> (or run <code>fllog.py COM3 --raw --baud 9600</code>): it prints
+every byte it receives. Then on the game PC, in plain DOS, type <code>MODE COM1:9600,N,8,1</code> and <code>ECHO HELLO &gt; COM1</code>. HELLO
+on the host means the cable and both ports work. <code>HOST.TXT</code> in the zip has the whole "No bytes" checklist, and
+<a href="Quick-Start.html">Quick Start</a> has the short version.</p>
+<h3 id="the-video-card-test-since-test13">The video-card test (since test13)</h3>
+<p><code>CARDS.BAT</code> drives the card test from the host: you give it the port and the PC's name once, then pick a part (1-3
+for DOS, 4 for Windows 98). Each step on the retro PC is logged to its own CSV in <code>results\&lt;PC name&gt;\</code>. The steps
+are on <a href="Quick-Start.html">Quick Start</a>.</p>
 <h3 id="labelling-your-runs">Labelling your runs</h3>
 <p>Each CSV starts with a few <code># key=value</code> lines describing the run. The game PC fills most of them in by itself (card,
 resolution, CPU...), but you can add or override anything:</p>

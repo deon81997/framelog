@@ -109,3 +109,8 @@ Add `spin` to make it count spare CPU time (that's how the cost numbers on [[Mea
 | `D3D8TEST` / `D3D9TEST [win] [sc] N FPS` | Direct3D 8 / 9, full screen or windowed (`win`) |
 
 If everything is right, the host sees N-1 frames, each 1000/FPS milliseconds long, with none lost.
+
+`CARDS98.BAT` in the `WIN98` folder runs DDTEST, D3DTEST, GLTEST and the Quake II software timedemo one after another
+with FRAMELOG, then copies the logs to `C:\FLRES`. It takes about three minutes and is part 4 of the card test on
+[[Quick Start]] (pick part 4 in `CARDS.BAT` on the host first). Quake II is looked for in `C:\QUAKE2`, or give its
+folder: `CARDS98 D:\GAMES\QUAKE2`.

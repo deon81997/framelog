@@ -3,12 +3,36 @@
 Every build so far is a test build. They're on the [releases page](https://github.com/deon81997/framelog/releases),
 and each zip has the DOS, Windows 98 and host parts together.
 
-## Coming in the next build (on main, after test10)
+## test13 (November 23, 2026)
 
-**More DOS Glide games: Tomb Raider 3Dfx and Battle Arena Toshinden 2 3Dfx.** These demos use the older Glide 2.03,
-which FRAMELOG now finds as well. On 86Box's Voodoo Graphics every buffer swap was logged with none lost: Tomb
-Raider ran at about 30 fps and Toshinden 2's fights at about 51 fps. The Redguard demo now quits cleanly in the test
-rig, and its swaps match the logged frames exactly (1275 of 1275, about 29 fps).
+**Test your own video card without typing.** On the host, double-click `CARDS.BAT`. On the retro PC run `CARDS1`,
+`CARDS2` (and `CARDS3` if it asks) in DOS, and double-click `WIN98\CARDS98.BAT` in Windows 98. Each step waits for a
+key press, Duke Nukem 3D's screen mode is set for you and put back afterwards, and the CSVs and logs land in one
+folder per PC. The steps are on [[Quick Start]]. `FRAMELOG.EXE` itself is the same as in test12.
+
+## test12 (November 23, 2026)
+
+**Tested on seven video cards, and banked VESA games log now.** FLIP, VESA flips, Duke Nukem 3D and Windows 98
+(DirectDraw, Direct3D, OpenGL and Quake II) ran on 86Box with a Cirrus, an S3 Trio64 and ViRGE, a Tseng ET4000, a
+Matrox Mystique, an ATI Mach64 and a Voodoo3. No frames were lost anywhere, Quake II stayed within 0.3% of its own
+fps, and every CSV named the right card. The results are on [[Game Coverage]].
+
+On older VESA cards (VBE 1.2: S3, Cirrus, Tseng) Duke Nukem 3D at 640x480 doesn't flip pages. It copies each frame
+to the screen in 64 KB banks. The new `FRAMELOG /BANK` counts a frame each time the game's bank switches wrap back to
+the top of the screen, and `/STATUS` now counts bank switches, so it tells you when you need `/BANK`.
+
+This build's FRAMELOG.EXE also finds **Glide 2.03**, the older Glide that the Tomb Raider 3Dfx and Battle Arena
+Toshinden 2 3Dfx demos have built in. On 86Box's Voodoo Graphics every buffer swap was logged with none lost: Tomb
+Raider ran at about 30 fps and Toshinden 2's fights at about 51 fps.
+
+## test11 (November 23, 2026)
+
+**Clear answers when the serial link is dead.** `FLLOG.BAT` now tells three problems apart: "PORT BUSY" (another
+program has the COM port), "NO SUCH PORT", and "NO BYTES AT ALL from the game PC" (the cable, the BIOS or the dock,
+not the game). Before, you got a Python error or an empty CSV. Bytes without frames means the two ends use different
+baud rates. The new `LINKTEST.BAT` listens at 9600 baud while the game PC types `MODE COM1:9600,N,8,1` and
+`ECHO HELLO > COM1`: HELLO on screen means the cable and ports work. `HOST.TXT` has a "No bytes" checklist. Only
+the host files changed; the DOS and Windows 98 files are test10's.
 
 ## test10 (November 18, 2026)
 

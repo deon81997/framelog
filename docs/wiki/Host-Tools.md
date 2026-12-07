@@ -29,7 +29,32 @@ is an emulator.
 While it records (since test9) it shows one status line that updates every second: frames so far, fps over the last
 second and since the start, the slowest recent frame and any lost frames. It also tells you when the game PC is
 connected but hasn't drawn anything yet. `--no-live` turns the line off; the CSV is the same either way. On Windows,
-`FLLOG.BAT` in the host zip does the same with a double-click.
+`FLLOG.BAT` in the host zip does the same with a double-click, and `REPORT.BAT` builds the report pages.
+
+### When nothing arrives (since test11)
+
+`fllog.py` tells you plainly what's wrong with the link instead of leaving you with an empty CSV:
+
+| It says | What it means |
+|---|---|
+| **PORT BUSY** | Another program has the COM port open (a terminal, a second logger). Close it. |
+| **NO SUCH PORT** | That port doesn't exist; it lists the ones that do. |
+| **NO BYTES AT ALL from the game PC** | Not one byte came over the cable: check the cable, the game PC's BIOS or the dock. It's not the game. The empty CSV is deleted. |
+| Bytes came but no FRAMELOG frame | The two ends use different baud rates. |
+
+If no byte arrives for 15 seconds while it waits, it says so on the live line too. `FLLOG.BAT` reacts to each of these
+(exit codes 2, 3 and 1).
+
+To test the cable on its own, double-click **`LINKTEST.BAT`** (or run `fllog.py COM3 --raw --baud 9600`): it prints
+every byte it receives. Then on the game PC, in plain DOS, type `MODE COM1:9600,N,8,1` and `ECHO HELLO > COM1`. HELLO
+on the host means the cable and both ports work. `HOST.TXT` in the zip has the whole "No bytes" checklist, and
+[[Quick Start]] has the short version.
+
+### The video-card test (since test13)
+
+`CARDS.BAT` drives the card test from the host: you give it the port and the PC's name once, then pick a part (1-3
+for DOS, 4 for Windows 98). Each step on the retro PC is logged to its own CSV in `results\<PC name>\`. The steps
+are on [[Quick Start]].
 
 ### Labelling your runs
 

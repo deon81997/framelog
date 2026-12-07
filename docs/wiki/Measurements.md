@@ -24,6 +24,12 @@ FRAMELOG usually logs a few more frames than a timedemo reports, because it also
 console. Comparing the matching stretch gives the near-perfect numbers above.
 
 On DOS, Duke Nukem 3D, Rise of the Triad and the FLIP test program all log their page flips with no lost frames.
+The DOS Glide demos match swap for swap: Carmageddon 6887 of 6887, Tomb Raider 3Dfx 2156 of 2156, Toshinden 2 3Dfx
+1761 of 1761.
+
+Across seven emulated video cards (test12: Cirrus, S3 Trio64 and ViRGE, Tseng ET4000, Matrox Mystique, ATI Mach64,
+Voodoo3) no frames were lost, and Quake II's software timedemo stayed within 0.3% of its own fps on every card. The
+details are on [[Game Coverage]].
 
 ## Does it slow the game down?
 
@@ -35,6 +41,9 @@ runs, so anything that small is just noise.
 |---|---|
 | DOS page flips at 70 fps | 0.35% |
 | DOS VESA flips, run info | nothing measurable |
+| DOS Glide (`GLIDE2X.OVL`) at 50 fps | -0.08% and -0.06%, within the noise |
+| DOS Glide built into the game | nothing measurable while playing; 0.2-0.3 s once while the game loads |
+| DOS `/BANK` on banked VESA | -0.09%, within the noise |
 | Windows DirectDraw, Direct3D 6/8/9, OpenGL, Glide | all within the noise |
 
 And measured in the games themselves:

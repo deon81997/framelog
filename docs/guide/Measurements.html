@@ -41,7 +41,7 @@
 <li><a href="Changelog.html">Changelog</a></li>
 <li><a href="Serial-Protocol.html">Serial Protocol</a></li>
 </ul>
-<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test10">Download test10</a></strong></p>
+<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test13">Download test13</a></strong></p>
       </details>
     </nav>
     <main class="guide-body wiki">
@@ -92,7 +92,12 @@ while it watches. Here's how FRAMELOG does on both so far.</p>
 frames, so N frames on screen make N-1 frame times.</p>
 <p>FRAMELOG usually logs a few more frames than a timedemo reports, because it also sees the loading screen and the
 console. Comparing the matching stretch gives the near-perfect numbers above.</p>
-<p>On DOS, Duke Nukem 3D, Rise of the Triad and the FLIP test program all log their page flips with no lost frames.</p>
+<p>On DOS, Duke Nukem 3D, Rise of the Triad and the FLIP test program all log their page flips with no lost frames.
+The DOS Glide demos match swap for swap: Carmageddon 6887 of 6887, Tomb Raider 3Dfx 2156 of 2156, Toshinden 2 3Dfx
+1761 of 1761.</p>
+<p>Across seven emulated video cards (test12: Cirrus, S3 Trio64 and ViRGE, Tseng ET4000, Matrox Mystique, ATI Mach64,
+Voodoo3) no frames were lost, and Quake II's software timedemo stayed within 0.3% of its own fps on every card. The
+details are on <a href="Game-Coverage.html">Game Coverage</a>.</p>
 <h2 id="does-it-slow-the-game-down">Does it slow the game down?</h2>
 <p>To measure that, the test programs count how much spare CPU time they have between frames, once with FRAMELOG
 logging and once without. The difference is FRAMELOG's cost. The emulator wobbles by about half a percent between
@@ -112,6 +117,18 @@ runs, so anything that small is just noise.</p>
 <tr>
 <td>DOS VESA flips, run info</td>
 <td>nothing measurable</td>
+</tr>
+<tr>
+<td>DOS Glide (<code>GLIDE2X.OVL</code>) at 50 fps</td>
+<td>-0.08% and -0.06%, within the noise</td>
+</tr>
+<tr>
+<td>DOS Glide built into the game</td>
+<td>nothing measurable while playing; 0.2-0.3 s once while the game loads</td>
+</tr>
+<tr>
+<td>DOS <code>/BANK</code> on banked VESA</td>
+<td>-0.09%, within the noise</td>
 </tr>
 <tr>
 <td>Windows DirectDraw, Direct3D 6/8/9, OpenGL, Glide</td>

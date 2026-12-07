@@ -41,15 +41,19 @@
 <li><a href="Changelog.html">Changelog</a></li>
 <li><a href="Serial-Protocol.html">Serial Protocol</a></li>
 </ul>
-<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test10">Download test10</a></strong></p>
+<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test13">Download test13</a></strong></p>
       </details>
     </nav>
     <main class="guide-body wiki">
 <h1 id="hardware-test-checklist">Hardware Test Checklist</h1>
 <p>Everything so far was tested in emulators, and real PCs always find new ways to surprise you. This is the list I run
 on my Dell Latitude D810 and ASUS P5PE-VM with
-<a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test6">v0.1-test6</a>. If you'd like to help, run any part of it
-on your own machine and send me the results.</p>
+<a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test13">v0.1-test13</a>. If you'd like to help, run any part of
+it on your own machine and send me the results.</p>
+<p><strong>The quick way (test13):</strong> the card test does most of the DOS and Windows 98 steps below by itself: <code>CARDS.BAT</code> on
+the host, <code>CARDS1</code> / <code>CARDS2</code> / <code>CARDS3</code> in DOS and <code>WIN98\CARDS98.BAT</code> in Windows 98. The steps are on
+<a href="Quick-Start.html">Quick Start</a>. Send the host's <code>results\&lt;PC name&gt;\</code> folder and <code>C:\FLRES</code> from the retro PC. The lists below are
+the same checks by hand, plus the ones the card test doesn't cover.</p>
 <p>Name the CSV files <code>game-machine.csv</code> (like <code>duke-d810.csv</code>) so they don't get mixed up.</p>
 <h2 id="dos">DOS</h2>
 <ul>
@@ -58,6 +62,9 @@ on your own machine and send me the results.</p>
 <li>[ ] <code>FLIP 20 70 10 B</code>, the same with VESA flips. Still about 70 fps?</li>
 <li>[ ] Duke Nukem 3D attract demo with <code>ScreenMode = 0</code>, once without FRAMELOG and once with it.</li>
 <li>[ ] Duke Nukem 3D in VESA (<code>ScreenMode = 1</code>, 640x480) with FRAMELOG, then <code>FRAMELOG /STATUS</code> again.</li>
+<li>[ ] If <code>/STATUS</code> shows bank switches but Duke logged no frames: reboot, load FRAMELOG with <code>/BANK</code>, run Duke at
+      640x480 again, then <code>FLIP 20 70 10 K</code>.</li>
+<li>[ ] Reboot, load FRAMELOG with <code>/3DA</code> and run <code>FLIP 20 35 10 V</code>.</li>
 <li>[ ] Doom: <code>DOOM -timedemo demo3</code> without and with FRAMELOG. The "realtics" number should match.</li>
 <li>[ ] Look at the top of a CSV: do the <code>gpu</code>, <code>driver</code>, <code>res</code>, <code>depth</code> and <code>cpu</code> lines match your card, CPU and the
       game's mode? (Duke ScreenMode 0 should say 320x200 X; ScreenMode 1 should say 640x480 VESA.)</li>
@@ -70,7 +77,7 @@ on your own machine and send me the results.</p>
       <code>GLTEST 300 30</code>. Each should give N-1 frames of 33.3 ms, with the right card and driver in the CSV.</li>
 <li>[ ] The Quake II OpenGL timedemo (command line on <a href="Game-Coverage.html">Game Coverage</a>). How does FRAMELOG's fps compare with Quake
       II's own?</li>
-<li>[ ] The same with the <strong>software renderer</strong> (<code>+set vid_ref soft +set sw_mode 3</code>). This one is new in test6.</li>
+<li>[ ] The same with the <strong>software renderer</strong> (<code>+set vid_ref soft +set sw_mode 3</code>). This one works since test6.</li>
 <li>[ ] The Forsaken demo (Play Demo, biodome.dmo): its AVG fps against FRAMELOG's.</li>
 <li>[ ] 3DMark99 Max, Game 1 and Game 2. It doesn't run in the emulator, so this is its first real test. Registering it
       as Pro lets you pick tests and buffering: Register, name <code>Futuremark</code>, code <code>78TR2-8DBDU-BMXXS</code> (a free key

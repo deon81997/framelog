@@ -11,7 +11,7 @@ The full list with ready-made suite lines lives in serial-bench's
 | Game | How it draws | Works? | How to benchmark it |
 |---|---|---|---|
 | Duke Nukem 3D 1.3D | ScreenMode 0, 320x200 page flips | ✅ Yes: 2508 frames, none lost | Attract demo. In DUKE3D.CFG: `ScreenMode = 0`, Sound Blaster on IRQ 7 |
-| Duke Nukem 3D 1.3D | ScreenMode 1, 640x480 VESA | ✅ Yes: about 18 fps on 86Box's Voodoo3 | Attract demo, `ScreenMode = 1` |
+| Duke Nukem 3D 1.3D | ScreenMode 1, 640x480 VESA | ✅ Yes: flips on VBE 2.0 and newer cards (about 18 fps on 86Box's Voodoo3); on VBE 1.2 cards it copies in banks, so load FRAMELOG with `/BANK` (test12) | Attract demo, `ScreenMode = 1` |
 | Duke Nukem 3D 1.3D | ScreenMode 2, buffered | ❌ Not with a trap: never flips | Needs a capture card |
 | Rise of the Triad 1.3 | Mode X page flips | ⚠️ Mostly: about 30 fps, with regular ~65 ms hitches I can't explain yet | Attract demo. Run SNDSETUP first (8-bit sound effects) |
 | Heretic 1.2 | Copies to the screen | ❌ Not with a trap | Needs a capture card |
@@ -27,9 +27,31 @@ Tested on 86Box's Voodoo Graphics (Voodoo 1) with HDPMI32i. See [[DOS FRAMELOG]]
 | Archimedean Dynasty demo | GLIDE2X.OVL | ✅ Yes: every swap logged, none lost, 95-148 fps | `DOS4GW FIGHT3 solo` |
 | Redguard demo | GLIDE2X.OVL (borrowed from Archimedean Dynasty) | ✅ Yes: 1275 of 1275 swaps, about 29 fps | `RGFX.EXE` |
 | Carmageddon Splat Pack demo | Built in (test10) | ✅ Yes: 6887 of 6887 swaps, race 41-52 fps | `CARM3DFX.EXE` |
-| Tomb Raider 3Dfx demo | Built in, Glide 2.03 (next build) | ✅ Yes: 2156 of 2156 swaps, about 30 fps | `TOMB.EXE` |
-| Battle Arena Toshinden 2 3Dfx demo | Built in, Glide 2.03 (next build) | ✅ Yes: 1761 of 1761 swaps, fights about 51 fps | `TSD -fx` |
+| Tomb Raider 3Dfx demo | Built in, Glide 2.03 (test12) | ✅ Yes: 2156 of 2156 swaps, about 30 fps | `TOMB.EXE` |
+| Battle Arena Toshinden 2 3Dfx demo | Built in, Glide 2.03 (test12) | ✅ Yes: 1761 of 1761 swaps, fights about 51 fps | `TSD -fx` |
 | Screamer 2 demo | None (software only) | ➖ Nothing to hook | — |
+
+## Video cards (test12)
+
+All on 86Box with a Pentium II 450. In DOS, `FLIP 20 70` and the VESA version `FLIP 20 70 10 B` logged every flip
+with none lost at 70.00 fps on every card, Duke Nukem 3D in ScreenMode 0 lost nothing, and each CSV named the card
+from its own VESA BIOS.
+
+| Card | VESA | Duke 3D 640x480 (ScreenMode 1) |
+|---|---|---|
+| Cirrus GD5446 | VBE 1.2 | copies in banks: logs with `/BANK`, none lost |
+| S3 Trio64 | VBE 1.2 | copies in banks: logs with `/BANK`, none lost |
+| S3 ViRGE/DX | VBE 1.2 | copies in banks: logs with `/BANK`, none lost |
+| Tseng ET4000/W32p | VBE 1.2 | copies in banks: logs with `/BANK`, none lost |
+| Matrox Mystique | VBE 2.0 | Duke stops at its title screen in 86Box, with or without FRAMELOG (an emulator problem) |
+| ATI Mach64 | VBE 2.0 | flips, none lost |
+| 3dfx Voodoo3 3000 | VBE 3.0 | flips, none lost |
+
+In Windows 98 (Windows' own drivers, and 3dfx's driver for the Voodoo3) the test programs logged exactly what they drew: DDTEST 599
+of 600 frames, D3DTEST 299 of 300 on the ViRGE, Mystique and Voodoo3, and GLTEST 299 of 300 on the Voodoo3's OpenGL
+driver, which is the expected N-1. And Quake II's software timedemo stayed within 0.3% of its own fps on every card.
+86Box has no nVidia Riva/TNT, ATI Rage or Tseng ET6000, so those need real cards. FRAMELOG reads any card's VESA
+names the same way. Want to run the same tests on your own card? See [[Quick Start]] (test13 does it without typing).
 
 ## Windows 98 games
 

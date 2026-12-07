@@ -41,7 +41,7 @@
 <li><a href="Changelog.html">Changelog</a></li>
 <li><a href="Serial-Protocol.html">Serial Protocol</a></li>
 </ul>
-<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test10">Download test10</a></strong></p>
+<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test13">Download test13</a></strong></p>
       </details>
     </nav>
     <main class="guide-body wiki">
@@ -70,7 +70,7 @@ were tested in emulators (86Box with a Pentium II 450 unless it says otherwise).
 <tr>
 <td>Duke Nukem 3D 1.3D</td>
 <td>ScreenMode 1, 640x480 VESA</td>
-<td>✅ Yes: about 18 fps on 86Box's Voodoo3</td>
+<td>✅ Yes: flips on VBE 2.0 and newer cards (about 18 fps on 86Box's Voodoo3); on VBE 1.2 cards it copies in banks, so load FRAMELOG with <code>/BANK</code> (test12)</td>
 <td>Attract demo, <code>ScreenMode = 1</code></td>
 </tr>
 <tr>
@@ -137,13 +137,13 @@ were tested in emulators (86Box with a Pentium II 450 unless it says otherwise).
 </tr>
 <tr>
 <td>Tomb Raider 3Dfx demo</td>
-<td>Built in, Glide 2.03 (next build)</td>
+<td>Built in, Glide 2.03 (test12)</td>
 <td>✅ Yes: 2156 of 2156 swaps, about 30 fps</td>
 <td><code>TOMB.EXE</code></td>
 </tr>
 <tr>
 <td>Battle Arena Toshinden 2 3Dfx demo</td>
-<td>Built in, Glide 2.03 (next build)</td>
+<td>Built in, Glide 2.03 (test12)</td>
 <td>✅ Yes: 1761 of 1761 swaps, fights about 51 fps</td>
 <td><code>TSD -fx</code></td>
 </tr>
@@ -155,6 +155,61 @@ were tested in emulators (86Box with a Pentium II 450 unless it says otherwise).
 </tr>
 </tbody>
 </table></div>
+<h2 id="video-cards-test12">Video cards (test12)</h2>
+<p>All on 86Box with a Pentium II 450. In DOS, <code>FLIP 20 70</code> and the VESA version <code>FLIP 20 70 10 B</code> logged every flip
+with none lost at 70.00 fps on every card, Duke Nukem 3D in ScreenMode 0 lost nothing, and each CSV named the card
+from its own VESA BIOS.</p>
+<div class="tablewrap"><table class="grid">
+<thead>
+<tr>
+<th>Card</th>
+<th>VESA</th>
+<th>Duke 3D 640x480 (ScreenMode 1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cirrus GD5446</td>
+<td>VBE 1.2</td>
+<td>copies in banks: logs with <code>/BANK</code>, none lost</td>
+</tr>
+<tr>
+<td>S3 Trio64</td>
+<td>VBE 1.2</td>
+<td>copies in banks: logs with <code>/BANK</code>, none lost</td>
+</tr>
+<tr>
+<td>S3 ViRGE/DX</td>
+<td>VBE 1.2</td>
+<td>copies in banks: logs with <code>/BANK</code>, none lost</td>
+</tr>
+<tr>
+<td>Tseng ET4000/W32p</td>
+<td>VBE 1.2</td>
+<td>copies in banks: logs with <code>/BANK</code>, none lost</td>
+</tr>
+<tr>
+<td>Matrox Mystique</td>
+<td>VBE 2.0</td>
+<td>Duke stops at its title screen in 86Box, with or without FRAMELOG (an emulator problem)</td>
+</tr>
+<tr>
+<td>ATI Mach64</td>
+<td>VBE 2.0</td>
+<td>flips, none lost</td>
+</tr>
+<tr>
+<td>3dfx Voodoo3 3000</td>
+<td>VBE 3.0</td>
+<td>flips, none lost</td>
+</tr>
+</tbody>
+</table></div>
+<p>In Windows 98 (Windows' own drivers, and 3dfx's driver for the Voodoo3) the test programs logged exactly what they drew: DDTEST 599
+of 600 frames, D3DTEST 299 of 300 on the ViRGE, Mystique and Voodoo3, and GLTEST 299 of 300 on the Voodoo3's OpenGL
+driver, which is the expected N-1. And Quake II's software timedemo stayed within 0.3% of its own fps on every card.
+86Box has no nVidia Riva/TNT, ATI Rage or Tseng ET6000, so those need real cards. FRAMELOG reads any card's VESA
+names the same way. Want to run the same tests on your own card? See <a href="Quick-Start.html">Quick Start</a> (test13 does it without typing).</p>
 <h2 id="windows-98-games">Windows 98 games</h2>
 <p>Tested with a Voodoo3 3000 and the 3dfx 1.02.18 driver, and since test7 also with Voodoo Graphics, Voodoo2 and
 Voodoo Banshee.</p>
