@@ -444,25 +444,11 @@ def report():
 
 # ---------------------------------------------------------------- news ticker (no release asset needed)
 def ticker():
-    text = ('  +++ test6: Quake II\'s software renderer is timed too +++ new wiki with every switch explained '
-            '+++ Quake II: same 39.9 fps with or without FRAMELOG +++ Forsaken demo: 0.5% +++ real hardware next +++ ')
-    font = F('DejaVuSansMono-Bold.ttf', 13)
-    w, h = 600, 22
-    probe = ImageDraw.Draw(Image.new('L', (1, 1)))
-    tw = int(probe.textlength(text, font=font))
-    frames = []
-    step = 6
-    for k in range(tw // step):
-        im = Image.new('RGB', (w, h), (0, 0, 0))
-        d = crisp(ImageDraw.Draw(im))
-        x = -k * step
-        while x < w:
-            d.text((x, 3), text, font=font, fill=(255, 176, 0))
-            x += tw
-        for yy in range(0, h, 2):
-            d.line([0, yy, w, yy], fill=(0, 0, 0))
-        frames.append(im)
-    save(frames, 'ticker.gif', 60, scale=1)
+    """The ticker is made from the README's newest news by ticker_news.py (the Website workflow runs it
+    on every push too), so it never shows old news."""
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ticker_news.py')],
+                   check=True)
 
 
 ALL = ['title', 'construction', 'new', 'star', 'buttons', 'nav', 'counter', 'bar', 'award', 'vee', 'vee_hello',
