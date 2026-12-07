@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serial Protocol ~ FRAMELOG Guide</title>
+<link rel="icon" href="../90s/vee-small.gif">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<!-- Made by docs/build_guide.py from the GitHub wiki. Edit the wiki, then run the script again. -->
+<div class="page guide">
+  <div class="guide-top">
+    <a href="../index.html" class="guide-home"><img src="../90s/vee-small.gif" width="40" alt=""> <b>FRAMELOG</b></a>
+    <span class="guide-crumbs"><a href="../index.html">Homepage</a> &raquo; <a href="Home.html">Guide</a> &raquo; Serial Protocol</span>
+    <span class="guide-links"><a href="https://github.com/deon81997/framelog/releases/latest">Latest download</a> &middot; <a href="https://github.com/deon81997/framelog/wiki/Serial-Protocol">This page on GitHub</a></span>
+  </div>
+  <div class="guide-cols">
+    <nav class="guide-nav">
+      <details open class="guide-menu"><summary><b>~ Guide menu ~</b></summary>
+<p><strong>FRAMELOG</strong></p>
+<ul>
+<li><a href="Home.html">Home</a></li>
+<li><a href="Quick-Start.html">Quick Start</a></li>
+</ul>
+<p><strong>Using it</strong></p>
+<ul>
+<li><a href="DOS-FRAMELOG.html">DOS FRAMELOG</a></li>
+<li><a href="Windows-98-FRAMELOG.html">Windows 98 FRAMELOG</a></li>
+<li><a href="Host-Tools.html">Host Tools</a></li>
+</ul>
+<p><strong>Results</strong></p>
+<ul>
+<li><a href="Game-Coverage.html">Game Coverage</a></li>
+<li><a href="Measurements.html">Measurements</a></li>
+<li><a href="Hardware-Test-Checklist.html">Hardware Test Checklist</a></li>
+</ul>
+<p><strong>More</strong></p>
+<ul>
+<li><a href="Known-Issues-and-Roadmap.html">Known Issues and Roadmap</a></li>
+<li><a href="Changelog.html">Changelog</a></li>
+<li><a href="Serial-Protocol.html" class="here">Serial Protocol</a></li>
+</ul>
+<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test10">Download test10</a></strong></p>
+      </details>
+    </nav>
+    <main class="guide-body wiki">
+<h1 id="serial-protocol">Serial Protocol</h1>
+<p>This page is for the curious and for anyone writing their own host tool. It describes exactly what goes over the cable. It's small: the host sends single letters, and the game PC sends short fixed-size records with a checksum, so a garbled byte never derails a whole log.</p>
+<p>The master copy is <a href="https://github.com/deon81997/framelog/blob/main/docs/PROTOCOL.md">docs/PROTOCOL.md</a> in the repo; if this page and that file ever disagree, the file wins.</p>
+<p>One protocol for the DOS TSR and the Win98 hook DLL. 8N1, default 115200 baud, no flow control.
+Little-endian. All timing is in TSC ticks of the game PC; the header gives the TSC rate.</p>
+<h2 id="host---game-pc-single-bytes">Host -&gt; game PC (single bytes)</h2>
+<div class="tablewrap"><table class="grid">
+<thead>
+<tr>
+<th>Byte</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>S</code> (53h)</td>
+<td>start logging: game PC sends <code>H</code> header then <code>B</code> begin marker; ignored while logging (send <code>X</code> first to restart)</td>
+</tr>
+<tr>
+<td><code>X</code> (58h)</td>
+<td>stop logging: game PC sends <code>E</code> end marker</td>
+</tr>
+</tbody>
+</table></div>
+<p>The DOS TSR reads the UART only from inside its CRTC trap, so a command takes effect at the next CRTC
+write of a running game (a byte sent before the game starts waits in the UART FIFO). Unknown bytes are ignored.</p>
+<h2 id="game-pc---host-records">Game PC -&gt; host (records)</h2>
+<p>Every record: <code>A5h</code>, type byte, fixed-size payload (by type), checksum = (type + payload bytes) mod 256.
+Readers resync by scanning for <code>A5h</code> and dropping candidates whose checksum fails.</p>
+<div class="tablewrap"><table class="grid">
+<thead>
+<tr>
+<th>Type</th>
+<th>Payload</th>
+<th>Size</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>H</code></td>
+<td>ver u8 (=1), source u8 (0 DOS, 1 Win98), tsc_hz u32, modes u8, reserved u8</td>
+<td>8</td>
+<td>header, sent on start</td>
+</tr>
+<tr>
+<td><code>B</code></td>
+<td>tsc u64</td>
+<td>8</td>
+<td>begin: TSC at the moment logging started</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td>frame u16, delta u32</td>
+<td>6</td>
+<td>frame: number (low 16 bits, first = 1), TSC ticks since the previous frame (or since <code>B</code>)</td>
+</tr>
+<tr>
+<td><code>G</code></td>
+<td>frame u16, delta u64</td>
+<td>10</td>
+<td>same as <code>F</code> when the delta does not fit 32 bits</td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td>count u32</td>
+<td>4</td>
+<td>frames lost (ring overflow) since the last record; their time is inside the next delta</td>
+</tr>
+<tr>
+<td><code>E</code></td>
+<td>frames u32, lost u32</td>
+<td>8</td>
+<td>end: totals since <code>B</code></td>
+</tr>
+<tr>
+<td><code>M</code></td>
+<td>seq u8, text 15 bytes</td>
+<td>16</td>
+<td>metadata text chunk (see below)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>modes</code> bits: 0 CRTC start-address trap, 1 3DAh vsync poll, 2 VESA 4F07h, 3 real-mode (/RM), 4 Win98 swap hook.</p>
+<h2 id="m-metadata-run-info"><code>M</code> metadata (run info)</h2>
+<p>Optional; old hosts skip it (unknown type = junk, the checksum still frames it). Sent after <code>H</code>, before <code>B</code>, and again
+(a new block, seq 0) when the game PC's mode changes while logging, before the next frame record.</p>
+<ul>
+<li>Text = <code>key=value\n</code> lines, ASCII, split into 15-byte chunks with seq 0, 1, 2 ... (wraps at 255). The last chunk is
+  NUL-padded; a text that ends exactly on a chunk edge gets one more, all-NUL chunk.</li>
+<li>seq 0 starts a new block; a gap in seq drops the block. Keys are lower-cased; lines without <code>=</code> are ignored.</li>
+<li>Keys: <code>gpu</code>, <code>driver</code>, <code>res</code> (<code>640x480</code>), <code>depth</code> (bits), <code>cpu</code>, <code>game</code>, <code>mode</code>, plus any others (kept as CSV comments).</li>
+<li>DOS TSR (FRAMELOG, <code>/NOMETA</code> = none): <code>gpu</code> = VBE 4F00h OEM string (+ vendor / product names on VBE 2.0+), else
+  <code>VGA</code>; <code>driver</code> = <code>VBE x.y, OEM rev a.bb[, product rev]</code>; <code>res</code>/<code>depth</code>/<code>mode</code> = the current mode (VESA: the BIOS mode
+  list + 4F01h read at load, tracked through INT 10h 4F02h; VGA: 40:49h, mode 13h geometry from CRTC 01h/07h/09h/12h,
+  <code>mode=X</code> when chain-4 is off; text modes send <code>mode=text 03h</code> and no <code>res</code>); <code>cpu</code> = CPUID brand string, else
+  <code>&lt;vendor&gt; family F model M stepping S</code>, then <code>, N MHz</code> (the TSC rate of <code>H</code>). A mode set (INT 10h AH=00h / 4F02h) while
+  logging = a fresh block before the next frame.</li>
+<li>Win98 (FRAMELOG.EXE + FLHOOK.DLL, once per start): <code>game</code> (exe name), <code>gpu</code> + <code>driver</code> (DirectDraw GetDeviceIdentifier of the
+  game's own DirectDraw object; Glide 2 grGlideGetVersion + grSstQueryHardware type; Glide 3 grGetString; OpenGL
+  GL_RENDERER / GL_VENDOR + GL_VERSION), <code>res</code> + <code>depth</code> (DirectDraw: the primary surface at the first present; Glide 2:
+  grSstScreenWidth/Height, 16; OpenGL: the window's client size + desktop depth), <code>api</code> (ddraw-flip, ddraw-blt, glide2,
+  glide3, opengl, d3d8, d3d9; D3D8/9: gpu/driver = GetAdapterIdentifier, res/depth = the back buffer, <code>windowed=1</code>),
+  <code>d3d=1</code> (a Direct3D DLL is loaded; <code>8</code> / <code>9</code> for D3D8/9), <code>gl_dll</code> (the OpenGL DLL, e.g. 3dfxgl.dll), <code>pid</code>, <code>cpu</code>
+  (CPUID brand string, or the family/model name + TSC MHz), <code>os</code>, <code>hook</code> (FRAMELOG version).</li>
+<li>Cost: 19 bytes on the wire per chunk, once per start or mode set; nothing per frame.</li>
+</ul>
+<p>Host rule (serial-bench fllog.py): what the user gives (options, <code>--meta</code>, suite INI) wins; game-PC values fill empty
+keys; where both differ the game PC's value is kept as <code>pc_&lt;key&gt;</code>. A block after the first frame becomes one
+<code># change@N=key=value ...</code> CSV line (<code>key=</code> = gone) before frame N.</p>
+<h2 id="what-a-frame-is-win98-header-modes-bit-4">What a frame is (Win98, header modes bit 4)</h2>
+<p>One successful present of the logging process, timed at the call (RDTSC on entry, like PresentMon's
+MsBetweenPresents): <code>IDirectDrawSurface*::Flip</code> (DirectDraw and Direct3D 5-7 full screen), <code>Blt</code> or <code>BltFast</code> to the primary
+surface with a source surface until the process first flips (windowed DirectDraw/Direct3D; Quake II's software
+renderer presents with BltFast), Glide 2/3
+<code>grBufferSwap</code>, OpenGL <code>wglSwapBuffers</code> (any DLL exporting it: opengl32, 3dfx MiniGL) or gdi32 <code>SwapBuffers</code>.
+Calls that fail (<code>DDERR_WASSTILLDRAWING</code> ...) and calls nested inside another hooked present on the same thread do
+not count. The first process that presents while FRAMELOG runs is logged until it exits (then <code>E</code>, and the next
+<code>S</code> arms the next process). <code>S</code> takes effect at the next present: that present is the <code>B</code> moment (not a frame), so
+N presents after <code>S</code> give N-1 <code>F</code> records.</p>
+<h2 id="what-a-frame-is-dos">What a frame is (DOS)</h2>
+<p>A write to CRTC register 0Ch or 0Dh (start address high/low) through 3D4h/3D5h, 8-bit or <code>OUT 3D4h,AX</code>.
+Writes closer than 0.5 ms to the previous start-address write belong to the same flip; the frame time is
+the first write of the burst.</p>
+<p>With <code>/3DA</code> (header modes bit 1): a frame is the first vertical-retrace start (3DAh bit 3, 0 -&gt; 1) the game reads
+after it was away from 3DAh for at least 6 ms (<code>/3DA:ms</code>), i.e. one vsync wait = one frame even if it spans
+several retraces. CRTC writes then only pump the UART.</p>
+<h2 id="bandwidth">Bandwidth</h2>
+<p><code>F</code> = 9 bytes on the wire = 90 bits: 115200 baud carries 1280 frames/s; 9600 baud carries 106.</p>
+      <div class="top"><a href="#">^ back to top ^</a></div>
+    </main>
+  </div>
+  <footer class="guide-footer">
+<p>Something wrong, missing or confusing? <a href="https://github.com/deon81997/framelog/issues">Open an issue</a>. Wiki sources live in <code>docs/wiki/</code> in the repo.</p>
+  </footer>
+</div>
+<script>
+// Phones: start with the guide menu folded so the page text comes first.
+if (window.matchMedia && matchMedia("(max-width: 760px)").matches) {
+  var m = document.querySelector(".guide-menu"); if (m) m.open = false;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Start ~ FRAMELOG Guide</title>
+<link rel="icon" href="../90s/vee-small.gif">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<!-- Made by docs/build_guide.py from the GitHub wiki. Edit the wiki, then run the script again. -->
+<div class="page guide">
+  <div class="guide-top">
+    <a href="../index.html" class="guide-home"><img src="../90s/vee-small.gif" width="40" alt=""> <b>FRAMELOG</b></a>
+    <span class="guide-crumbs"><a href="../index.html">Homepage</a> &raquo; <a href="Home.html">Guide</a> &raquo; Quick Start</span>
+    <span class="guide-links"><a href="https://github.com/deon81997/framelog/releases/latest">Latest download</a> &middot; <a href="https://github.com/deon81997/framelog/wiki/Quick-Start">This page on GitHub</a></span>
+  </div>
+  <div class="guide-cols">
+    <nav class="guide-nav">
+      <details open class="guide-menu"><summary><b>~ Guide menu ~</b></summary>
+<p><strong>FRAMELOG</strong></p>
+<ul>
+<li><a href="Home.html">Home</a></li>
+<li><a href="Quick-Start.html" class="here">Quick Start</a></li>
+</ul>
+<p><strong>Using it</strong></p>
+<ul>
+<li><a href="DOS-FRAMELOG.html">DOS FRAMELOG</a></li>
+<li><a href="Windows-98-FRAMELOG.html">Windows 98 FRAMELOG</a></li>
+<li><a href="Host-Tools.html">Host Tools</a></li>
+</ul>
+<p><strong>Results</strong></p>
+<ul>
+<li><a href="Game-Coverage.html">Game Coverage</a></li>
+<li><a href="Measurements.html">Measurements</a></li>
+<li><a href="Hardware-Test-Checklist.html">Hardware Test Checklist</a></li>
+</ul>
+<p><strong>More</strong></p>
+<ul>
+<li><a href="Known-Issues-and-Roadmap.html">Known Issues and Roadmap</a></li>
+<li><a href="Changelog.html">Changelog</a></li>
+<li><a href="Serial-Protocol.html">Serial Protocol</a></li>
+</ul>
+<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test10">Download test10</a></strong></p>
+      </details>
+    </nav>
+    <main class="guide-body wiki">
+<h1 id="quick-start">Quick Start</h1>
+<p>This gets you from zero to your first frame-time graph. You need two PCs, one cable and about five minutes.</p>
+<p><img src="../90s/cable.gif" width="300" align="right" alt="Game PC and host PC joined by a null-modem cable"></p>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li><strong>The game PC</strong>: your retro machine, running DOS or Windows 98, with a COM port.</li>
+<li><strong>The host PC</strong>: anything that runs Python 3 (Windows or Linux), with a COM port or a cheap USB-serial adapter.</li>
+<li><strong>A null-modem cable.</strong> This is the one gotcha. A normal "straight" serial cable won't work; the send and receive
+  wires have to be crossed. If nothing arrives on the host, check the cable first.</li>
+<li><strong>The zip</strong>: <a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test10">FRAMELOG-0.1-test10.zip</a>. It has a
+  <code>FRAMELOG</code> folder (DOS), a <code>WIN98</code> folder and a <code>HOST</code> folder. The modern PC only needs the smaller
+  <code>FRAMELOG-HOST-0.1-test10.zip</code> from the same page.</li>
+</ul>
+<p><br clear="right"></p>
+<h2 id="step-1-set-up-the-host">Step 1: set up the host</h2>
+<p>Install Python 3, then the two libraries the tools need:</p>
+<pre><code>pip install pyserial matplotlib
+</code></pre>
+<p>Copy the <code>HOST</code> folder over and start the logger. It's fine to start it before the game; it just waits.</p>
+<pre><code>py fllog.py COM3 -o run.csv --label D810
+</code></pre>
+<p>On Linux that's <code>python3 fllog.py /dev/ttyUSB0 -o run.csv --label D810</code>. On Windows there's also a shortcut,
+<code>LOG.BAT COM3 run.csv D810</code>.</p>
+<h2 id="step-2a-a-dos-game-pc">Step 2a: a DOS game PC</h2>
+<p>Copy <code>FRAMELOG.EXE</code> to something like <code>C:\FRAMELOG</code>, and add this to <code>AUTOEXEC.BAT</code>:</p>
+<pre><code>C:\FRAMELOG\FRAMELOG /COM:1
+</code></pre>
+<p>It has to come <strong>after</strong> the <code>HDPMI32I.EXE -r -x</code> line (or after the SC55 line if you use NUKED SB-EMU), because
+FRAMELOG lives inside HDPMI32i. Reboot and you should see it print its COM port, baud rate and CPU speed.</p>
+<p>Want to try it before a real game? Run <code>FLIP 20 70</code>. It flips the screen 70 times a second for 20 seconds, so your
+log should show a nice flat line at 70 fps.</p>
+<h2 id="step-2b-a-windows-98-game-pc">Step 2b: a Windows 98 game PC</h2>
+<p>Copy <code>FRAMELOG.EXE</code> and <code>FLHOOK.DLL</code> into one folder. Then you have two choices:</p>
+<ul>
+<li>Run <code>FRAMELOG /COM:1</code>, then start your games the usual way. Every game that draws something gets logged in
+  turn.</li>
+<li>Or let FRAMELOG launch one game for you:</li>
+</ul>
+<p><code>FRAMELOG /COM:1 C:\QUAKE2\QUAKE2.EXE +timedemo 1 +demomap q2demo1.dm2</code></p>
+<p>When you're done, quit FRAMELOG with <strong>Q</strong>, <strong>Esc</strong> or <strong>Ctrl+C</strong> (or <code>FRAMELOG /STOP</code> from a batch file).
+Please always quit it before you shut down; it puts Windows' DirectDraw tables back the way it found them.</p>
+<p>To check the setup, <code>WIN98\TEST\DDTEST 600 30</code> should give you 599 frames at 33.3 ms each.</p>
+<h2 id="step-3-look-at-the-results">Step 3: look at the results</h2>
+<p>Press Ctrl+C on the host when the run is over, then:</p>
+<pre><code>py flstats.py run.csv --png run.png
+</code></pre>
+<p>You get average fps, the 1% and 0.1% lows (the numbers that tell you about stutter), and a frame-time graph. Give it
+several CSVs and it compares them. For a whole folder of runs there's an HTML report too:</p>
+<pre><code>py flreport.py results/ -o report/
+</code></pre>
+<p>All of that is explained on <strong><a href="Host-Tools.html">Host Tools</a></strong>.</p>
+      <div class="top"><a href="#">^ back to top ^</a></div>
+    </main>
+  </div>
+  <footer class="guide-footer">
+<p>Something wrong, missing or confusing? <a href="https://github.com/deon81997/framelog/issues">Open an issue</a>. Wiki sources live in <code>docs/wiki/</code> in the repo.</p>
+  </footer>
+</div>
+<script>
+// Phones: start with the guide menu folded so the page text comes first.
+if (window.matchMedia && matchMedia("(max-width: 760px)").matches) {
+  var m = document.querySelector(".guide-menu"); if (m) m.open = false;
+}
+</script>
+</body>
+</html>

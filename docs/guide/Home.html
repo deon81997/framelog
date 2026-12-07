@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home ~ FRAMELOG Guide</title>
+<link rel="icon" href="../90s/vee-small.gif">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<!-- Made by docs/build_guide.py from the GitHub wiki. Edit the wiki, then run the script again. -->
+<div class="page guide">
+  <div class="guide-top">
+    <a href="../index.html" class="guide-home"><img src="../90s/vee-small.gif" width="40" alt=""> <b>FRAMELOG</b></a>
+    <span class="guide-crumbs"><a href="../index.html">Homepage</a> &raquo; <a href="Home.html">Guide</a> &raquo; Home</span>
+    <span class="guide-links"><a href="https://github.com/deon81997/framelog/releases/latest">Latest download</a> &middot; <a href="https://github.com/deon81997/framelog/wiki/Home">This page on GitHub</a></span>
+  </div>
+  <div class="guide-cols">
+    <nav class="guide-nav">
+      <details open class="guide-menu"><summary><b>~ Guide menu ~</b></summary>
+<p><strong>FRAMELOG</strong></p>
+<ul>
+<li><a href="Home.html" class="here">Home</a></li>
+<li><a href="Quick-Start.html">Quick Start</a></li>
+</ul>
+<p><strong>Using it</strong></p>
+<ul>
+<li><a href="DOS-FRAMELOG.html">DOS FRAMELOG</a></li>
+<li><a href="Windows-98-FRAMELOG.html">Windows 98 FRAMELOG</a></li>
+<li><a href="Host-Tools.html">Host Tools</a></li>
+</ul>
+<p><strong>Results</strong></p>
+<ul>
+<li><a href="Game-Coverage.html">Game Coverage</a></li>
+<li><a href="Measurements.html">Measurements</a></li>
+<li><a href="Hardware-Test-Checklist.html">Hardware Test Checklist</a></li>
+</ul>
+<p><strong>More</strong></p>
+<ul>
+<li><a href="Known-Issues-and-Roadmap.html">Known Issues and Roadmap</a></li>
+<li><a href="Changelog.html">Changelog</a></li>
+<li><a href="Serial-Protocol.html">Serial Protocol</a></li>
+</ul>
+<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test10">Download test10</a></strong></p>
+      </details>
+    </nav>
+    <main class="guide-body wiki">
+<p align="center"><img src="../90s/title.gif" width="520" alt="FRAMELOG"></p>
+<h1 id="welcome-to-the-framelog-wiki">Welcome to the FRAMELOG wiki</h1>
+<p>FRAMELOG answers one question about old PCs: <strong>how smooth does this game actually run on this machine?</strong></p>
+<p>Average fps alone doesn't tell you much. A Voodoo3 that averages 60 fps but stutters every second feels worse than a
+card that holds a steady 45. To see that you need the time of every single frame, and on a 1999 PC that's harder
+than it sounds. FRAPS draws over your picture and writes to the disk while you play, and plain DOS has no tool like
+it at all.</p>
+<p>So FRAMELOG does it differently. The <strong>game PC</strong> notes the exact moment each frame reaches the screen and sends it
+down a <strong>serial cable</strong> to a <strong>second PC</strong>. The game PC does almost no extra work (well under 1% in every test so
+far). The second PC does the heavy lifting: saving, stats, graphs, reports.</p>
+<p align="center"><img src="../90s/vee-hello.gif" width="360" alt="Vee, the FRAMELOG mascot, says hi"></p>
+<h2 id="whats-in-the-box">What's in the box</h2>
+<p>There are three parts, all in one zip:</p>
+<ul>
+<li><strong>FRAMELOG for DOS</strong> sits in memory and notices every page flip a DOS game makes: plain VGA, Mode X and VESA,
+  plus every buffer swap in 3dfx Glide games.
+  It runs happily next to <a href="https://github.com/deon81997/NUKED-SBEMU">NUKED SB-EMU</a>.</li>
+<li><strong>FRAMELOG for Windows 98</strong> hooks the way a game puts a frame on screen: DirectDraw, Direct3D 5 to 9, Glide and
+  OpenGL. Everything happens in memory, so no game or system files are touched.</li>
+<li><strong>The host tools</strong> (from <a href="https://github.com/deon81997/serial-bench">serial-bench</a>) run on any modern PC. They log
+  the frames to CSV files, print the numbers, draw graphs, and build HTML pages that compare GPUs side by side.</li>
+</ul>
+<h2 id="where-to-go-next">Where to go next</h2>
+<p>New here? Start with <strong><a href="Quick-Start.html">Quick Start</a></strong>. You can have your first log in a few minutes.</p>
+<p>Then, depending on what you're doing:</p>
+<ul>
+<li>Logging DOS games: <strong><a href="DOS-FRAMELOG.html">DOS FRAMELOG</a></strong></li>
+<li>Logging Windows 98 games: <strong><a href="Windows-98-FRAMELOG.html">Windows 98 FRAMELOG</a></strong></li>
+<li>Turning logs into numbers and pretty pages: <strong><a href="Host-Tools.html">Host Tools</a></strong></li>
+<li>Wondering if your game works: <strong><a href="Game-Coverage.html">Game Coverage</a></strong></li>
+<li>Wondering if you can trust the numbers: <strong><a href="Measurements.html">Measurements</a></strong></li>
+<li>Testing on real hardware for me: <strong><a href="Hardware-Test-Checklist.html">Hardware Test Checklist</a></strong></li>
+<li>Curious how the bytes look on the wire: <strong><a href="Serial-Protocol.html">Serial Protocol</a></strong></li>
+<li>What's broken and what's next: <strong><a href="Known-Issues-and-Roadmap.html">Known Issues and Roadmap</a></strong>, <strong><a href="Changelog.html">Changelog</a></strong></li>
+</ul>
+<h2 id="download">Download</h2>
+<p>The current test build is <strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test6">v0.1-test6</a></strong>. It's
+still a test build: everything works in emulators, and real-hardware runs are next. If you try it, I'd love to see
+your CSVs!</p>
+<hr />
+<p><sub>FRAMELOG's code, docs and art are written by Claude, an AI by Anthropic. I pick what to build and test it on my
+real PCs.</sub></p>
+      <div class="top"><a href="#">^ back to top ^</a></div>
+    </main>
+  </div>
+  <footer class="guide-footer">
+<p>Something wrong, missing or confusing? <a href="https://github.com/deon81997/framelog/issues">Open an issue</a>. Wiki sources live in <code>docs/wiki/</code> in the repo.</p>
+  </footer>
+</div>
+<script>
+// Phones: start with the guide menu folded so the page text comes first.
+if (window.matchMedia && matchMedia("(max-width: 760px)").matches) {
+  var m = document.querySelector(".guide-menu"); if (m) m.open = false;
+}
+</script>
+</body>
+</html>

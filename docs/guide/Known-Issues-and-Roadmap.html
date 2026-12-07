@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Known Issues and Roadmap ~ FRAMELOG Guide</title>
+<link rel="icon" href="../90s/vee-small.gif">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<!-- Made by docs/build_guide.py from the GitHub wiki. Edit the wiki, then run the script again. -->
+<div class="page guide">
+  <div class="guide-top">
+    <a href="../index.html" class="guide-home"><img src="../90s/vee-small.gif" width="40" alt=""> <b>FRAMELOG</b></a>
+    <span class="guide-crumbs"><a href="../index.html">Homepage</a> &raquo; <a href="Home.html">Guide</a> &raquo; Known Issues and Roadmap</span>
+    <span class="guide-links"><a href="https://github.com/deon81997/framelog/releases/latest">Latest download</a> &middot; <a href="https://github.com/deon81997/framelog/wiki/Known-Issues-and-Roadmap">This page on GitHub</a></span>
+  </div>
+  <div class="guide-cols">
+    <nav class="guide-nav">
+      <details open class="guide-menu"><summary><b>~ Guide menu ~</b></summary>
+<p><strong>FRAMELOG</strong></p>
+<ul>
+<li><a href="Home.html">Home</a></li>
+<li><a href="Quick-Start.html">Quick Start</a></li>
+</ul>
+<p><strong>Using it</strong></p>
+<ul>
+<li><a href="DOS-FRAMELOG.html">DOS FRAMELOG</a></li>
+<li><a href="Windows-98-FRAMELOG.html">Windows 98 FRAMELOG</a></li>
+<li><a href="Host-Tools.html">Host Tools</a></li>
+</ul>
+<p><strong>Results</strong></p>
+<ul>
+<li><a href="Game-Coverage.html">Game Coverage</a></li>
+<li><a href="Measurements.html">Measurements</a></li>
+<li><a href="Hardware-Test-Checklist.html">Hardware Test Checklist</a></li>
+</ul>
+<p><strong>More</strong></p>
+<ul>
+<li><a href="Known-Issues-and-Roadmap.html" class="here">Known Issues and Roadmap</a></li>
+<li><a href="Changelog.html">Changelog</a></li>
+<li><a href="Serial-Protocol.html">Serial Protocol</a></li>
+</ul>
+<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test10">Download test10</a></strong></p>
+      </details>
+    </nav>
+    <main class="guide-body wiki">
+<h1 id="known-issues-and-roadmap">Known Issues and Roadmap</h1>
+<p><img src="../90s/construction.gif" width="200" align="right" alt="Under construction"></p>
+<p>FRAMELOG is still a test build, so here's what doesn't work yet and what's coming.</p>
+<p><br clear="right"></p>
+<h2 id="known-issues">Known issues</h2>
+<p><strong>Nothing tested on real hardware yet.</strong> Every result so far comes from 86Box and QEMU. That's the very next step;
+see the <a href="Hardware-Test-Checklist.html">Hardware Test Checklist</a>.</p>
+<p><strong>3DMark99 crashes on 86Box's Voodoo3.</strong> It shows garbage, then crashes the emulator or freezes Windows, with or
+without FRAMELOG. On the emulated Voodoo2 and Banshee it runs to the end, so it's the emulator's Voodoo3. Per-test
+numbers still need a real PC.</p>
+<p><strong>Real-mode DOS games aren't logged.</strong> FRAMELOG works with protected-mode games (DOS4GW, DJGPP, PMODE/W...). Real-mode
+support (<code>/RM</code>) is in progress. The tricky part: the layer that traps a real-mode game's port writes currently
+loses half of a 16-bit write, so half the page flips go missing.</p>
+<p><strong>Some DOS games can't be trapped at all.</strong> Heretic and Duke Nukem 3D in ScreenMode 2 copy each frame straight to the
+screen without flipping or waiting for anything. Nothing on the game PC can see those frames, so they need a VGA
+capture card and <code>flcap.py</code>.</p>
+<p><strong>Rise of the Triad shows regular ~65 ms hitches.</strong> They might be real or might be the emulator; not explained
+yet.</p>
+<p><strong>DOS Glide is only tested on an emulated Voodoo 1.</strong> Voodoo2 Glide files haven't been tried, and a few very old
+Glide 2.1x builds aren't recognised yet. If <code>/STATUS</code> shows a "last error" of 21-24 on the Static Glide line,
+please tell me the game.</p>
+<p><strong>The very last frame of a DOS Glide run can be missing from the CSV.</strong> It waits in FRAMELOG's buffer until the
+next event that never comes. One frame out of thousands; a fix is planned.</p>
+<p><strong>Some games hang in 86Box on certain Voodoo cards, with or without FRAMELOG:</strong> Expendable on Voodoo 1, Incoming
+in <code>-primary</code> mode on Voodoo3. Emulator problems, not FRAMELOG's.</p>
+<p><strong>Direct3D 9 on a Voodoo3</strong> fails with the 1.02.18 driver, because that driver is too old for D3D9. Direct3D 8
+works.</p>
+<p><strong>Killing FRAMELOG with End Task</strong> while a DirectDraw game runs leaves things half-hooked. Quit the game before you
+start FRAMELOG again.</p>
+<p>Fixed in test6: Quake II's software renderer used to log nothing. It turned out to put frames on screen with
+DirectDraw's <code>BltFast</code>, which FRAMELOG didn't watch yet.</p>
+<h2 id="whats-next">What's next</h2>
+<ol>
+<li><strong>Real hardware</strong>: the D810 and the P5PE-VM, DOS and Windows 98, finally including 3DMark99.</li>
+<li><strong>Real-mode DOS games</strong> (<code>/RM</code>).</li>
+<li><strong>A real Voodoo 1 / Voodoo2 PC</strong> for the DOS Glide games (done in 86Box since test8 and test10).</li>
+<li><strong>A real capture card</strong> for the games no trap can see.</li>
+<li><strong>More games and more GPUs</strong>, and proper side-by-side comparison pages with <code>flreport.py</code>.</li>
+</ol>
+      <div class="top"><a href="#">^ back to top ^</a></div>
+    </main>
+  </div>
+  <footer class="guide-footer">
+<p>Something wrong, missing or confusing? <a href="https://github.com/deon81997/framelog/issues">Open an issue</a>. Wiki sources live in <code>docs/wiki/</code> in the repo.</p>
+  </footer>
+</div>
+<script>
+// Phones: start with the guide menu folded so the page text comes first.
+if (window.matchMedia && matchMedia("(max-width: 760px)").matches) {
+  var m = document.querySelector(".guide-menu"); if (m) m.open = false;
+}
+</script>
+</body>
+</html>

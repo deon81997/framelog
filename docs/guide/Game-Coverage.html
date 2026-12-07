@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Coverage ~ FRAMELOG Guide</title>
+<link rel="icon" href="../90s/vee-small.gif">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<!-- Made by docs/build_guide.py from the GitHub wiki. Edit the wiki, then run the script again. -->
+<div class="page guide">
+  <div class="guide-top">
+    <a href="../index.html" class="guide-home"><img src="../90s/vee-small.gif" width="40" alt=""> <b>FRAMELOG</b></a>
+    <span class="guide-crumbs"><a href="../index.html">Homepage</a> &raquo; <a href="Home.html">Guide</a> &raquo; Game Coverage</span>
+    <span class="guide-links"><a href="https://github.com/deon81997/framelog/releases/latest">Latest download</a> &middot; <a href="https://github.com/deon81997/framelog/wiki/Game-Coverage">This page on GitHub</a></span>
+  </div>
+  <div class="guide-cols">
+    <nav class="guide-nav">
+      <details open class="guide-menu"><summary><b>~ Guide menu ~</b></summary>
+<p><strong>FRAMELOG</strong></p>
+<ul>
+<li><a href="Home.html">Home</a></li>
+<li><a href="Quick-Start.html">Quick Start</a></li>
+</ul>
+<p><strong>Using it</strong></p>
+<ul>
+<li><a href="DOS-FRAMELOG.html">DOS FRAMELOG</a></li>
+<li><a href="Windows-98-FRAMELOG.html">Windows 98 FRAMELOG</a></li>
+<li><a href="Host-Tools.html">Host Tools</a></li>
+</ul>
+<p><strong>Results</strong></p>
+<ul>
+<li><a href="Game-Coverage.html" class="here">Game Coverage</a></li>
+<li><a href="Measurements.html">Measurements</a></li>
+<li><a href="Hardware-Test-Checklist.html">Hardware Test Checklist</a></li>
+</ul>
+<p><strong>More</strong></p>
+<ul>
+<li><a href="Known-Issues-and-Roadmap.html">Known Issues and Roadmap</a></li>
+<li><a href="Changelog.html">Changelog</a></li>
+<li><a href="Serial-Protocol.html">Serial Protocol</a></li>
+</ul>
+<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test10">Download test10</a></strong></p>
+      </details>
+    </nav>
+    <main class="guide-body wiki">
+<h1 id="game-coverage">Game Coverage</h1>
+<p>Here's every game I've tried so far, whether FRAMELOG times it, and how to get a run you can repeat. All of these
+were tested in emulators (86Box with a Pentium II 450 unless it says otherwise). Real hardware is next.</p>
+<p>The full list with ready-made suite lines lives in serial-bench's
+<a href="https://github.com/deon81997/serial-bench/blob/main/docs/GAMES.md">GAMES.md</a>.</p>
+<h2 id="dos-games">DOS games</h2>
+<div class="tablewrap"><table class="grid">
+<thead>
+<tr>
+<th>Game</th>
+<th>How it draws</th>
+<th>Works?</th>
+<th>How to benchmark it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duke Nukem 3D 1.3D</td>
+<td>ScreenMode 0, 320x200 page flips</td>
+<td>✅ Yes: 2508 frames, none lost</td>
+<td>Attract demo. In DUKE3D.CFG: <code>ScreenMode = 0</code>, Sound Blaster on IRQ 7</td>
+</tr>
+<tr>
+<td>Duke Nukem 3D 1.3D</td>
+<td>ScreenMode 1, 640x480 VESA</td>
+<td>✅ Yes: about 18 fps on 86Box's Voodoo3</td>
+<td>Attract demo, <code>ScreenMode = 1</code></td>
+</tr>
+<tr>
+<td>Duke Nukem 3D 1.3D</td>
+<td>ScreenMode 2, buffered</td>
+<td>❌ Not with a trap: never flips</td>
+<td>Needs a capture card</td>
+</tr>
+<tr>
+<td>Rise of the Triad 1.3</td>
+<td>Mode X page flips</td>
+<td>⚠️ Mostly: about 30 fps, with regular ~65 ms hitches I can't explain yet</td>
+<td>Attract demo. Run SNDSETUP first (8-bit sound effects)</td>
+</tr>
+<tr>
+<td>Heretic 1.2</td>
+<td>Copies to the screen</td>
+<td>❌ Not with a trap</td>
+<td>Needs a capture card</td>
+</tr>
+<tr>
+<td>Doom</td>
+<td>Page flips</td>
+<td>❔ Should work, not tried yet</td>
+<td><code>DOOM -timedemo demo3</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="dos-glide-3dfx-games">DOS Glide (3dfx) games</h2>
+<p>Tested on 86Box's Voodoo Graphics (Voodoo 1) with HDPMI32i. See <a href="DOS-FRAMELOG.html">DOS FRAMELOG</a> for how to start them.</p>
+<div class="tablewrap"><table class="grid">
+<thead>
+<tr>
+<th>Game</th>
+<th>Glide</th>
+<th>Works?</th>
+<th>How to benchmark it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extreme Assault 1.1.1 demo</td>
+<td>GLIDE2X.OVL</td>
+<td>✅ Yes: every swap logged, none lost, about 29.5 fps in a mission</td>
+<td><code>3DFX.BAT</code></td>
+</tr>
+<tr>
+<td>Archimedean Dynasty demo</td>
+<td>GLIDE2X.OVL</td>
+<td>✅ Yes: every swap logged, none lost, 95-148 fps</td>
+<td><code>DOS4GW FIGHT3 solo</code></td>
+</tr>
+<tr>
+<td>Redguard demo</td>
+<td>GLIDE2X.OVL (borrowed from Archimedean Dynasty)</td>
+<td>✅ Yes: 1275 of 1275 swaps, about 29 fps</td>
+<td><code>RGFX.EXE</code></td>
+</tr>
+<tr>
+<td>Carmageddon Splat Pack demo</td>
+<td>Built in (test10)</td>
+<td>✅ Yes: 6887 of 6887 swaps, race 41-52 fps</td>
+<td><code>CARM3DFX.EXE</code></td>
+</tr>
+<tr>
+<td>Tomb Raider 3Dfx demo</td>
+<td>Built in, Glide 2.03 (next build)</td>
+<td>✅ Yes: 2156 of 2156 swaps, about 30 fps</td>
+<td><code>TOMB.EXE</code></td>
+</tr>
+<tr>
+<td>Battle Arena Toshinden 2 3Dfx demo</td>
+<td>Built in, Glide 2.03 (next build)</td>
+<td>✅ Yes: 1761 of 1761 swaps, fights about 51 fps</td>
+<td><code>TSD -fx</code></td>
+</tr>
+<tr>
+<td>Screamer 2 demo</td>
+<td>None (software only)</td>
+<td>➖ Nothing to hook</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="windows-98-games">Windows 98 games</h2>
+<p>Tested with a Voodoo3 3000 and the 3dfx 1.02.18 driver, and since test7 also with Voodoo Graphics, Voodoo2 and
+Voodoo Banshee.</p>
+<div class="tablewrap"><table class="grid">
+<thead>
+<tr>
+<th>Game</th>
+<th>API</th>
+<th>Works?</th>
+<th>How to benchmark it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quake II 3.14 demo</td>
+<td>OpenGL</td>
+<td>✅ Yes: within 1% of the game's own number</td>
+<td>Timedemo, see below</td>
+</tr>
+<tr>
+<td>Quake II 3.14 demo</td>
+<td>Software renderer, 640x480</td>
+<td>✅ Yes (new in test6): 39.9 fps, same as the game</td>
+<td>Timedemo + <code>+set vid_ref soft +set sw_mode 3</code></td>
+</tr>
+<tr>
+<td>Forsaken demo</td>
+<td>Direct3D</td>
+<td>✅ Yes: within 0.5%</td>
+<td>Play Demo, biodome.dmo</td>
+</tr>
+<tr>
+<td>Quake II 3.14 demo</td>
+<td>MiniGL / OpenGL on Voodoo 1, 2 and 3 (test7)</td>
+<td>✅ Yes: within 0.1 fps of the game everywhere</td>
+<td>Timedemo</td>
+</tr>
+<tr>
+<td>Incoming</td>
+<td>Direct3D on Voodoo2</td>
+<td>✅ Yes: 41.82 fps, same as the game</td>
+<td>Its own benchmark</td>
+</tr>
+<tr>
+<td>Unreal Tournament demo</td>
+<td>Glide on Voodoo3</td>
+<td>✅ Yes: 72.51 fps, same as the game</td>
+<td>TimeDemo with Hardcore off (with Hardcore on, UT's own number is 1.1x too high)</td>
+</tr>
+<tr>
+<td>Expendable demo</td>
+<td>Direct3D</td>
+<td>✅ Yes: about 1% off (the game's timer only counts whole seconds)</td>
+<td>Timedemo</td>
+</tr>
+<tr>
+<td>3DMark99 Max</td>
+<td>Direct3D 6</td>
+<td>⚠️ Runs to the end on Voodoo2 and Banshee in 86Box; crashes only on 86Box's Voodoo3</td>
+<td>Real hardware for per-test fps</td>
+</tr>
+</tbody>
+</table></div>
+<p>The test programs in <code>WIN98\TEST</code> (DirectDraw, Direct3D 6/8/9, OpenGL, Glide 2) all log exactly what they draw.</p>
+<h2 id="a-quake-ii-timedemo-that-quits-by-itself">A Quake II timedemo that quits by itself</h2>
+<p>The Quake II demo is picky: it won't run a config file, and it applies <code>+set</code> before the map loads. This command line
+runs the timedemo once and exits cleanly, so it fits a batch of benchmarks:</p>
+<pre><code>QUAKE2.EXE +set logfile 2 +set vid_fullscreen 1 +timedemo 1 +alias fin &quot;killserver; quit&quot; +alias go &quot;demomap q2demo1.dm2; set nextserver fin&quot; +go
+</code></pre>
+<p>Quake II writes its own result (<code>632 frames, N seconds: X fps</code>) to <code>baseq2\qconsole.log</code>, so you can check
+FRAMELOG's number against it.</p>
+<h2 id="tried-a-game-that-isnt-here">Tried a game that isn't here?</h2>
+<p>Please tell me! The useful details are: the game and its version, DOS or Windows, how it draws (VGA, Mode X, VESA,
+Glide, DirectDraw, Direct3D, OpenGL), whether FRAMELOG caught the frames, and how you got a repeatable run.</p>
+      <div class="top"><a href="#">^ back to top ^</a></div>
+    </main>
+  </div>
+  <footer class="guide-footer">
+<p>Something wrong, missing or confusing? <a href="https://github.com/deon81997/framelog/issues">Open an issue</a>. Wiki sources live in <code>docs/wiki/</code> in the repo.</p>
+  </footer>
+</div>
+<script>
+// Phones: start with the guide menu folded so the page text comes first.
+if (window.matchMedia && matchMedia("(max-width: 760px)").matches) {
+  var m = document.querySelector(".guide-menu"); if (m) m.open = false;
+}
+</script>
+</body>
+</html>
