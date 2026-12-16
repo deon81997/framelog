@@ -65,4 +65,10 @@ typedef struct IntContext //must be same as in HDPMI
 
 BOOL HDPMIPT_GetInterrupContext(INTCONTEXT* context);
 
+/* FRAMELOG /WATCH (patched HDPMI32i only): vendor function 0Fh, BL = 0 query, 1 callback, 2 gap, 3 set, 4 clear,
+ * 5 stats, 6 reset (dos/hdpmi/FLWATCH.ASM) */
+typedef struct { uint32_t eax, ebx, ecx, edx, esi, edi, cf; } HDPMIPT_WREGS;
+int HDPMIPT_WatchCall(HDPMIPT_WREGS* r);
+int HDPMIPT_WatchSetCallback(uint16_t port);
+
 #endif //_HDPMIPT_H_

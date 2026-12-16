@@ -8,9 +8,12 @@ SB=${SB:-/home/claude/serial-bench}; G=${G:-/tmp/g}; ZIP=$1; GAME=$2; SECS=${3:-
 mkdir -p $W
 if [ ! -f $W/pm.img ] || [ -n "${REBUILD:-}" ]; then
   sh $MUX/menustat/mkimg.sh "$ZIP" $W >/dev/null || exit 2
+  mcopy -o -i $W/pm.img@@32256 ::/NUKEDSB/FILES/HDPMI/HDPMI32I.EXE $W/hdpmi.stock
   mmd -i $W/pm.img@@32256 ::/G 2>/dev/null
   for g in duke heretic rott; do [ -d $G/$g ] && mcopy -o -s -i $W/pm.img@@32256 $G/$g ::/G/; done
 fi
+# HDPMI=path: this HDPMI32I.EXE replaces the pack's (SETUP copies it to C:\HDPMI); unset = the pack's own (stock)
+mcopy -o -i $W/pm.img@@32256 "${HDPMI:-$W/hdpmi.stock}" ::/NUKEDSB/FILES/HDPMI/HDPMI32I.EXE 2>/dev/null || { [ -n "${HDPMI:-}" ] && exit 2; }
 mcopy -o -i $W/pm.img@@32256 $H/../output/framelog.exe $H/../output/flip.exe $H/GAME.BAT ::/ || exit 2
 # configs: SB 220/7/1/5 (SBEMU default A220 I7 D1 H5), General MIDI on the MPU-401 330h (SC-55)
 printf '[Setup]\nSetupVersion = "1.3D"\n\n[Screen Setup]\nScreenMode = %s\nScreenWidth = %s\nScreenHeight = %s\n\n[Sound Setup]\nFXDevice = 0\nMusicDevice = 4\nFXVolume = 220\nMusicVolume = 200\nNumBits = 16\nMixRate = 22000\nNumChannels = 2\nNumVoices = 8\nSoundToggle = 1\nMusicToggle = 1\nVoiceToggle = 1\nAmbienceToggle = 1\nReverseStereo = 0\nBlasterAddress = 0x220\nBlasterInterrupt = 7\nBlasterDma8 = 1\nBlasterDma16 = 5\nBlasterType = 6\nBlasterEmu = 0x620\nMidiPort = 0x330\n\n[Comm Setup]\nUserPath = ""\nRTSName = "DUKE.RTS"\n' "${DUKEMODE:-2}" "${DUKEW:-320}" "${DUKEH:-200}" | sed 's/$/\r/' > $W/DUKE3D.CFG
@@ -24,11 +27,21 @@ printf '\n[Ports (COM & LPT)]\nserial1_enabled = 1\nserial1_device = pipe\n\n[Na
 pkill -f "socat.*vcom1"; rm -f /tmp/vcom1 /tmp/hcom1
 setsid socat pty,raw,echo=0,link=/tmp/vcom1 pty,raw,echo=0,link=/tmp/hcom1 < /dev/null > /dev/null 2>&1 & sleep 1
 printf '@ECHO OFF\r\nCALL C:\\GAME.BAT %s %s %s\r\n' $GAME "${NOFL:-fl}" "$FLOPT" > $W/T.BAT
-L=$GAME${NOFL:+-nofl}$(echo "$FLOPT" | tr -d '/' | tr A-Z a-z | sed 's/^./-&/')
+L=$GAME${NOFL:+-nofl}$(echo "$FLOPT" | tr -d '/' | tr A-Z a-z | sed 's/^./-&/')${TAG:+-$TAG}
+# WAV=1: 86Box sound -> $W/$L.wav (OpenAL Soft wave writer; needs MUXED run.sh honouring ALSOFT_DRIVERS)
+[ -n "${WAV:-}" ] && { printf '[general]\ndrivers = wave\n[wave]\nfile = %s\n' $W/$L.wav > $W/alsoft-$L.conf; export ALSOFT_DRIVERS=wave ALSOFT_CONF=$W/alsoft-$L.conf; }
+if [ "${ENG:-86box}" = qemu ]; then   # ENG=qemu: QEMU pentium3 + AC97 (CPU data breakpoints work there, /WATCH), COM1 -> TCP
+  port=$((21000 + RANDOM % 2000))
+  $MUX/common/run.sh -t $((SECS + ${BOOT:-60})) -k -s $W/$L.png $W/pm.img $W/T.BAT -- -chardev socket,id=c1,host=127.0.0.1,port=$port,server=on,wait=off -serial chardev:c1 > $W/$L.result 2>&1 &
+  rp=$!
+  for i in $(seq 100); do sleep 0.3; python3 $SB/fllog.py socket://127.0.0.1:$port -o $W/$L.csv --seconds $((SECS + ${BOOT:-60} - 5)) --label "qemu-$L" -q 2> $W/$L.fllog && break
+    grep -q "Connection refused\|could not open" $W/$L.fllog || break; done
+else
 $MUX/common/run.sh -e 86box -c $W/vm/86box.cfg -t $((SECS + 90)) -k -s $W/$L.png $W/pm.img $W/T.BAT > $W/$L.result 2>&1 &
-rp=$!
-python3 $SB/fllog.py /tmp/hcom1 -o $W/$L.csv --seconds $((SECS + 55)) --label "86box-PII450-$L" -q 2> $W/$L.fllog
+  rp=$!
+  python3 $SB/fllog.py /tmp/hcom1 -o $W/$L.csv --seconds $((SECS + 55)) --label "86box-PII450-$L" -q 2> $W/$L.fllog
+fi
 wait $rp; pkill -f "socat.*vcom1"
-d=$(sed -n 's/^work dir: //p' $W/$L.result); [ -n "$d" ] && { for f in FLST.TXT FLOUT.TXT SBOUT.TXT; do mcopy -o -i $d/disk.img@@32256 ::/$f $W/$L-$f 2>/dev/null; done; rm -rf $d; }
+d=$(sed -n 's/^work dir: //p' $W/$L.result); [ -n "$d" ] && { for f in FLST.TXT FLOUT.TXT SBOUT.TXT SC55/SBLOG.TXT MEM.TXT; do mcopy -o -i $d/disk.img@@32256 ::/$f $W/$L-$(basename $f) 2>/dev/null; done; rm -rf $d; }
 python3 $SB/flstats.py $W/$L.csv --skip ${SKIP:-0} --png $W/$L-graph.png
 grep "^#" $W/$L.csv | tr '\n' ' '; echo

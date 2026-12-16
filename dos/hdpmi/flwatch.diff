@@ -1,0 +1,530 @@
+diff --git a/Src/HDPMI/CLIENTS.ASM b/Src/HDPMI/CLIENTS.ASM
+index 847ce67..7c19ed8 100644
+--- a/Src/HDPMI/CLIENTS.ASM
++++ b/Src/HDPMI/CLIENTS.ASM
+@@ -373,6 +373,9 @@ endif
+ 	@dprintf "restoreclientstate: restored taskseg._Esp0=%lX", ss:taskseg._Esp0
+ if ?SAVEDR7
+ 	lodsd
++ifdef FLWATCH
++	call flw_fixdr7		;FRAMELOG watches stay armed across clients
++endif
+ 	mov dr7,eax
+ endif
+ 
+diff --git a/Src/HDPMI/EXTERNAL.INC b/Src/HDPMI/EXTERNAL.INC
+index 5fe88ec..b24bdf0 100644
+--- a/Src/HDPMI/EXTERNAL.INC
++++ b/Src/HDPMI/EXTERNAL.INC
+@@ -270,6 +270,14 @@ endif
+ if ?PMIOPL eq 0
+ externdef _I2f168A_Hdpmi_InOutExcHandler_back:abs
+ externdef _I2F168A_HDPMI_IOTP_BACK:abs
++ifdef FLWATCH
++externdef _FLW_BACK_:abs
++flw_int01 proto near
++externdef intr01_old:near
++flw_back proto near
++flw_api proto near
++flw_fixdr7 proto near
++endif
+ endif
+ if ?IRQ_ROUTE
+ externdef irqroutetable:R3PROC
+diff --git a/Src/HDPMI/FLWATCH.ASM b/Src/HDPMI/FLWATCH.ASM
+new file mode 100644
+index 0000000..a58a3ad
+--- /dev/null
++++ b/Src/HDPMI/FLWATCH.ASM
+@@ -0,0 +1,427 @@
++;--- FLWATCH.ASM: FRAMELOG write watches for HDPMI32i (build with -DFLWATCH).
++;--- (c) 2026 FRAMELOG project; HDPMI/HX is japheth's freeware, port-trap API crazii's.
++;---
++;--- One registered client (FRAMELOG, a TSR) gets up to 4 GLOBAL data-write breakpoints
++;--- (DR0-DR3, DR7 G bits) that stay armed for every later client (the game). On a hit:
++;---  - the #DB is a trap (the write is done), DR6 B0-B3 are cleared;
++;---  - hits closer than "gap" TSC ticks to the previous hit are only counted (ring 0);
++;---  - the first hit after a quiet gap calls FRAMELOG's port-trap entry as a synthesized
++;---    IN from its port (EAX = 'FW' shl 16, EDX = port, ECX = 0) on the ring-3 side, with
++;---    IF/TF/DF clear, then the game resumes with all its registers and flags restored;
++;---  - a hit from ring 0, V86/real mode, while the callback runs, or together with a
++;---    single-step trap (TF set in the interrupted EFLAGS) is only counted (skips); the single
++;---    step goes on to the old handler. DR6.BS is sticky: cleared with our B bits otherwise.
++;--- Any #DB that is not one of ours takes HDPMI's unchanged path (intr01_old).
++;---
++;--- API: INT 2Fh AX=168Ah "HDPMI" vendor entry, AX=0Fh (15), BL = function:
++;---  0 query            out: EAX = 'FLW1' (464C5731h), CF=0
++;---  1 set callback     CX:EDX = handler, SI = handler DS, DI = port passed in EDX
++;---                     (CX=0: no callback = hits are only counted)
++;---  2 set gap          ECX = gap in TSC ticks (0 = every hit calls back)
++;---  3 set watch        BH = slot 0-3, ESI = linear address, CL = length 1/2/4,
++;---                     CH = 1 write, 3 read/write          out: CF=1 bad args
++;---  4 clear watch      BH = slot 0-3 or 0FFh = all
++;---  5 statistics       out: EAX hits, ECX merged, EDX callbacks, ESI skipped, EDI DR7
++;---  6 reset            all watches off, no callback, statistics zero
++
++	.386
++
++	include hdpmi.inc
++	include external.inc
++
++	option proc:private
++
++ifdef FLWATCH
++
++externdef _FLW_BACK_:abs
++externdef intr01_old:near
++
++FLWSAVE struct          ;interrupted ring-3 context (push order of flw_int01)
++sGS		dd ?
++sFS		dd ?
++sES		dd ?
++sDS		dd ?
++sRegs	PUSHADS <>
++sFrame	IRET32 <>
++FLWSAVE ends
++
++_DATA16 segment
++flw_save	FLWSAVE <>
++flw_last	dd 0,0		;TSC of the previous hit (merge rule)
++flw_gap		dd 0		;gap in TSC ticks
++flw_off		dd 0		;callback offset
++flw_sel		dd 0		;callback code selector (0 = none)
++flw_dsel	dd 0		;callback data selector
++flw_port	dd 0		;port number passed in EDX
++flw_dr7		dd 0		;DR7 bits owned by us (enable + RW/LEN of our slots, GE)
++flw_dr7msk	dd -1		;NOT (our fields): DR7 AND this = DR7 without us
++flw_hits	dd 0
++flw_merged	dd 0
++flw_calls	dd 0
++flw_skips	dd 0
++flw_bmask	db 0		;DR6 B0-B3 bits of our slots
++flw_busy	db 0		;callback running
++_DATA16 ends
++
++_TEXT32 segment
++
++;--- entered with JMP from intr01 (ring 0, IRET32 frame on the stack, any #DB)
++
++flw_int01 proc public
++	push eax
++	mov eax, dr6
++	test al, ss:[flw_bmask]
++	jnz ours
++	pop eax
++	jmp intr01_old
++ours:
++	inc ss:[flw_hits]
++	test byte ptr [esp+4].IRET32.rFL+1, 1	;TF set: a single-step trap (HDPMI32i's CLI/STI emulation) too
++	jnz bs_too
++	and ax, 0BFF0h			;B0-B3 + BS off: BS is sticky (never cleared by the CPU), a stale one from an
++	mov dr6, eax			;earlier single step must not hide our hits
++	test byte ptr [esp+4].IRET32.rCS, 3	;from ring 0 (host): count only (EAX still pushed: frame at ESP+4)
++	jz skip
++	test byte ptr [esp+4].IRET32.rFL+2, 2	;from V86: count only (no ring-3 frame)
++	jnz skip
++	cmp ss:[flw_busy], 0
++	jnz skip
++	push edx
++	db 0Fh, 31h				;rdtsc
++	push edx
++	push eax
++	sub eax, ss:[flw_last+0]
++	sbb edx, ss:[flw_last+4]
++	pop ss:[flw_last+0]
++	pop ss:[flw_last+4]
++	jnz newframe			;>= 2^32 ticks since the last hit
++	cmp eax, ss:[flw_gap]
++	jae newframe
++	inc ss:[flw_merged]
++	pop edx
++	pop eax
++	iretd
++newframe:
++	pop edx
++	cmp ss:[flw_sel], 0
++	jz skip2
++	pop eax
++	jmp callback
++skip2:
++	inc ss:[flw_calls]		;no callback registered: "frames" still counted
++	pop eax
++	iretd
++bs_too:
++	and al, 0F0h			;our B bits off, BS kept for the old path
++	mov dr6, eax
++	inc ss:[flw_skips]
++	pop eax
++	jmp intr01_old
++skip:
++	inc ss:[flw_skips]
++	pop eax
++	iretd
++
++;--- save the game's context, then IRET to the ring-3 handler
++
++callback:
++	pushad
++	push ds
++	push es
++	push fs
++	push gs
++	cld
++	push ss
++	pop ds
++	push ss
++	pop es
++	mov esi, esp
++	mov edi, offset flw_save
++	mov ecx, sizeof FLWSAVE / 4
++	rep movsd
++	mov ss:[flw_busy], 1
++	inc ss:[flw_calls]
++	add esp, sizeof FLWSAVE	;ring-0 stack is empty again (frame saved)
++
++	mov ebp, ss:[flw_save].sFrame.rSP
++	mov eax, ss:[flw_save].sFrame.rSSd
++	mov es, ax
++	sub ebp, 8				;far return to the host: _INTSEL_:_FLW_BACK_
++	mov dword ptr es:[ebp+0], _FLW_BACK_
++	mov dword ptr es:[ebp+4], _INTSEL_
++	push eax				;ring-3 SS
++	push ebp				;ring-3 ESP
++	mov eax, ss:[flw_save].sFrame.rFL
++	and eax, not 0700h		;IF, TF, DF off
++	push eax
++	push ss:[flw_sel]
++	push ss:[flw_off]
++	mov edx, ss:[flw_port]
++	xor ecx, ecx			;"IN"
++	mov eax, 46570000h		;'FW' in the upper half
++	push ss:[flw_dsel]
++	pop ds
++	push ds
++	pop es
++	iretd
++	align 4
++flw_int01 endp
++
++;--- the handler did RETF to _INTSEL_:_FLW_BACK_: INT 30h dispatch brings us here
++;--- with a 5-dword IRET32 frame on an empty ring-0 stack (like the port-trap return).
++
++flw_back proc public
++	add esp, sizeof IRET32
++	push ss:[flw_save].sFrame.rSSd
++	push ss:[flw_save].sFrame.rSP
++	push ss:[flw_save].sFrame.rFL
++	push ss:[flw_save].sFrame.rCSd
++	push ss:[flw_save].sFrame.rIP
++	push ss:[flw_save].sRegs.rEAX
++	push ss:[flw_save].sRegs.rECX
++	push ss:[flw_save].sRegs.rEDX
++	push ss:[flw_save].sRegs.rEBX
++	push dword ptr ss:[flw_save.sRegs.rEBP+4]	;ESP slot (ignored by popad)
++	push ss:[flw_save].sRegs.rEBP
++	push ss:[flw_save].sRegs.rESI
++	push ss:[flw_save].sRegs.rEDI
++	push ss:[flw_save].sDS
++	push ss:[flw_save].sES
++	push ss:[flw_save].sFS
++	push ss:[flw_save].sGS
++	mov ss:[flw_busy], 0
++	pop gs
++	pop fs
++	pop es
++	pop ds
++	popad
++	iretd
++	align 4
++flw_back endp
++
++;--- client save/restore (CLIENTS.ASM, ?SAVEDR7): our DR7 fields survive any client's start/exit
++
++flw_fixdr7 proc public		;EAX = DR7 value to load -> our fields put back in
++	and eax, ss:[flw_dr7msk]
++	or eax, ss:[flw_dr7]
++	ret
++flw_fixdr7 endp
++
++
++;--- INT 2Fh 168Ah vendor function 0Fh (from I2FHDPMI.ASM), client registers live
++
++flw_api proc public
++	cmp bl, 0
++	jz fquery
++	cmp bl, 1
++	jz fsetcb
++	cmp bl, 2
++	jz fsetgap
++	cmp bl, 3
++	jz fsetwatch
++	cmp bl, 4
++	jz fclear
++	cmp bl, 5
++	jz fstats
++	cmp bl, 6
++	jz freset
++	stc
++	ret
++fquery:
++	mov eax, 464C5731h
++	clc
++	ret
++fsetcb:
++	movzx ecx, cx
++	mov ss:[flw_sel], ecx
++	mov ss:[flw_off], edx
++	movzx esi, si
++	mov ss:[flw_dsel], esi
++	movzx edi, di
++	mov ss:[flw_port], edi
++	clc
++	ret
++fsetgap:
++	mov ss:[flw_gap], ecx
++	clc
++	ret
++fstats:
++	mov eax, ss:[flw_hits]
++	mov ecx, ss:[flw_merged]
++	mov edx, ss:[flw_calls]
++	mov esi, ss:[flw_skips]
++	mov edi, dr7
++	clc
++	ret
++freset:
++	push eax
++	xor eax, eax
++	mov ss:[flw_sel], eax
++	mov ss:[flw_hits], eax
++	mov ss:[flw_merged], eax
++	mov ss:[flw_calls], eax
++	mov ss:[flw_skips], eax
++	pop eax
++	mov bh, 0FFh
++fclear:
++	pushad
++	cmp bh, 0FFh
++	jz clall
++	cmp bh, 3
++	ja badarg
++	mov cl, bh
++	call slotmask			;EDX = DR7 fields of slot CL
++	not edx
++	and ss:[flw_dr7], edx
++	jmp clcommon
++clall:
++	mov ss:[flw_dr7], 0
++clcommon:
++	mov eax, dr7
++	and eax, ss:[flw_dr7msk]	;drop all our old fields ...
++	or eax, ss:[flw_dr7]		;... put the remaining ones back
++	call newmask
++	mov dr7, eax
++	popad
++	clc
++	ret
++badarg:
++	popad
++	stc
++	ret
++fsetwatch:
++	pushad
++	cmp bh, 3
++	ja badarg
++	mov al, cl				;length 1/2/4 -> LEN 00/01/11
++	mov ah, 0
++	cmp al, 1
++	jz @F
++	mov ah, 1
++	cmp al, 2
++	jz @F
++	mov ah, 3
++	cmp al, 4
++	jnz badarg
++@@:
++	movzx edx, al			;alignment check: address must be a multiple of the length
++	dec edx
++	test esi, edx
++	jnz badarg
++	cmp ch, 1
++	jz @F
++	cmp ch, 3
++	jnz badarg
++@@:
++	shl ah, 2
++	or ah, ch				;AH = LEN:RW (4 bits)
++	mov cl, bh
++	movzx edi, ah
++	shl cl, 2
++	add cl, 16
++	shl edi, cl				;LEN:RW at bit 16+4n
++	mov cl, bh
++	add cl, cl
++	inc cl
++	mov eax, 1
++	shl eax, cl				;Gn at bit 2n+1
++	or edi, eax
++	or edi, 200h			;GE
++	mov cl, bh
++	call slotmask
++	not edx
++	and ss:[flw_dr7], edx	;old fields of the slot out
++	movzx ebx, bh
++	mov eax, esi
++	cmp bl, 0
++	jnz @F
++	mov dr0, eax
++	jmp setdone
++@@:
++	cmp bl, 1
++	jnz @F
++	mov dr1, eax
++	jmp setdone
++@@:
++	cmp bl, 2
++	jnz @F
++	mov dr2, eax
++	jmp setdone
++@@:
++	mov dr3, eax
++setdone:
++	mov eax, dr7
++	and eax, ss:[flw_dr7msk]
++	or ss:[flw_dr7], edi
++	or eax, ss:[flw_dr7]
++	call newmask
++	mov dr7, eax
++	popad
++	clc
++	ret
++
++;--- CL = slot -> EDX = its DR7 fields (Ln, Gn, RW/LEN)
++slotmask:
++	push ecx
++	mov edx, 0Fh
++	shl cl, 2
++	add cl, 16
++	shl edx, cl
++	pop ecx
++	push ecx
++	add cl, cl
++	push eax
++	mov eax, 3
++	shl eax, cl
++	or edx, eax
++	pop eax
++	pop ecx
++	ret
++
++;--- recompute flw_dr7msk (NOT our fields, GE kept for others when we own none) and flw_bmask from flw_dr7
++newmask:
++	push eax
++	push ecx
++	push edx
++	xor eax, eax			;fields
++	xor ch, ch				;B bits
++	mov cl, 0
++nm1:
++	mov edx, ss:[flw_dr7]
++	push ecx
++	add cl, cl
++	inc cl
++	bt edx, ecx				;Gn ours?
++	pop ecx
++	jnc nm2
++	push edx
++	call slotmask
++	or eax, edx
++	pop edx
++	mov dl, 1
++	shl dl, cl
++	or ch, dl
++nm2:
++	inc cl
++	cmp cl, 4
++	jb nm1
++	test eax, eax
++	jz @F
++	or eax, 200h			;GE is ours while we own a slot
++	or ss:[flw_dr7], 200h
++@@:
++	not eax
++	mov ss:[flw_dr7msk], eax
++	mov ss:[flw_bmask], ch
++	pop edx
++	pop ecx
++	pop eax
++	ret
++	align 4
++flw_api endp
++
++_TEXT32 ends
++
++endif ;FLWATCH
++
++	end
+diff --git a/Src/HDPMI/HDPMI.ASM b/Src/HDPMI/HDPMI.ASM
+index 684a353..5d76352 100644
+--- a/Src/HDPMI/HDPMI.ASM
++++ b/Src/HDPMI/HDPMI.ASM
+@@ -918,6 +918,9 @@ if ?VENDORAPI
+ if ?PMIOPL eq 0
+ 	@defx _I2f168A_Hdpmi_InOutExcHandler_back, _I2F168A_HDPMI_IOTP_BACK
+ endif
++ifdef FLWATCH
++	@defx flw_back, _FLW_BACK_	;FRAMELOG watch callback returns here (retf)
++endif
+ endif
+ if ?SUPI2F16840001
+ 	@defx _vxd_0001, _I2F1684_0001_
+@@ -2907,6 +2910,10 @@ TRAPCLIFRAME ends
+ 
+ intr01 proc
+ 
++ifdef FLWATCH
++	jmp flw_int01		;FRAMELOG watch hits; other #DB come back to intr01_old
++intr01_old::
++endif
+ if ?TRAP_CLISTI
+ 	or [esp].TRAPCLIFRAME.rFL, 200h
+ doneiret:
+diff --git a/Src/HDPMI/I2FHDPMI.ASM b/Src/HDPMI/I2FHDPMI.ASM
+index 9f711cd..d2a8c86 100644
+--- a/Src/HDPMI/I2FHDPMI.ASM
++++ b/Src/HDPMI/I2FHDPMI.ASM
+@@ -170,6 +170,9 @@ tab168a label word
+ 	@wofs is000c	; interrupt context
+ 	@wofs is000d
+ 	@wofs is000e
++  ifdef FLWATCH
++	@wofs is000f	; FRAMELOG write watches (FLWATCH.ASM)
++  endif
+ 
+  endif
+ MAX168A equ ($ - offset tab168a) / sizeof word
+@@ -423,6 +426,10 @@ else
+ 	clc
+ 	ret
+ endif
++ifdef FLWATCH
++is000f:
++	jmp flw_api
++endif
+ is000e:
+ 
+ ife ?IRQ_ROUTE
+diff --git a/Src/HDPMI/INIT.ASM b/Src/HDPMI/INIT.ASM
+index ad79f09..37afa9b 100644
+--- a/Src/HDPMI/INIT.ASM
++++ b/Src/HDPMI/INIT.ASM
+@@ -1086,6 +1086,9 @@ text42  db "%.EXE read error",0
+ endif
+ ife ?STUB
+ error4	db "% v",?VERMAJOR+'0',".",@CatStr(!",%?VERMINOR/10,%?VERMINOR mod 10,!")," (c) japheth 1993-2021"
++ifdef FLWATCH
++	db " + FRAMELOG"
++endif
+ ifdef _DEBUG
+ 	db @CatStr(!" [, %@Date, <, >, %@Time,  ]!")
+ endif

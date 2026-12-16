@@ -469,3 +469,46 @@ BOOL HDPMIPT_GetInterrupContext(INTCONTEXT* context)
     //DBG_DumpREG(&context->regs);
     return TRUE;
 }
+
+/* FRAMELOG /WATCH: patched HDPMI32i (FRAMELOG's, dos/hdpmi) vendor function 0Fh = global write watches on
+ * DR0-DR3. r->ebx low byte = function (see dos/hdpmi/FLWATCH.ASM); returns 1 = OK (CF clear). */
+int HDPMIPT_WatchCall(HDPMIPT_WREGS* r)
+{
+    if(HDPMIPT_Entry.es == 0 && HDPMIPT_Entry.edi == 0)
+    {
+        if(!HDPMIPT_GetVendorEntry(&HDPMIPT_Entry))
+            return 0;
+    }
+    asm volatile(
+    "pushl %%ebp \n\t"
+    "pushl %%es \n\t"
+    "pushl %%eax \n\t"                 /* r */
+    "movl 4(%%eax), %%ebx \n\t movl 8(%%eax), %%ecx \n\t movl 12(%%eax), %%edx \n\t"
+    "movl 16(%%eax), %%esi \n\t movl 20(%%eax), %%edi \n\t"
+    "movl $0x0F, %%eax \n\t"
+    "lcall *%1 \n\t"
+    "pushfl \n\t"
+    "pushl %%eax \n\t"
+    "movl 8(%%esp), %%eax \n\t"        /* r */
+    "popl (%%eax) \n\t"
+    "movl %%ebx, 4(%%eax) \n\t movl %%ecx, 8(%%eax) \n\t movl %%edx, 12(%%eax) \n\t"
+    "movl %%esi, 16(%%eax) \n\t movl %%edi, 20(%%eax) \n\t"
+    "popl %%ebx \n\t andl $1, %%ebx \n\t movl %%ebx, 24(%%eax) \n\t"
+    "popl %%eax \n\t popl %%es \n\t popl %%ebp \n\t"
+    :
+    : "a"(r), "m"(HDPMIPT_Entry)
+    : "ebx", "ecx", "edx", "esi", "edi", "memory", "cc"
+    );
+    return !r->cf;
+}
+
+/* the watch callback = our port-trap entry, called as IN from `port` with EAX = 'FW' << 16 */
+int HDPMIPT_WatchSetCallback(uint16_t port)
+{
+    HDPMIPT_WREGS r = { 0 };
+    uint16_t cs; asm("mov %%cs, %0" : "=r"(cs));
+    r.ebx = 1; r.ecx = cs; r.edx = (uint32_t)HDPMIPT_TrapHandlerWrapper; r.esi = HDPMIPT_GetDS(); r.edi = port;
+    if(HDPMIPT_NewStack[0] == 0)       /* the wrapper's own stack (set up by the first port trap otherwise) */
+        return 0;
+    return HDPMIPT_WatchCall(&r);
+}

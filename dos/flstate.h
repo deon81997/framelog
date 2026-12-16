@@ -20,5 +20,8 @@ typedef struct {
     uint32_t glide; volatile uint32_t glide_opens, glide_patched, glide_swaps, glide_err, glide_dllfix,
              glide_stscan, glide_static, glide_sterr, glide_stus;   /* DOS Glide hook (glide/glhook.c, glstatic.c) */
     uint32_t bank; volatile uint32_t bank_frames;   /* /BANK: frames = window-A bank wraps (INT 10h 4F05h, vesastub.asm) */
+    uint32_t watch, watch_ms;                      /* /WATCH: 1 on, 2 asked but no FRAMELOG HDPMI32i; quiet gap in ms */
+    volatile uint32_t watch_calls, watch_frames, watch_flipwin, watch_arms;   /* callbacks, frames, ignored (flips win), re-arms */
+    volatile uint32_t watch_lin[4], watch_bytes;    /* armed linear addresses (0 = off), visible bytes of the layout */
 } FLSTATE;
 #endif

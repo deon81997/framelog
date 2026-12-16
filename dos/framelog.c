@@ -47,6 +47,16 @@ static uint64_t ring[FL_RINGN];      /* flip timestamps, written by the trap, dr
 static volatile uint32_t rhead, rtail;
 static uint64_t prev_frame;          /* TSC of the previous frame sent (or of the begin marker) */
 static uint32_t lost_pending;
+/* /WATCH (FRAMELOG's HDPMI32i): CPU data-write watchpoints on video memory; the first watched write after a quiet gap
+ * = a frame (copy-to-screen games: no flip, no VESA call, no retrace wait). The host merges hits closer than the gap
+ * at ring 0 and calls our 3D4h trap entry with EAX = 'FW' << 16 for the first one. Flips win: no watch frame within
+ * 250 ms of a flip/VESA/Glide/3DA frame. */
+#define FL_WMAGIC 0x4657u            /* 'FW' */
+static int watch;
+static uint32_t watch_ms = 4;
+static uint64_t last_flip_t;         /* TSC of the last flip-type frame */
+static int vlfb;                     /* the last 4F02h asked for the linear frame buffer (BX bit 14) */
+static int wbuf_seg;                 /* 256-byte DOS buffer for 4F01h (re-arm after a VESA mode set) */
 
 /* metadata ('M' records): gpu/driver/cpu text built at load (foreground, VBE + CPUID); the mode part is added when a
  * block is sent: at start and once after each mode set (meta_dirty) - never per frame, never INT 10h from a trap */
@@ -165,15 +175,30 @@ static void vesa_flip(void);
 static void gl_flip(void);
 #define FL_GLMAGIC 0x474Cu           /* 'GL' = EAX >> 16 of the Glide grBufferSwap thunk's IN 3D4h (glide/glhook.c) */
 
-static void frame_event(uint64_t now)
+static void frame_push(uint64_t now)
 {
     if (St.logging) {
         if (rhead - rtail < FL_RINGN) ring[rhead++ & (FL_RINGN - 1)] = now;
         else { St.lost++; lost_pending++; }
     }
+}
+static void frame_event(uint64_t now)
+{
+    frame_push(now);
+    last_flip_t = now;
     St.flips++;
     pump();
 }
+static void watch_hit(void)
+{   /* called by the host (watch callback) right after the first watched write of a burst */
+    uint64_t now = rdtsc();
+    St.watch_calls++;
+    if (last_flip_t && now - last_flip_t < St.tsc_hz / 4) { St.watch_flipwin++; if (St.logging && U.head != U.tail) pump(); return; }
+    St.watch_frames++;
+    frame_push(now);
+    pump();
+}
+static void watch_arm(void);
 
 /* /3DA: the game reads input status 1. One frame = the first 0 -> 1 change of bit 3 (vertical retrace) the game sees
  * after it came back to 3DAh from other work (no 3DAh read for arm_ms). So a game that waits 2 retraces per frame in
@@ -204,12 +229,16 @@ static uint32_t crtc_trap(uint32_t port, uint32_t val, uint32_t out)
         uint8_t v = HDPMIPT_UntrappedIO_Read((uint16_t)port);
         if (port == 0x3D4 && (val >> 16) == FL_PMMAGIC && St.vesa) vesa_flip();   /* VBE PM SetDisplayStart thunk */
         else if (port == 0x3D4 && (val >> 16) == FL_GLMAGIC && St.glide) gl_flip();   /* Glide grBufferSwap thunk */
+        else if (port == 0x3D4 && (val >> 16) == FL_WMAGIC && St.watch == 1) watch_hit();   /* /WATCH host callback */
         return v;
     }
     uint8_t v = (uint8_t)val;
     HDPMIPT_UntrappedIO_Write((uint16_t)port, v);
     if (port == 0x3D4) { crtc_index = v; return val; }
-    if (crtc_index != 0x0C && crtc_index != 0x0D) return val;
+    if (crtc_index != 0x0C && crtc_index != 0x0D) {
+        if ((crtc_index == 0x14 || crtc_index == 0x17) && St.watch == 1) watch_arm();   /* Mode X: unchained now */
+        return val;
+    }
     uint64_t now = rdtsc();
     if (now - last_sa > St.merge_ticks) {        /* first write of a flip */
         last_sa = now;
@@ -279,14 +308,68 @@ static void mode_cb(void)
     uint32_t sp = ((uint32_t)mode_reg.w.ss << 4) + mode_reg.w.sp;   /* stub stack: [far return] 'FL' AX BX */
     if (_farpeekw(_dos_ds, sp + 4) == 0x464C) sp += 6;
     else if (_farpeekw(_dos_ds, sp) == 0x464C) sp += 2;               /* return address already popped */
-    else { vmode = -1; St.modesets++; meta_dirty = 1; return; }       /* unknown stack: 40:49 */
+    else { vmode = -1; St.modesets++; meta_dirty = !nometa; if (St.watch == 1) watch_arm(); return; }   /* unknown stack: 40:49 */
     uint16_t ax = _farpeekw(_dos_ds, sp), bx = _farpeekw(_dos_ds, sp + 2);
     if (ax == 0x4F02) {
         if (mode_reg.w.ax != 0x004F) return;     /* failed: mode unchanged */
         vmode = (bx & 0x1FF) >= 0x100 ? (bx & 0x1FF) : -1;
+        vlfb = (bx & 0x4000) != 0;
     } else vmode = -1;
     St.modesets++;
-    meta_dirty = 1;
+    meta_dirty = !nometa;
+    if (St.watch == 1) watch_arm();
+}
+
+/* /WATCH layout: 4 dword write watches at 0, 1/4, 1/2, 3/4 of the visible bytes of the current mode's page 0
+ * (13h 64000 bytes, Mode X w/4*h per plane, 16-colour w/8*h, VESA: bytes per line * height, in the linear frame
+ * buffer if the game asked for it (mapped with DPMI 0800h: HDPMI hands every client the same linear address),
+ * else in the 64 KB window at A0000h). Text modes: no watches. Called at load, after mode sets and after CRTC
+ * 14h/17h writes (Mode X unchaining); only touches DR0-DR3 when the layout changes. */
+static void watch_put(uint32_t base, uint32_t bytes)
+{
+    uint32_t lin[4];
+    for (int k = 0; k < 4; k++) lin[k] = bytes ? (base + bytes / 4 * k) & ~3u : 0;
+    St.watch_bytes = bytes;
+    if (!memcmp(lin, (const void *)St.watch_lin, sizeof lin)) return;
+    St.watch_arms++;
+    for (int k = 0; k < 4; k++) {
+        HDPMIPT_WREGS r = { 0 };
+        if (lin[k]) { r.ebx = 3 | (uint32_t)k << 8; r.esi = lin[k]; r.ecx = 4 | 1 << 8; }
+        else r.ebx = 4 | (uint32_t)k << 8;
+        St.watch_lin[k] = HDPMIPT_WatchCall(&r) ? lin[k] : 0;
+    }
+}
+static void watch_arm(void)
+{
+    if (vmode >= 0) {
+        int i = 0;
+        while (i < vtabn && vtab[i].mode != vmode) i++;
+        if (i >= vtabn || vtab[i].text || !wbuf_seg) { watch_put(0, 0); return; }
+        __dpmi_regs r; memset(&r, 0, sizeof r);
+        r.x.ax = 0x4F01; r.x.cx = (uint16_t)vmode; r.x.es = (uint16_t)wbuf_seg; r.x.di = 0;
+        __dpmi_simulate_real_mode_interrupt(0x10, &r);
+        uint32_t wb = (uint32_t)wbuf_seg << 4;
+        uint32_t bpl = _farpeekw(_dos_ds, wb + 16), h = _farpeekw(_dos_ds, wb + 20), phys = _farpeekl(_dos_ds, wb + 40);
+        if (r.x.ax != 0x004F || !bpl || !h) { watch_put(0, 0); return; }
+        uint32_t bytes = bpl * h;
+        if (vlfb && phys && (_farpeekw(_dos_ds, wb) & 0x80)) {
+            __dpmi_meminfo mi = { 0, (bytes + 4095) & ~4095u, phys };
+            if (__dpmi_physical_address_mapping(&mi) == 0) { watch_put(mi.address, bytes); return; }
+        }
+        watch_put(0xA0000, bytes < 65536 ? bytes : 65536);   /* banked: window A */
+        return;
+    }
+    int bm = _farpeekb(_dos_ds, 0x449) & 0x7F;
+    FLM_MODE m;
+    if (!flm_vga_mode(bm, &m) || m.text || !m.w) { watch_put(0, 0); return; }
+    uint32_t bytes = (uint32_t)m.w * m.h * m.bpp / 8;
+    if (bm == 0x13) {
+        flm_vga256(vga_rd(0x3D4, 0x01), vga_rd(0x3D4, 0x07), vga_rd(0x3D4, 0x09), vga_rd(0x3D4, 0x12), &m);
+        bytes = (uint32_t)m.w * m.h;
+        if (!(vga_rd(0x3C4, 0x04) & 0x08)) bytes /= 4;           /* unchained: one plane's bytes */
+    } else if (m.bpp == 4) bytes /= 4;                            /* planar 16-colour: bytes per plane */
+    if (bytes > 65536) bytes = 65536;
+    watch_put(bm <= 6 ? 0xB8000 : 0xA0000, bytes);
 }
 
 #include "glide/glhook.c"
@@ -409,9 +492,11 @@ static int find_resident(FLSTATE *out)
 
 static void usage(void)
 {
-    puts("FRAMELOG [/COM:n|hex[,baud]] [/AUTO] [/3DA] [/BANK] [/NOVESA] [/NOMETA] [/NOGLIDE] - load the frame-time logger (default COM1,115200)\n"
+    puts("FRAMELOG [/COM:n|hex[,baud]] [/AUTO] [/3DA] [/WATCH] [/BANK] [/NOVESA] [/NOMETA] [/NOGLIDE] - load the frame-time logger (default COM1,115200)\n"
          "  /3DA[:ms]: frames = vertical retraces the game waits for (copy-to-screen games), costs CPU;\n"
          "     ms = how long the game must be away from the retrace port for a new frame (default 6)\n"
+         "  /WATCH[:ms]: copy-to-screen games (no flip, no VESA, no retrace wait): frame = the first write to video memory\n"
+         "     after a quiet gap (default 4 ms), seen by CPU debug-register watches; needs FRAMELOG's HDPMI32I.EXE; flips win\n"
          "  /BANK: banked VESA games (VBE 1.x, no linear frame buffer) that copy each frame in 64 KB banks:\n"
          "     frame = the game's bank switch (INT 10h 4F05h) wrapping back to a lower bank\n"
          "  /NOVESA: don't hook INT 10h (VESA 4F07h display-start calls are page flips by default)\n"
@@ -432,6 +517,10 @@ int main(int argc, char **argv)
         else if (!strcasecmp(argv[i], "/BANK")) bank = 1;
         else if (!strcasecmp(argv[i], "/NOMETA")) nometa = 1;
         else if (!strcasecmp(argv[i], "/NOGLIDE")) noglide = 1;
+        else if (!strncasecmp(argv[i], "/WATCH", 6) && (argv[i][6] == 0 || argv[i][6] == ':')) {
+            watch = 1; if (argv[i][6]) watch_ms = (uint32_t)atoi(argv[i] + 7);
+            if (watch_ms < 1 || watch_ms > 100) { usage(); return 1; }
+        }
         else if (!strncasecmp(argv[i], "/3DA", 4) && (argv[i][4] == 0 || argv[i][4] == ':')) {
             mode3da = 1; if (argv[i][4]) arm_ms = (uint32_t)atoi(argv[i] + 5);
             if (arm_ms < 1 || arm_ms > 100) { usage(); return 1; }
@@ -447,6 +536,17 @@ int main(int argc, char **argv)
                (unsigned long)r.flips, (unsigned long)r.frames, (unsigned long)r.lost, (unsigned long)r.sent,
                (unsigned long)r.txlost, (unsigned long)r.rx, (unsigned long)r.starts, (unsigned long)r.traps);
         if (r.mode3da) printf("  3DAh reads trapped %lu\n", (unsigned long)r.traps3da);
+        if (r.watch == 2) puts("  /WATCH needs FRAMELOG's HDPMI32I.EXE (FRAMELOG\\HDPMI): off");
+        else if (r.watch) {
+            HDPMIPT_WREGS w = { 0 }; w.ebx = 5;
+            int ok = HDPMIPT_WatchCall(&w);
+            printf("  /WATCH (gap %lu ms): frames %lu, host calls %lu, ignored (flips win) %lu, re-arms %lu, layout %lu bytes at %lX %lX %lX %lX\n",
+                   (unsigned long)r.watch_ms, (unsigned long)r.watch_frames, (unsigned long)r.watch_calls, (unsigned long)r.watch_flipwin,
+                   (unsigned long)r.watch_arms, (unsigned long)r.watch_bytes, (unsigned long)r.watch_lin[0], (unsigned long)r.watch_lin[1],
+                   (unsigned long)r.watch_lin[2], (unsigned long)r.watch_lin[3]);
+            if (ok) printf("  HDPMI watch hits %lu, merged (gap) %lu, callbacks %lu, skipped (ring 0 / real mode / busy) %lu, DR7 %08lX\n",
+                           (unsigned long)w.eax, (unsigned long)w.ecx, (unsigned long)w.edx, (unsigned long)w.esi, (unsigned long)w.edi);
+        }
         printf("  VESA hook %s: display-start calls %lu (INT 10h 4F07h + VBE 2.0 PM interface), PM interface requests %lu (%lu not patched)\n",
                r.vesa ? "on" : "off (/NOVESA)", (unsigned long)r.vesa_calls, (unsigned long)r.vbepm, (unsigned long)r.vbepm_skip);
         if (r.vesa) {
@@ -484,7 +584,8 @@ int main(int argc, char **argv)
     last_sa = 0;
     St.meta = !nometa;
     if (!nometa) meta_init();
-    if (novesa) vmode = -1;          /* no INT 10h hook: mode from 40:49 only (standard VGA modes) */
+    if (novesa) vmode = -1;
+    if (watch && novesa) { puts("FRAMELOG: /WATCH needs the INT 10h hook (no /NOVESA) to follow mode sets"); return 1; }          /* no INT 10h hook: mode from 40:49 only (standard VGA modes) */
 
     int sel, seg = __dpmi_allocate_dos_memory(novesa ? 1 : VBEPM_SEG + (VBEPM_MAX + sizeof vbepm_thunk + 15) / 16, &sel);
     /* 16 bytes id, INT 10h stub at seg+1:0 (<= 112 bytes), VBE PM table copy at seg+8:0 */
@@ -497,8 +598,8 @@ int main(int argc, char **argv)
     St.mode3da = mode3da;
     if (!novesa) {
         uint32_t cb = DPMI_AllocateRMCB_RETF(vesa_cb, &vesa_reg), cb2 = DPMI_AllocateRMCB_RETF(vbepm_cb, &vbepm_reg);
-        uint32_t cb3 = nometa ? 0 : DPMI_AllocateRMCB_RETF(mode_cb, &mode_reg);
-        if (!cb || !cb2 || (!nometa && !cb3)) { puts("FRAMELOG: no real-mode callback for the VESA hook (try /NOVESA)"); return 4; }
+        uint32_t cb3 = (nometa && !watch) ? 0 : DPMI_AllocateRMCB_RETF(mode_cb, &mode_reg);
+        if (!cb || !cb2 || ((!nometa || watch) && !cb3)) { puts("FRAMELOG: no real-mode callback for the VESA hook (try /NOVESA)"); return 4; }
         uint8_t code[sizeof vesastub_bin];
         memcpy(code, vesastub_bin, sizeof code);
         uint32_t old = _farpeekl(_dos_ds, 0x10 * 4);
@@ -510,6 +611,18 @@ int main(int argc, char **argv)
         asm volatile("sti");
         St.vesa = 1; St.bank = bank;
     }
+    if (watch) {   /* after the port trap: the callback is its entry (and stack) */
+        HDPMIPT_WREGS w = { 0 };
+        if (!HDPMIPT_WatchCall(&w) || w.eax != 0x464C5731u) { watch = 2; puts("FRAMELOG: /WATCH needs FRAMELOG's HDPMI32I.EXE (FRAMELOG\\HDPMI) - /WATCH off"); }
+        else {
+            int sel2; wbuf_seg = __dpmi_allocate_dos_memory(16, &sel2); if (wbuf_seg < 0) wbuf_seg = 0;
+            memset(&w, 0, sizeof w); w.ebx = 6; HDPMIPT_WatchCall(&w);                         /* reset */
+            memset(&w, 0, sizeof w); w.ebx = 2; w.ecx = St.tsc_hz / 1000 * watch_ms; HDPMIPT_WatchCall(&w);   /* gap */
+            if (!HDPMIPT_WatchSetCallback(0x3D4)) { watch = 2; puts("FRAMELOG: /WATCH callback failed - /WATCH off"); }
+        }
+        St.watch = (uint32_t)watch; St.watch_ms = watch_ms;
+        if (watch == 1) watch_arm();
+    }
     if (!noglide && gl_install()) { puts("FRAMELOG: Glide hook failed (try /NOGLIDE)"); return 4; }
     if (autostart) start_log(rdtsc());
     _farpokel(_dos_ds, blk, FL_MAGIC); _farpokel(_dos_ds, blk + 4, dsbase + (uint32_t)&St);
@@ -517,6 +630,7 @@ int main(int argc, char **argv)
     printf("FRAMELOG %s loaded: UART %X %lu baud%s, CPU %lu MHz, %s (protected-mode games)%s%s%s%s\n",
            FL_VER, base, (unsigned long)U.baud, U.fifo == 16 ? "" : " (no FIFO)", (unsigned long)(St.tsc_hz / 1000000),
            mode3da ? "frames = vsync waits (3DAh trapped, /3DA)" : "frames = page flips (CRTC 3D4h-3D5h)", St.vesa ? (St.bank ? ", VESA 4F07h + bank wraps" : ", VESA 4F07h") : "", St.glide ? ", Glide" : "", nometa ? ", no metadata" : "", autostart ? ", logging now" : "");
+    if (watch == 1) printf("  /WATCH: frames = first video-memory write after %lu ms quiet (FRAMELOG HDPMI32i watches)\n", (unsigned long)watch_ms);
     if (!nometa) { fputs(meta_pre, stdout); printf("  VBE modes known: %d, current mode: %s\n", vtabn, vmode >= 0 ? "VESA" : "VGA"); }
     fflush(stdout);
     DPMI_TSR();
