@@ -10,7 +10,7 @@ if [ ! -f $W/pm.img ] || [ -n "${REBUILD:-}" ]; then
   sh $MUX/menustat/mkimg.sh "$ZIP" $W >/dev/null || exit 2
   mcopy -o -i $W/pm.img@@32256 ::/NUKEDSB/FILES/HDPMI/HDPMI32I.EXE $W/hdpmi.stock
   mmd -i $W/pm.img@@32256 ::/G 2>/dev/null
-  for g in duke heretic rott; do [ -d $G/$g ] && mcopy -o -s -i $W/pm.img@@32256 $G/$g ::/G/; done
+  for g in duke heretic rott quake blood; do [ -d $G/$g ] && mcopy -o -s -i $W/pm.img@@32256 $G/$g ::/G/; done
 fi
 # HDPMI=path: this HDPMI32I.EXE replaces the pack's (SETUP copies it to C:\HDPMI); unset = the pack's own (stock)
 mcopy -o -i $W/pm.img@@32256 "${HDPMI:-$W/hdpmi.stock}" ::/NUKEDSB/FILES/HDPMI/HDPMI32I.EXE 2>/dev/null || { [ -n "${HDPMI:-}" ] && exit 2; }
@@ -42,6 +42,6 @@ $MUX/common/run.sh -e 86box -c $W/vm/86box.cfg -t $((SECS + 90)) -k -s $W/$L.png
   python3 $SB/fllog.py /tmp/hcom1 -o $W/$L.csv --seconds $((SECS + 55)) --label "86box-PII450-$L" -q 2> $W/$L.fllog
 fi
 wait $rp; pkill -f "socat.*vcom1"
-d=$(sed -n 's/^work dir: //p' $W/$L.result); [ -n "$d" ] && { for f in FLST.TXT FLOUT.TXT SBOUT.TXT SC55/SBLOG.TXT MEM.TXT GOUT.TXT; do mcopy -o -i $d/disk.img@@32256 ::/$f $W/$L-$(basename $f) 2>/dev/null; done; rm -rf $d; }
+d=$(sed -n 's/^work dir: //p' $W/$L.result); [ -n "$d" ] && { for f in FLST.TXT FLOUT.TXT SBOUT.TXT SC55/SBLOG.TXT MEM.TXT GOUT.TXT G/QUAKE/ID1/QCONSOLE.LOG; do mcopy -o -i $d/disk.img@@32256 ::/$f $W/$L-$(basename $f) 2>/dev/null; done; rm -rf $d; }
 python3 $SB/flstats.py $W/$L.csv --skip ${SKIP:-0} --png $W/$L-graph.png
 grep "^#" $W/$L.csv | tr '\n' ' '; echo

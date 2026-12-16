@@ -15,6 +15,8 @@ GAMES.md.
 | Duke Nukem 3D 1.3D | ScreenMode 2, buffered | ✅ With `/WATCH` and FRAMELOG's HDPMI32i (test15): 29 fps on QEMU, none lost | Attract demo, `ScreenMode = 2`, `FRAMELOG /WATCH` |
 | Rise of the Triad 1.3 | Mode X page flips | ⚠️ Mostly: about 30 fps, with regular ~65 ms hitches I can't explain yet | Attract demo. Run SNDSETUP first (8-bit sound effects) |
 | Heretic 1.2 | Copies to the screen | ✅ With `/WATCH` (test15): 2769 frames for 2760 timed tics on QEMU | `HERETIC -timedemo demo1`, `FRAMELOG /WATCH` |
+| Quake 1.06 | `vid_mode 0`, copies to the screen | ✅ With `/WATCH` (test15): 973 frames at 43.2 fps on QEMU, Quake's own timedemo says 969 at 42.9 | `QUAKE +vid_mode 0 +timedemo demo1`, `FRAMELOG /WATCH` |
+| Blood shareware | ScreenMode 2, copies to the screen | ❔ `/WATCH` should see it; hangs at start in QEMU with or without FRAMELOG, so not tested yet | Attract demo, `FRAMELOG /WATCH` |
 | Doom | Page flips | ❔ Should work, not tried yet | `DOOM -timedemo demo3` |
 
 ## DOS Glide (3dfx) games

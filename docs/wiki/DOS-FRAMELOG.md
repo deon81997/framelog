@@ -114,7 +114,11 @@ port to trap there, so `/WATCH` (test15) watches the screen memory itself:
   keep the old one), then `FRAMELOG /COM:1 /WATCH`. For everything else the stock HDPMI32i works the same.
   Without it, `/STATUS` says "/WATCH needs FRAMELOG's HDPMI32I.EXE" and FRAMELOG logs flips as before.
 - Tested on QEMU (86Box only honours data watches in a `DEBUGREGS486` build): Heretic `-timedemo demo1` logs 2769
-  frames for its 2760 timed tics, Duke ScreenMode 2 about 29 fps with none lost, and FLIP C logs every copy.
+  frames for its 2760 timed tics; Quake 1.06 `+vid_mode 0 +timedemo demo1` logs 973 frames at 43.2 fps where Quake
+  itself says 969 frames at 42.9 fps; Duke ScreenMode 2 about 29 fps with none lost; FLIP C logs every copy. Blood
+  shareware hangs at start in QEMU with or without FRAMELOG, so it still needs a real PC.
+- Cost: 4 debug traps and one FRAMELOG call per frame, about what a page-flip trap costs. It's off by default.
+  Without `/WATCH`, FRAMELOG's HDPMI32i logs flips, VESA, `/3DA` and Duke exactly like the stock one.
 
 ## Run info
 

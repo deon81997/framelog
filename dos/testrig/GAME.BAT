@@ -16,6 +16,10 @@ IF "%1"=="heretict" HERETIC.EXE -timedemo demo1 > C:\GOUT.TXT
 IF "%1"=="heretict" C:\FRAMELOG.EXE /STATUS >> C:\GOUT.TXT
 IF "%1"=="heretict" C:\FRAMELOG.EXE /STATUS
 IF "%1"=="rott" ROTT.EXE
+IF "%1"=="quake" CD \G\QUAKE
+IF "%1"=="quake" QUAKE.EXE -nosound -nocdaudio -condebug +vid_mode 0 +timedemo demo1
+IF "%1"=="blood" CD \G\BLOOD
+IF "%1"=="blood" BLOOD.EXE
 IF "%1"=="flip" C:\FLIP.EXE 40 70 10 M
 IF "%1"=="flipv" C:\FLIP.EXE 40 35 10 MV
 IF "%1"=="flipb" C:\FLIP.EXE 40 70 10 MB

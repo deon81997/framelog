@@ -1,40 +1,55 @@
 # HANDOFF — FRAMELOG
 
-## 2026-12-16 NEXT: /WATCH - copy-to-screen games via a patched HDPMI32i + debug registers (option A, not started)
+## 2026-12-16 /WATCH done on branch claude/sleepy-goodall-swbuiv (not merged; QEMU-tested, hardware next)
 
-Goal: log games that copy frames to the screen with no flip, no VESA call and no retrace wait (Heretic 1.2, Quake
-vid_mode 0 (320x200 13h), Blood/Duke ScreenMode 2), with no per-game options. Method: CPU debug registers DR0-DR3 as
-write watchpoints on video memory; the first watched write after a quiet gap (>= 4 ms, like /3DA) = a frame.
-Why a patched HDPMI: DPMI 0B00h watchpoints are per-client in HDPMI (see 2026-11-17), the #DB goes to the game's
-exception handler, and a resident program can't touch DR0-7 from ring 3. Page protection (option B) only if A misses games.
-
-Step 0 (stop and report if it fails): HDPMI source = github.com/Baron-von-Riedesel/HX (hdpmi dir). Check its licence
-allows shipping a modified HDPMI32I.EXE; find which HDPMI32i version SBEMU/SC-55 packs ship and build from that tag.
-Build stock first and prove it byte-equal or behaviour-equal (FLIP + Duke SM0 + SBEMU/SC-55 Duke music on 86Box PII-450).
-Step 1 HDPMI patch (keep it minimal, one #ifdef FLWATCH, own file where possible):
- - new DPMI extension (vendor API via INT 2Fh 168Ah "FRAMELOG" or an unused AX in INT 31h) for ONE registered client
-   (FRAMELOG): set/clear up to 4 global write watchpoints by LINEAR address + len (1/2/4), and register a ring-3 or
-   ring-0 callback (CS:EIP + DS of FRAMELOG, called like FRAMELOG's port-trap callbacks).
- - ring-0 #DB handler: if DR6 B0-B3 hit a FRAMELOG watch -> clear DR6, call the callback (timestamp only, no UART
-   wait), resume the game (#DB from a data breakpoint is a trap: the write already happened, no re-execution).
-   Any other #DB -> old path unchanged (debuggers, single-step, 0B00h clients).
- - keep DR7 armed across client switches / nested clients / raw mode switches / real-mode reflection; never
-   reset by a new client's start or exit. V86/real-mode code: watch only in PM (document).
-Step 2 FRAMELOG /WATCH (dos/framelog.c, off by default until tested):
- - detect the patched host (extension present), else /STATUS "/WATCH needs FRAMELOG's HDPMI32I.EXE".
- - addresses: mode 13h/planar A0000h (+ 3 more spread over the screen: start of rows ~1/4, 1/2, 3/4 of the visible
-   area); VESA LFB: the linear address the game got from DPMI 0800h for the PhysBasePtr (HDPMI sees the map call) or
-   bank window A000h:0 for banked modes. Re-arm on every mode set (INT 10h hook already sees them).
- - frame = first hit after the gap; Mode X writes the same address once per plane -> the gap rule merges them.
- - auto: if /WATCH frames and flips both arrive, flips win (no double count); /STATUS: watch hits, frames, gap merges.
-Step 3 tests (86Box PII-450 + Voodoo3, and one VBE 1.2 card): FLIP (all modes) frames unchanged with /WATCH on;
-new FLIP C mode in FLIP.EXE (copy-to-screen, no flip, known fps) -> frames = copies; Heretic 1.2 shareware, Quake 1.06
-shareware vid_mode 0 (timedemo demo1), Blood shareware ScreenMode 2, Duke SM2: frames vs game's own fps where it has
-one (Quake timedemo). Cost: FLIP C spare-loop x3 alternating, with/without /WATCH; SBEMU+SC-55 Duke music no new gaps.
-Regression: CRTC/VESA/BANK/Glide/3DA logs byte-identical counts on the patched host vs stock.
-Ship: HDPMI32I.EXE (ours, version string "HDPMI32i ... + FRAMELOG") in the pack + source diff + licence file;
-FRAMELOG.TXT/wiki: when to use it, that SBEMU/SC-55 run on it (tested), stock HDPMI still works for everything else.
-Report: 5 lines + hardware steps for D810 / P5PE-VM (Heretic, Quake mode 0, Blood).
+Copy-to-screen games (no flip, no VESA call, no retrace wait) log with `FRAMELOG /WATCH` + FRAMELOG's HDPMI32I.EXE.
+- Step 0: HDPMI licence = freeware, "may be used for any purpose" (HDPMI.TXT 10; HXRT.TXT: freely distributable).
+  SBEMU's HDPMI32I = crazii/HX 43182b4 + MUXED third_party/hdpmi32fix diff; `dos/hdpmi/build.sh HX OUT stock`
+  (JWasm 0a1008d + OW wlink) rebuilds it byte-identical (md5 811651f1..., 39238 B). Stock on 86Box PII-450: FLIP M
+  734/0 lost, Duke SM0 1564/0 lost, SBEMU SC-55 mk1 boots + Duke music.
+- Step 1: `dos/hdpmi/flwatch.diff` = new Src/HDPMI/FLWATCH.ASM + 6 hook lines (ifdef FLWATCH): vendor AX=0Fh (BL 0 query
+  'FLW1', 1 callback, 2 gaps, 3 set, 4 clear, 5 stats, 6 reset); intr01 -> our DR6 B bits first, else HDPMI's path;
+  DR7 our bits kept in restoreclientstate. Frame rule (ring 0): new frame if >= gap (4 ms) since the last hit, or
+  the hit is at a slot <= the previous one (top-down copy restarted) and >= 1 ms. Callback = FRAMELOG's port-trap
+  entry, EAX='FW'<<16, on the game's ring-3 stack, game context restored via a PMBREAK (_FLW_BACK_). Built:
+  HDPMI32I.EXE md5 1c867594... ("+ FRAMELOG"); diff re-applies on a fresh clone to the same md5.
+- Step 2: framelog.c /WATCH[:ms]: query host (else "/WATCH needs FRAMELOG's HDPMI32I.EXE"), 4 dword write watches at
+  0, 1/4, 1/2, 3/4 of the screen (13h, mode X /4, planar, VESA LFB via 0800h or A0000 window), re-armed on mode set +
+  CRTC start change; flips win (no watch frame within 250 ms of a flip); /STATUS counters. FLIP C (13h memcpy).
+  tools/flwctl.c (FLWCTL OFF/STAT, cost A/B).
+- Step 3 (QEMU pentium3 + SBEMU AC97, ENG=qemu): Heretic -timedemo demo1 2769 frames / 2760 tics (first rule only
+  4 ms gap: 1907 -> slot rule added); Quake 1.06 +vid_mode 0 +timedemo demo1 973 frames 22.5 s 43.2 fps vs Quake 969 /
+  22.6 s / 42.9; Duke SM2 3296 frames 29 fps 0 lost (DUKEFX/DUKEMUS=13: Duke's SB init fails on QEMU); FLIP C 160=160
+  and 3x638 = 1915 logged; hits 4/frame, skipped 0 with SBEMU loaded. Blood shareware 1.11 (archive.org blood.exe
+  emulated.zip) hangs after "Using Setup file" on QEMU with stock host and no FRAMELOG too -> hardware only.
+- Cost: FLIP C 20 s x3 alternating watched / FLWCTL OFF in one QEMU boot: 451.7/483.1/535.6 M vs 524.7/536.4/463.8 M
+  spare loops (QEMU noise +-8%; #DB is costly in TCG). Real HW estimate: 4 #DB (~1-2 us) + 1 callback (~ a CRTC trap,
+  ~20 us) per frame = ~0.1% at 35 fps. Off by default.
+- Regression 86Box PII-450 Voodoo3 + SBEMU/SC-55, patched host without /WATCH vs stock (counts depend on when fllog
+  connects; all 0 lost, end_frames = logged): FLIP M 64.04/63.96 fps, FLIP B 63.70/63.72, flipmix 61.07/61.53,
+  FLIP V /3DA 522/522 frames 13.08/13.09 fps, FLIP V no option 0/0, Duke SM0 48.33 vs 48.00/44.86 fps. SC-55 music WAV
+  (Duke, 150-240 s, dropouts >= 5 ms): stock 406/377/497, patched 474/515 = 86Box at 44% speed noise, same order.
+  Glide not re-run (FLWATCH touches only #DB/DR7, Glide path unchanged). 86Box DEBUGREGS486 build (/tmp/86dr) runs at
+  10%: FLIP C logged 32.7 fps (target 35) before the timeout = watches work there, too slow for games.
+- Ship: pack/mkzip.sh puts FRAMELOG\HDPMI\ HDPMI32I.EXE README.TXT FLWATCH.DIF FIXES.DIF BUILD.SH in the zip;
+  FRAMELOG.TXT /WATCH section, wiki DOS-FRAMELOG/Game-Coverage/Known-Issues/Changelog (test15 "not released yet").
+  No zip/tag built: merge to main + release = user (session can only push this branch).
+Rig: game86.sh ENG=qemu (TCP serial), HDPMI=, TAG=, WAV=1 (needs MUXED common/run.sh `ALSOFT_DRIVERS=${ALSOFT_DRIVERS:-null}`
+- local edit in the read-only clone, not pushed: add it to MUXED), B86=, DUKEFX/DUKEMUS; GAME.BAT heretict, quake
+(-condebug, QCONSOLE.LOG copied out), blood, flipc, flipcab. Don't edit game86.sh while a run uses it (bash reads it
+live). priavte testrig/framelog/wavgaps.py = WAV dropouts.
+Test downloads (/tmp/dl): crazii/HX git 43182b4, HXRT217.zip (sourceforge, licence text), JWasm git 0a1008d, OW
+ow-snapshot, 86Box source (cmake -DDEBUGREGS486=ON), quake106.zip (archive.org Quake_802, md5 8cee4d03),
+blood.exe emulated.zip (archive.org blood.exe, installed shareware 1.11) + blood.zip (installer).
+Open: hardware (D810, P5PE-VM: list below); Blood on a real PC; VBE 1.2 banked copy games with /WATCH; Glide re-run
+on the patched host if anyone doubts it.
+Hardware steps (both PCs, MS-DOS mode, null-modem to the host, host logging with FRAMELOG HOST):
+ 1. Copy FRAMELOG\HDPMI\HDPMI32I.EXE over C:\HDPMI\HDPMI32I.EXE (keep HDPMI32I.OLD); boot SC55 as usual; FLIP 20 70
+    with plain FRAMELOG /COM:1 = same fps/0 lost as before (regression).
+ 2. Reboot, FRAMELOG /COM:1 /WATCH; FRAMELOG /STATUS must show "/WATCH (gap 4 ms)", not "needs".
+ 3. FLIP 20 35 10 C: frames = FLIP's count; Heretic -timedemo demo1: CSV frames vs "timed N gametics".
+ 4. Quake: QUAKE +vid_mode 0 +timedemo demo1: CSV fps vs Quake's; Duke ScreenMode 2 + Blood ScreenMode 2 attract.
+ 5. FRAMELOG /STATUS after each (hits/merged/skipped line), copy HDPMI32I.OLD back.
 
 ## 2026-12-16 NEXT: FRAPS vs FRAMELOG overhead (not started)
 
