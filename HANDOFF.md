@@ -1,5 +1,41 @@
 # HANDOFF — FRAMELOG
 
+## 2026-12-16 NEXT: /WATCH - copy-to-screen games via a patched HDPMI32i + debug registers (option A, not started)
+
+Goal: log games that copy frames to the screen with no flip, no VESA call and no retrace wait (Heretic 1.2, Quake
+vid_mode 0 (320x200 13h), Blood/Duke ScreenMode 2), with no per-game options. Method: CPU debug registers DR0-DR3 as
+write watchpoints on video memory; the first watched write after a quiet gap (>= 4 ms, like /3DA) = a frame.
+Why a patched HDPMI: DPMI 0B00h watchpoints are per-client in HDPMI (see 2026-11-17), the #DB goes to the game's
+exception handler, and a resident program can't touch DR0-7 from ring 3. Page protection (option B) only if A misses games.
+
+Step 0 (stop and report if it fails): HDPMI source = github.com/Baron-von-Riedesel/HX (hdpmi dir). Check its licence
+allows shipping a modified HDPMI32I.EXE; find which HDPMI32i version SBEMU/SC-55 packs ship and build from that tag.
+Build stock first and prove it byte-equal or behaviour-equal (FLIP + Duke SM0 + SBEMU/SC-55 Duke music on 86Box PII-450).
+Step 1 HDPMI patch (keep it minimal, one #ifdef FLWATCH, own file where possible):
+ - new DPMI extension (vendor API via INT 2Fh 168Ah "FRAMELOG" or an unused AX in INT 31h) for ONE registered client
+   (FRAMELOG): set/clear up to 4 global write watchpoints by LINEAR address + len (1/2/4), and register a ring-3 or
+   ring-0 callback (CS:EIP + DS of FRAMELOG, called like FRAMELOG's port-trap callbacks).
+ - ring-0 #DB handler: if DR6 B0-B3 hit a FRAMELOG watch -> clear DR6, call the callback (timestamp only, no UART
+   wait), resume the game (#DB from a data breakpoint is a trap: the write already happened, no re-execution).
+   Any other #DB -> old path unchanged (debuggers, single-step, 0B00h clients).
+ - keep DR7 armed across client switches / nested clients / raw mode switches / real-mode reflection; never
+   reset by a new client's start or exit. V86/real-mode code: watch only in PM (document).
+Step 2 FRAMELOG /WATCH (dos/framelog.c, off by default until tested):
+ - detect the patched host (extension present), else /STATUS "/WATCH needs FRAMELOG's HDPMI32I.EXE".
+ - addresses: mode 13h/planar A0000h (+ 3 more spread over the screen: start of rows ~1/4, 1/2, 3/4 of the visible
+   area); VESA LFB: the linear address the game got from DPMI 0800h for the PhysBasePtr (HDPMI sees the map call) or
+   bank window A000h:0 for banked modes. Re-arm on every mode set (INT 10h hook already sees them).
+ - frame = first hit after the gap; Mode X writes the same address once per plane -> the gap rule merges them.
+ - auto: if /WATCH frames and flips both arrive, flips win (no double count); /STATUS: watch hits, frames, gap merges.
+Step 3 tests (86Box PII-450 + Voodoo3, and one VBE 1.2 card): FLIP (all modes) frames unchanged with /WATCH on;
+new FLIP C mode in FLIP.EXE (copy-to-screen, no flip, known fps) -> frames = copies; Heretic 1.2 shareware, Quake 1.06
+shareware vid_mode 0 (timedemo demo1), Blood shareware ScreenMode 2, Duke SM2: frames vs game's own fps where it has
+one (Quake timedemo). Cost: FLIP C spare-loop x3 alternating, with/without /WATCH; SBEMU+SC-55 Duke music no new gaps.
+Regression: CRTC/VESA/BANK/Glide/3DA logs byte-identical counts on the patched host vs stock.
+Ship: HDPMI32I.EXE (ours, version string "HDPMI32i ... + FRAMELOG") in the pack + source diff + licence file;
+FRAMELOG.TXT/wiki: when to use it, that SBEMU/SC-55 run on it (tested), stock HDPMI still works for everything else.
+Report: 5 lines + hardware steps for D810 / P5PE-VM (Heretic, Quake mode 0, Blood).
+
 ## 2026-12-16 NEXT: FRAPS vs FRAMELOG overhead (not started)
 
 Goal: show whether FRAMELOG costs the game less CPU than FRAPS. FRAPS 1.9D installer (user's): priavte branch store-fraps
