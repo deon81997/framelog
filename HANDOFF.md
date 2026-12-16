@@ -1,5 +1,16 @@
 # HANDOFF — FRAMELOG
 
+## 2026-12-16 NEXT: FRAPS vs FRAMELOG overhead (not started)
+
+Goal: show whether FRAMELOG costs the game less CPU than FRAPS. FRAPS 1.9D installer (user's): priavte branch store-fraps
+(store/fraps19d.exe, NSIS: try /S). Rig = priavte testrig/framelog/w98cards.sh pattern (v3/run.sh G.BAT on the store-w98qi-86box-v3
+VM, gfxcard Voodoo3, P3B-F PII-450); 86Box = store-86rig (apt Qt5 libs first, LESSONS); Quake II 3.14 demo = store-win98games.
+Measure Quake II's own timedemo fps (q2demo1, software + OpenGL/3dfx ICD) in 4 setups: nothing / FRAMELOG (/COM:1 /Q, host
+fllog logging) / FRAPS overlay on / FRAPS overlay off (+ FRAPS benchmark logging if 1.9D has it). >= 3 runs each, alternate
+the order, one 86Box at a time (no other timing runs). First check FRAPS 1.9D starts on Win98 SE and hooks Q2 (screenshot the
+fps counter); if it does not hook D3D/OpenGL on 98, say so and stop. Result table -> serial-bench docs/FRAPS.md + README/wiki line.
+Ask the user for the same table on the D810 / P5PE-VM (steps in the report).
+
 ## 2026-12-16 test14: FRAMELOG Host (host GUI, no command line)
 
 Done: serial-bench 74c2a3d flgui.py = FRAMELOG Host: stdlib ThreadingHTTPServer on 127.0.0.1:47110 (busy -> reuses a
