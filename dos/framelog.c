@@ -49,7 +49,7 @@ static uint64_t prev_frame;          /* TSC of the previous frame sent (or of th
 static uint32_t lost_pending;
 /* /WATCH (FRAMELOG's HDPMI32i): CPU data-write watchpoints on video memory; the first watched write after a quiet gap
  * = a frame (copy-to-screen games: no flip, no VESA call, no retrace wait). The host merges hits closer than the gap
- * at ring 0 and calls our 3D4h trap entry with EAX = 'FW' << 16 for the first one. Flips win: no watch frame within
+ * (or than 1 ms when the hit is back at a watch at or above the previous one: a new top-down copy) at ring 0 and calls our 3D4h trap entry with EAX = 'FW' << 16 for the first one. Flips win: no watch frame within
  * 250 ms of a flip/VESA/Glide/3DA frame. */
 #define FL_WMAGIC 0x4657u            /* 'FW' */
 static int watch;
@@ -496,7 +496,7 @@ static void usage(void)
          "  /3DA[:ms]: frames = vertical retraces the game waits for (copy-to-screen games), costs CPU;\n"
          "     ms = how long the game must be away from the retrace port for a new frame (default 6)\n"
          "  /WATCH[:ms]: copy-to-screen games (no flip, no VESA, no retrace wait): frame = the first write to video memory\n"
-         "     after a quiet gap (default 4 ms), seen by CPU debug-register watches; needs FRAMELOG's HDPMI32I.EXE; flips win\n"
+         "     after a quiet gap (default 4 ms) or back at the top, seen by CPU debug-register watches; needs FRAMELOG's HDPMI32I.EXE; flips win\n"
          "  /BANK: banked VESA games (VBE 1.x, no linear frame buffer) that copy each frame in 64 KB banks:\n"
          "     frame = the game's bank switch (INT 10h 4F05h) wrapping back to a lower bank\n"
          "  /NOVESA: don't hook INT 10h (VESA 4F07h display-start calls are page flips by default)\n"
@@ -617,7 +617,7 @@ int main(int argc, char **argv)
         else {
             int sel2; wbuf_seg = __dpmi_allocate_dos_memory(16, &sel2); if (wbuf_seg < 0) wbuf_seg = 0;
             memset(&w, 0, sizeof w); w.ebx = 6; HDPMIPT_WatchCall(&w);                         /* reset */
-            memset(&w, 0, sizeof w); w.ebx = 2; w.ecx = St.tsc_hz / 1000 * watch_ms; HDPMIPT_WatchCall(&w);   /* gap */
+            memset(&w, 0, sizeof w); w.ebx = 2; w.ecx = St.tsc_hz / 1000 * watch_ms; w.edx = St.tsc_hz / 1000; HDPMIPT_WatchCall(&w);   /* gap; 1 ms when the hits wrap back to the top */
             if (!HDPMIPT_WatchSetCallback(0x3D4)) { watch = 2; puts("FRAMELOG: /WATCH callback failed - /WATCH off"); }
         }
         St.watch = (uint32_t)watch; St.watch_ms = watch_ms;
@@ -630,7 +630,7 @@ int main(int argc, char **argv)
     printf("FRAMELOG %s loaded: UART %X %lu baud%s, CPU %lu MHz, %s (protected-mode games)%s%s%s%s\n",
            FL_VER, base, (unsigned long)U.baud, U.fifo == 16 ? "" : " (no FIFO)", (unsigned long)(St.tsc_hz / 1000000),
            mode3da ? "frames = vsync waits (3DAh trapped, /3DA)" : "frames = page flips (CRTC 3D4h-3D5h)", St.vesa ? (St.bank ? ", VESA 4F07h + bank wraps" : ", VESA 4F07h") : "", St.glide ? ", Glide" : "", nometa ? ", no metadata" : "", autostart ? ", logging now" : "");
-    if (watch == 1) printf("  /WATCH: frames = first video-memory write after %lu ms quiet (FRAMELOG HDPMI32i watches)\n", (unsigned long)watch_ms);
+    if (watch == 1) printf("  /WATCH: frames = first video-memory write after %lu ms quiet or back at the top (FRAMELOG HDPMI32i watches)\n", (unsigned long)watch_ms);
     if (!nometa) { fputs(meta_pre, stdout); printf("  VBE modes known: %d, current mode: %s\n", vtabn, vmode >= 0 ? "VESA" : "VGA"); }
     fflush(stdout);
     DPMI_TSR();

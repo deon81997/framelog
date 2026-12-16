@@ -3,6 +3,14 @@
 Every build so far is a test build. They're on the [releases page](https://github.com/deon81997/framelog/releases),
 and each zip has the DOS, Windows 98 and host parts together.
 
+## test15 (not released yet, branch build)
+
+**`/WATCH`: frames for games that copy to the screen.** Heretic, Duke Nukem 3D in ScreenMode 2 and other games that
+never flip pages can now be logged: `FRAMELOG /WATCH` puts CPU write watches on the screen, and the first write of
+each frame is the timestamp. It needs the `HDPMI32I.EXE` in the new `FRAMELOG\HDPMI` folder: the SBEMU pack's
+HDPMI32i plus a small FRAMELOG addition (source, diff and licence included). SBEMU and the SC-55 run on it; for
+everything else the stock HDPMI32i is the same. Tested in QEMU so far; real hardware wanted. See [[DOS FRAMELOG]].
+
 ## test14 (December 16, 2026)
 
 **FRAMELOG Host: no more command lines on the host PC.** Double-click `FRAMELOG HOST.BAT` and every host tool opens in

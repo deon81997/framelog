@@ -19,9 +19,11 @@ numbers still need a real PC.
 support (`/RM`) is on hold until the bigger jobs are done. The tricky part: the layer that traps a real-mode game's port writes currently
 loses half of a 16-bit write, so half the page flips go missing.
 
-**Some DOS games can't be trapped at all.** Heretic and Duke Nukem 3D in ScreenMode 2 copy each frame straight to the
-screen without flipping or waiting for anything. Nothing on the game PC can see those frames, so they need a VGA
-capture card and `flcap.py`.
+**Copy-to-screen games need `/WATCH` and FRAMELOG's HDPMI32i.** Heretic and Duke Nukem 3D in ScreenMode 2 copy each
+frame straight to the screen without flipping or waiting for anything. Since test15, `/WATCH` sees those copies with
+CPU write watches, but only with the `HDPMI32I.EXE` from `FRAMELOG\HDPMI` (the stock one swallows the debug traps).
+Not yet checked on real hardware; real-mode games (no HDPMI) and games that use the debug registers themselves are
+out. A VGA capture card plus `flcap.py` still works for anything.
 
 **Rise of the Triad shows regular ~65 ms hitches.** They might be real or might be the emulator; not explained
 yet.

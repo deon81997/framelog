@@ -28,6 +28,7 @@ You'll rarely need more than `/COM`, but here's the full list:
 | `/COM:hex[,baud]` | A COM port at an unusual address, e.g. `/COM:2F8`. |
 | `/AUTO` | Start logging straight away instead of waiting for the host. |
 | `/3DA[:ms]` | For games that never flip pages (see below). Costs some CPU, so it's off by default. |
+| `/WATCH[:ms]` | For games that copy each frame to the screen (Heretic, Duke ScreenMode 2, Quake mode 0). Needs FRAMELOG's own `HDPMI32I.EXE` (see below). |
 | `/BANK` | For VESA games on older cards that copy each frame in banks instead of flipping (see below). |
 | `/NOVESA` | Leave VESA alone. Try this if a VESA game or UNIVBE acts up with FRAMELOG loaded. |
 | `/NOMETA` | Don't send the run info (card, resolution, CPU...). |
@@ -99,8 +100,21 @@ That "show this page now" moment is what FRAMELOG times. Games do it in a few wa
   vertical retrace before each frame, `/3DA` counts those waits instead. It's off by default because it slows the
   game's own wait loops down a bit; the frame rate itself stays the same.
 
-A few games copy to the screen without waiting for anything (Heretic, Duke Nukem 3D in ScreenMode 2). There's
-nothing to trap there, so for those the plan is a VGA capture card plus `flcap.py` (see [[Host Tools]]).
+A few games copy to the screen without waiting for anything (Heretic, Duke Nukem 3D in ScreenMode 2). There's no
+port to trap there, so `/WATCH` (test15) watches the screen memory itself:
+
+- **`/WATCH`** puts 4 CPU write watches (debug registers) on the screen: at the top, 1/4, 1/2 and 3/4 of it. The
+  first watched write after a quiet gap (default 4 ms, `/WATCH:ms` to change it), or back at the top of the screen,
+  is a frame. FRAMELOG moves the watches at each mode set (VGA 13h, mode X, VESA linear frame buffer or the A0000h
+  window). Page flips win: a watched write within 1/4 s of a flip doesn't count, so flipping games log the same.
+- **It needs FRAMELOG's `HDPMI32I.EXE`** (in `FRAMELOG\HDPMI`). The stock HDPMI32i swallows every debug trap, so
+  the watches can't reach FRAMELOG. FRAMELOG's build is the same HDPMI32i that the SBEMU pack ships, plus one small
+  file (`FLWATCH.ASM`, source and licence in `FRAMELOG\HDPMI\README.TXT`). SBEMU and the SC-55 run on it. Load it
+  instead of the stock one (`C:\FRAMELOG\HDPMI\HDPMI32I.EXE -r -x`, or copy it over `C:\HDPMI\HDPMI32I.EXE` and
+  keep the old one), then `FRAMELOG /COM:1 /WATCH`. For everything else the stock HDPMI32i works the same.
+  Without it, `/STATUS` says "/WATCH needs FRAMELOG's HDPMI32I.EXE" and FRAMELOG logs flips as before.
+- Tested on QEMU (86Box only honours data watches in a `DEBUGREGS486` build): Heretic `-timedemo demo1` logs 2769
+  frames for its 2760 timed tics, Duke ScreenMode 2 about 29 fps with none lost, and FLIP C logs every copy.
 
 ## Run info
 

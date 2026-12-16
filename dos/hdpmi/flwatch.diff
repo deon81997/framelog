@@ -33,17 +33,18 @@ index 5fe88ec..b24bdf0 100644
  externdef irqroutetable:R3PROC
 diff --git a/Src/HDPMI/FLWATCH.ASM b/Src/HDPMI/FLWATCH.ASM
 new file mode 100644
-index 0000000..a58a3ad
+index 0000000..a3d1cac
 --- /dev/null
 +++ b/Src/HDPMI/FLWATCH.ASM
-@@ -0,0 +1,427 @@
+@@ -0,0 +1,450 @@
 +;--- FLWATCH.ASM: FRAMELOG write watches for HDPMI32i (build with -DFLWATCH).
 +;--- (c) 2026 FRAMELOG project; HDPMI/HX is japheth's freeware, port-trap API crazii's.
 +;---
 +;--- One registered client (FRAMELOG, a TSR) gets up to 4 GLOBAL data-write breakpoints
 +;--- (DR0-DR3, DR7 G bits) that stay armed for every later client (the game). On a hit:
 +;---  - the #DB is a trap (the write is done), DR6 B0-B3 are cleared;
-+;---  - hits closer than "gap" TSC ticks to the previous hit are only counted (ring 0);
++;---  - hits closer than "gap" TSC ticks to the previous hit are only counted (ring 0),
++;---    unless the hit is back at a slot at or above the previous one and "gap2" has passed;
 +;---  - the first hit after a quiet gap calls FRAMELOG's port-trap entry as a synthesized
 +;---    IN from its port (EAX = 'FW' shl 16, EDX = port, ECX = 0) on the ring-3 side, with
 +;---    IF/TF/DF clear, then the game resumes with all its registers and flags restored;
@@ -56,7 +57,9 @@ index 0000000..a58a3ad
 +;---  0 query            out: EAX = 'FLW1' (464C5731h), CF=0
 +;---  1 set callback     CX:EDX = handler, SI = handler DS, DI = port passed in EDX
 +;---                     (CX=0: no callback = hits are only counted)
-+;---  2 set gap          ECX = gap in TSC ticks (0 = every hit calls back)
++;---  2 set gap          ECX = gap in TSC ticks (0 = every hit calls back),
++;---                     EDX = shorter gap that is enough when the hit is at a slot at or
++;---                     above the previous hit's (lower B bit: a new top-down pass)
 +;---  3 set watch        BH = slot 0-3, ESI = linear address, CL = length 1/2/4,
 +;---                     CH = 1 write, 3 read/write          out: CF=1 bad args
 +;---  4 clear watch      BH = slot 0-3 or 0FFh = all
@@ -88,6 +91,7 @@ index 0000000..a58a3ad
 +flw_save	FLWSAVE <>
 +flw_last	dd 0,0		;TSC of the previous hit (merge rule)
 +flw_gap		dd 0		;gap in TSC ticks
++flw_gap2	dd 0		;min. gap when the write position wraps back (slot order)
 +flw_off		dd 0		;callback offset
 +flw_sel		dd 0		;callback code selector (0 = none)
 +flw_dsel	dd 0		;callback data selector
@@ -100,6 +104,9 @@ index 0000000..a58a3ad
 +flw_skips	dd 0
 +flw_bmask	db 0		;DR6 B0-B3 bits of our slots
 +flw_busy	db 0		;callback running
++flw_cur		db 0		;DR6 low bits of this hit
++flw_prev	db 0		;lowest B bit of the previous hit
++flw_wrap	db 0		;this hit's slot <= previous slot
 +_DATA16 ends
 +
 +_TEXT32 segment
@@ -115,6 +122,7 @@ index 0000000..a58a3ad
 +	jmp intr01_old
 +ours:
 +	inc ss:[flw_hits]
++	mov ss:[flw_cur], al
 +	test byte ptr [esp+4].IRET32.rFL+1, 1	;TF set: a single-step trap (HDPMI32i's CLI/STI emulation) too
 +	jnz bs_too
 +	and ax, 0BFF0h			;B0-B3 + BS off: BS is sticky (never cleared by the CPU), a stale one from an
@@ -126,6 +134,15 @@ index 0000000..a58a3ad
 +	cmp ss:[flw_busy], 0
 +	jnz skip
 +	push edx
++	mov dl, ss:[flw_cur]	;lowest B bit = lowest slot hit (copies go top-down: slot 0..3)
++	and dl, ss:[flw_bmask]
++	mov dh, dl
++	neg dh
++	and dl, dh
++	mov dh, ss:[flw_prev]
++	mov ss:[flw_prev], dl
++	cmp dl, dh
++	setbe ss:[flw_wrap]		;back at a slot at or above the previous one: a new pass
 +	db 0Fh, 31h				;rdtsc
 +	push edx
 +	push eax
@@ -136,6 +153,11 @@ index 0000000..a58a3ad
 +	jnz newframe			;>= 2^32 ticks since the last hit
 +	cmp eax, ss:[flw_gap]
 +	jae newframe
++	cmp ss:[flw_wrap], 0
++	jz merge
++	cmp eax, ss:[flw_gap2]
++	jae newframe
++merge:
 +	inc ss:[flw_merged]
 +	pop edx
 +	pop eax
@@ -282,6 +304,7 @@ index 0000000..a58a3ad
 +	ret
 +fsetgap:
 +	mov ss:[flw_gap], ecx
++	mov ss:[flw_gap2], edx
 +	clc
 +	ret
 +fstats:

@@ -24,6 +24,10 @@ OPTIONS
   FRAMELOG /AUTO            start logging at once (no host S byte needed)
   FRAMELOG /3DA[:ms]        frames = retrace waits, for games that copy
                             to the screen (see WHICH GAMES; costs CPU)
+  FRAMELOG /WATCH[:ms]      frames = the first write to the screen
+                            after ms (default 4) quiet, for games that
+                            copy to the screen; needs FRAMELOG's own
+                            HDPMI32I.EXE (see /WATCH below)
   FRAMELOG /BANK            banked VESA games (VBE 1.2 cards, no linear
                             frame buffer): a frame = the game's bank
                             switch wrapping back to the top of the
@@ -143,8 +147,8 @@ WHICH GAMES LOG (tested in 86Box, Pentium II 450)
     ViRGE, Cirrus, Tseng) Duke copies each frame in banks and never
     flips: load FRAMELOG with /BANK (test12).
   - Duke ScreenMode = 2 and Heretic 1.2: copy to the screen without
-    waiting for the retrace each frame: no frames in either mode.
-    (Only a capture card or a later memory-watch mode can see them.)
+    waiting for the retrace each frame: no frames by default; use
+    /WATCH with FRAMELOG's HDPMI32I.EXE (test15, see /WATCH below).
   - Doom: flips pages in mode Y, expected to work (not tested yet).
   - Copy-to-screen games that DO wait for the retrace: use /3DA.
   - DOS Glide (Voodoo Graphics, HDPMI32i): Extreme Assault 1.1.1 demo
@@ -154,6 +158,37 @@ WHICH GAMES LOG (tested in 86Box, Pentium II 450)
     frames, 0 lost, race 41-52 fps.
   If fllog.py never prints "header", the game did not flip a page (or,
   with /3DA, wait for a retrace) yet.
+
+/WATCH (COPY-TO-SCREEN GAMES, test15)
+  Some games draw each frame in memory and copy it to the screen: no
+  page flip, no VESA call, often no retrace wait (Heretic, Duke Nukem 3D
+  ScreenMode 2, Quake in mode 0). /WATCH sees those frames with the
+  CPU's debug registers: 4 write watches on the screen (at the top, 1/4,
+  1/2 and 3/4 of it); the first watched write after a quiet gap, or
+  back at the top, is a frame. FRAMELOG re-arms them at each mode set
+  (VGA, mode X, VESA linear frame buffer or A0000h window).
+  It needs FRAMELOG\HDPMI\HDPMI32I.EXE (HDPMI32i + FRAMELOG write
+  watches; the stock one has no way to keep the watches for the game):
+       C:\FRAMELOG\HDPMI\HDPMI32I.EXE -r -x     (instead of C:\HDPMI\..)
+       C:\FRAMELOG\FRAMELOG /COM:1 /WATCH
+  With NUKED SB-EMU: copy it over C:\HDPMI\HDPMI32I.EXE (keep the old
+  one: HDPMI32I.OLD) - SBEMU and the SC-55 run on it unchanged. Copy the
+  old one back when done; for everything else the stock HDPMI32i is the
+  same. Without it, FRAMELOG /STATUS says "/WATCH needs FRAMELOG's
+  HDPMI32I.EXE" and logs flips as before.
+  - Page flips win: a watched write within 1/4 s of a flip is not a
+    frame, so flipping games log exactly as without /WATCH.
+  - /WATCH:ms sets the quiet gap (1-100 ms): raise it if one frame shows
+    as several, lower it if frames are missed (check against the game's
+    own fps, e.g. Heretic -timedemo demo1).
+  - Not with /NOVESA (it needs the mode-set hook). Text modes: off.
+  - Games that keep a debugger or their own debug registers busy: do not
+    use /WATCH.
+  Tested (QEMU, data watches; 86Box only with a DEBUGREGS486 build):
+  Heretic 1.2 -timedemo demo1: 2769 frames for its 2760 timed tics;
+  Duke 3D ScreenMode 2: 29 fps, 0 lost; FLIP C (13h copies): frames =
+  copies.
+  Cost: WATCHCOST
 
 CARD TEST BATCHES (test13: test your own card, no typing)
   On the host: HOST\CARDS.BAT (port + PC name once, then a part number).

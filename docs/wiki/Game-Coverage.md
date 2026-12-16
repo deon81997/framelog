@@ -12,9 +12,9 @@ GAMES.md.
 |---|---|---|---|
 | Duke Nukem 3D 1.3D | ScreenMode 0, 320x200 page flips | ✅ Yes: 2508 frames, none lost | Attract demo. In DUKE3D.CFG: `ScreenMode = 0`, Sound Blaster on IRQ 7 |
 | Duke Nukem 3D 1.3D | ScreenMode 1, 640x480 VESA | ✅ Yes: flips on VBE 2.0 and newer cards (about 18 fps on 86Box's Voodoo3); on VBE 1.2 cards it copies in banks, so load FRAMELOG with `/BANK` (test12) | Attract demo, `ScreenMode = 1` |
-| Duke Nukem 3D 1.3D | ScreenMode 2, buffered | ❌ Not with a trap: never flips | Needs a capture card |
+| Duke Nukem 3D 1.3D | ScreenMode 2, buffered | ✅ With `/WATCH` and FRAMELOG's HDPMI32i (test15): 29 fps on QEMU, none lost | Attract demo, `ScreenMode = 2`, `FRAMELOG /WATCH` |
 | Rise of the Triad 1.3 | Mode X page flips | ⚠️ Mostly: about 30 fps, with regular ~65 ms hitches I can't explain yet | Attract demo. Run SNDSETUP first (8-bit sound effects) |
-| Heretic 1.2 | Copies to the screen | ❌ Not with a trap | Needs a capture card |
+| Heretic 1.2 | Copies to the screen | ✅ With `/WATCH` (test15): 2769 frames for 2760 timed tics on QEMU | `HERETIC -timedemo demo1`, `FRAMELOG /WATCH` |
 | Doom | Page flips | ❔ Should work, not tried yet | `DOOM -timedemo demo3` |
 
 ## DOS Glide (3dfx) games

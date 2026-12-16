@@ -1,5 +1,5 @@
 @ECHO OFF
-REM GAME.BAT duke|heretic|rott|quake|blood|flip|flipv|flipb|flipc|flipmix [nofl|fl] [FRAMELOG option, e.g. /3DA] - SC55 (SBEMU + SC-55), FRAMELOG on COM1 (unless nofl), then the game in its
+REM GAME.BAT duke|heretic|heretict|rott|quake|blood|flip|flipv|flipb|flipc|flipmix [nofl|fl] [FRAMELOG option, e.g. /3DA] - SC55 (SBEMU + SC-55), FRAMELOG on COM1 (unless nofl), then the game in its
 REM attract mode (title demos loop; the rig kills the VM). Games in C:\G\<name>.
 C:
 CD \NUKEDSB
@@ -11,6 +11,10 @@ C:
 IF EXIST C:\G\%1\NUL CD \G\%1
 IF "%1"=="duke" DUKE3D.EXE
 IF "%1"=="heretic" HERETIC.EXE
+IF "%1"=="heretict" CD \G\HERETIC
+IF "%1"=="heretict" HERETIC.EXE -timedemo demo1 > C:\GOUT.TXT
+IF "%1"=="heretict" C:\FRAMELOG.EXE /STATUS >> C:\GOUT.TXT
+IF "%1"=="heretict" C:\FRAMELOG.EXE /STATUS
 IF "%1"=="rott" ROTT.EXE
 IF "%1"=="flip" C:\FLIP.EXE 40 70 10 M
 IF "%1"=="flipv" C:\FLIP.EXE 40 35 10 MV
@@ -20,9 +24,23 @@ IF "%1"=="flipmix" C:\FLIP.EXE 15 70 10 M
 IF "%1"=="flipw" C:\FLIP.EXE 40 35 10 V
 IF "%1"=="flipc" C:\FLIP.EXE 40 35 10 C
 IF "%1"=="flipc" C:\FRAMELOG.EXE /STATUS > C:\FLST.TXT
+IF "%1"=="flipcab" GOTO CAB
 IF "%1"=="flipw" C:\FRAMELOG.EXE /STATUS > C:\FLST.TXT
 IF "%1"=="flipv" C:\FRAMELOG.EXE /STATUS > C:\FLST.TXT
 IF "%1"=="flip" C:\FRAMELOG.EXE /STATUS > C:\FLST.TXT
 IF "%1"=="flipb" C:\FRAMELOG.EXE /STATUS > C:\FLST.TXT
 IF "%1"=="flipmix" C:\FRAMELOG.EXE /STATUS > C:\FLST.TXT
+ECHO DONE FAIL game exited >> C:\RESULT.LOG
+:CAB
+REM flipcab: FRAMELOG /WATCH cost, FLIP C spare loops watched / unwatched (FLWCTL OFF) alternating x3
+C:\FLIP.EXE 20 35 10 C >> C:\GOUT.TXT
+C:\FLWCTL.EXE OFF >> C:\GOUT.TXT
+C:\FLIP.EXE 20 35 10 C >> C:\GOUT.TXT
+C:\FLIP.EXE 20 35 10 C >> C:\GOUT.TXT
+C:\FLWCTL.EXE OFF >> C:\GOUT.TXT
+C:\FLIP.EXE 20 35 10 C >> C:\GOUT.TXT
+C:\FLIP.EXE 20 35 10 C >> C:\GOUT.TXT
+C:\FLWCTL.EXE OFF >> C:\GOUT.TXT
+C:\FLIP.EXE 20 35 10 C >> C:\GOUT.TXT
+C:\FLWCTL.EXE STAT >> C:\GOUT.TXT
 ECHO DONE FAIL game exited >> C:\RESULT.LOG
