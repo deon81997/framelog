@@ -1,62 +1,69 @@
 FRAMELOG host tools - the PC at the other end of the serial cable
 ==================================================================
 
-What you need
-  Python 3 (https://www.python.org/, tick "Add to PATH" on Windows) and a
-  serial port (USB adapter is fine) with a null-modem cable to the game PC.
-  FLLOG.BAT installs pyserial + matplotlib the first time it runs. By hand:
-    py -m pip install pyserial matplotlib
+Start
+  Double-click "FRAMELOG HOST.BAT". Your web browser opens FRAMELOG Host
+  (a page served by this PC only; nothing goes on the internet). Leave the
+  black window open while you use it; close it (or press Quit) to stop.
+  First time: it installs pyserial by itself. No Python yet? It offers to
+  install it (or opens python.org: tick "Add python.exe to PATH").
 
-Windows, the easy way
-  1. Double-click FLLOG.BAT. It lists the serial ports, asks for the port
-     and a name for the run, then logs. Start the game on the game PC
-     (FRAMELOG must be loaded there), press Ctrl+C here when it is done.
-     The run is saved as NAME.csv in this folder, with its stats.
-  2. Repeat for every game / card / CPU you want to compare.
-  3. Double-click REPORT.BAT: it builds report\index.html from all the
-     CSVs here (the Retro GPU Shootout: a page per game, per card and per
-     run, CSV/JSON export, 3D charts if you say y) and opens it.
+The tabs
+  Log a run    Pick the serial port (found for you; USB adapters first),
+               type a name, press Start, play the game on the retro PC,
+               press Stop (or let it stop by itself 15 s after the last
+               frame). Live fps, frame times and a graph while it logs.
+  Link test    Is the cable alive? Listens while the retro PC types
+               MODE COM1:9600,N,8,1 and ECHO HELLO > COM1 in plain DOS.
+  Card test    The video-card test (CARDS1/2/3.BAT, WIN98\CARDS98.BAT on
+               the retro PC): give the PC's name, press the part, then
+               just press keys on the retro PC. It waits for each step.
+  Batch        Several timedemos back to back, one CSV per run.
+  Results      Every run with avg fps, 1% / 0.1% lows and slowest frame.
+               Tick runs and press Compare; Build the Shootout report
+               (web pages per game / card / run, CSV + JSON export).
+  Capture      Frame times from a Datapath / VGA capture video (put it in
+               captures\). Needs: py -m pip install opencv-python numpy
+  Help         The "No bytes" checklist below.
 
-Video-card test, the easy way (test13; no typing on either PC)
-  Host: double-click CARDS.BAT, give the port and the PC's name once, pick
-  the part. Retro PC, MS-DOS mode: CD \FRAMELOG, then CARDS1 (part 1),
-  reboot + CARDS2 (part 2), and CARDS3 only if CARDS2 asks for it. Windows
-  98: pick part 4 here, then double-click WIN98\CARDS98.BAT. Press a key
-  on the retro PC when this window says "waiting for step"; in Duke press
-  Esc, Q, Y after about a minute. CSVs land in results\<PC name>\, the
-  retro PC's files in C:\FLRES. Send both folders.
+Folders
+  results\   your CSVs (the card test: results\<PC name>\)
+  report\    the Shootout web pages
+  captures\  capture videos for the Capture tab
+  deleted\   runs you removed on the Results tab (delete them for good here)
+  app\       the program (flgui.py + the command-line tools)
+  command-line\  the old double-click BATs (FLLOG, CARDS, LINKTEST, REPORT)
 
-Command line (Windows: py, Linux/Mac: python3 and /dev/ttyUSB0)
-  py fllog.py COM3 -o run.csv --label NAME [--gpu G --res 640x480 --game Q2]
-  py fllog.py COM3 --suite suite.ini -o results\ --report report\
-  py flstats.py a.csv b.csv --png compare.png
-  py flreport.py results\ -o report\ [--3d]
-  py flcap.py capture.avi -o run.csv --fps 70.086   (needs opencv-python numpy)
-  LOG.BAT COM3 run.csv NAME       (old short form of FLLOG.BAT)
-
-No bytes ("NO BYTES AT ALL" from FLLOG, or frames=0 junk=0)
+No bytes ("NO BYTES AT ALL", or frames=0 junk=0)
   Not one byte reached this PC, so the link is dead - not the game. Check,
   in this order (stop at the first one that fixes it):
-  1. Port here: FLLOG says "PORT BUSY" when another program has it (DBGLOG,
-     PuTTY, a second FLLOG) - close it. Device Manager > Ports shows the
-     USB adapter's COM number and no yellow mark (driver installed).
+  1. Port here: "PORT BUSY" means another program has it (DBGLOG, PuTTY,
+     a second FRAMELOG Host or FLLOG) - close it. Device Manager > Ports
+     shows the USB adapter's COM number and no yellow mark.
   2. Cable: NULL-MODEM (crossed TX/RX). A straight 9-pin cable sends
      nothing across; a null-modem adapter on it fixes that.
   3. Game PC: its COM port is enabled in the BIOS (COM1 = 3F8, IRQ 4). Dell
      D810: the serial port is on the dock - dock it BEFORE power-on (no COM
      port after a hot dock) and set its serial port to COM1 in BIOS (F2).
      FRAMELOG says "no UART at 3F8" when the port is not there.
-  4. Two-minute test without FRAMELOG: double-click LINKTEST.BAT here
-     (listens at 9600), then on the game PC in plain DOS:
-         MODE COM1:9600,N,8,1
-         ECHO HELLO > COM1
-     HELLO here = cable and ports work: go back to FLLOG (115200, FRAMELOG
-     /COM:1). Nothing = cable, BIOS or dock; try COM2 (MODE COM2:...) in
-     case the dock's port is COM2, then FRAMELOG /COM:2.
+  4. Link test tab. HELLO = cable and ports work: go back to Log a run
+     (115200, FRAMELOG /COM:1). Nothing = cable, BIOS or dock; try COM2
+     (MODE COM2:...) in case the dock's port is COM2, then FRAMELOG /COM:2.
   5. Link works but still no frames: run FRAMELOG /STATUS on the game PC
      after a try - "host bytes" 0 = this PC's S bytes never arrive (start
      with FRAMELOG /AUTO instead); "bytes sent" 0 = no game frame was seen.
   "bytes came but no FRAMELOG frame" = baud differs: same number at both
-  ends (FRAMELOG /COM:1,115200 and fllog --baud 115200, the default).
+  ends (FRAMELOG /COM:1,115200 and Baud 115200 here, the default).
 
-More: README.md here, https://github.com/deon81997/framelog/wiki/Host-Tools
+Command line (backup; Windows: py, Linux/Mac: python3 and /dev/ttyUSB0)
+  From this folder:
+  py app\flgui.py [--no-browser] [--port 47110]      the page, by hand
+  py app\fllog.py COM3 -o results\run.csv --label NAME [--gpu G --res 640x480 --game Q2]
+  py app\fllog.py COM3 --suite suite.ini -o results\ --report report\
+  py app\fllog.py COM3 --raw --baud 9600            link test
+  py app\flstats.py results\a.csv results\b.csv --png compare.png   (needs matplotlib)
+  py app\flreport.py results -o report [--3d]
+  py app\flcap.py captures\run.avi -o results\run-cap.csv --fps 70.086
+  The old BATs in command-line\ do the same with prompts.
+
+More: app\README.md, https://github.com/deon81997/framelog/wiki/Host-Tools

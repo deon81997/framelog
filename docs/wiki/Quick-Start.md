@@ -19,14 +19,23 @@ This gets you from zero to your first frame-time graph. You need two PCs, one ca
 
 ## The double-click way (Windows host)
 
-If your host PC runs Windows, you don't have to type commands at all:
+If your host PC runs Windows, you don't have to type commands at all. Since test14 there is one thing to
+double-click: **`FRAMELOG HOST.BAT`**. It opens **FRAMELOG Host** in your web browser (a page served by your own PC;
+nothing goes on the internet). The first time, it installs the one Python library it needs, and if Python itself is
+missing it offers to install that too.
 
-- **`FLLOG.BAT`**: double-click it, pick the serial port and a name for the run, then start the game on the game PC.
-  Press Ctrl+C when it's done. The run is saved as `NAME.csv` with its stats. The first time, it installs the two
-  Python libraries it needs by itself.
-- **`REPORT.BAT`**: builds the HTML report (the Retro GPU Shootout) from all the CSVs in the folder and opens it.
-- **`LINKTEST.BAT`**: checks the cable on its own, without FRAMELOG. Handy when nothing arrives (see "Nothing
-  arrives?" below).
+- **Log a run**: the serial port is picked for you (USB adapters first). Type a name, press **Start**, play the game,
+  press **Stop** (or let it stop by itself 15 seconds after the last frame). While it logs you see fps, frame times,
+  lost frames and a scrolling frame-time graph. The run is saved in `results\` with its stats.
+- **Link test**: checks the cable on its own, without FRAMELOG. Handy when nothing arrives (see "Nothing arrives?"
+  below).
+- **Card test**: the video-card test below, step by step.
+- **Batch**: several timedemos back to back, one CSV per run.
+- **Results**: every run with its average fps and 1% / 0.1% lows. Tick runs and press **Compare** for their graphs side
+  by side, or **Build the Shootout report** for the web pages.
+- **Capture**: frame times from a Datapath / VGA capture video.
+
+The old `FLLOG.BAT`, `REPORT.BAT`, `LINKTEST.BAT` and `CARDS.BAT` are still there, in `HOST\command-line\`.
 
 ### Testing your own video card (test13)
 

@@ -37,7 +37,7 @@
 
 <br><br>
 
-<a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test13"><img src="docs/90s/btn-download.gif" alt="Download"></a>
+<a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test14"><img src="docs/90s/btn-download.gif" alt="Download"></a>
 <picture><img src="docs/90s/btn-dos.gif" alt="Powered by DOS 7.1"></picture>
 <picture><img src="docs/90s/btn-win98.gif" alt="Runs on Windows 98 SE"></picture>
 <picture><img src="docs/90s/btn-serial.gif" alt="115200 baud"></picture>
@@ -80,6 +80,8 @@
 </div>
 
 ## <picture><img src="docs/90s/star.gif" width="28" alt="*"></picture> What's New <picture><img src="docs/90s/star.gif" width="28" alt="*"></picture>
+<picture><img src="docs/90s/new.gif" alt="NEW!"></picture> **12/16/2026: test14.** **FRAMELOG Host: no command lines on the host PC.** Double-click `FRAMELOG HOST.BAT`: logging (with a live frame-time graph), the cable test, the card test, batches, results, comparisons, the Shootout report and the capture analyzer are all buttons in one browser page. The serial port is found for you. Host files only; DOS and Windows 98 files are test13's.
+
 <picture><img src="docs/90s/new.gif" alt="NEW!"></picture> **11/23/2026: test13.** **Test your own video card without typing.** On the host double-click `CARDS.BAT`; on the retro PC run `CARDS1`, `CARDS2` (and `CARDS3` if it asks) in DOS and double-click `WIN98\CARDS98.BAT` in Windows 98. Each step waits for a key press, Duke 3D's screen mode is set for you and put back afterwards, and the CSVs and logs land in one folder per PC.
 
 <picture><img src="docs/90s/new.gif" alt="NEW!"></picture> **11/23/2026: test12.** **Tested on seven video cards, and banked VESA games log now.** FLIP, VESA flips, Duke 3D and Windows 98 (DirectDraw, Direct3D, OpenGL, Quake II) were run on 86Box with Cirrus, S3 Trio64 and ViRGE, Tseng ET4000, Matrox Mystique, ATI Mach64 and Voodoo3: 0 lost frames everywhere, Quake II within 0.3% of its own fps, and the CSV names the right card. New `FRAMELOG /BANK` for VESA games on older cards that copy each frame in 64 KB banks instead of flipping (Duke 3D 640x480 on S3/Cirrus/Tseng); `/STATUS` tells you when to use it. Table: serial-bench docs/CARDS.md.
@@ -142,7 +144,7 @@ Not yet: 3DMark99 (it crashes in the emulator even without FRAMELOG, so it waits
 
 ## <picture><img src="docs/90s/star.gif" width="28" alt="*"></picture> Getting Started <picture><img src="docs/90s/star.gif" width="28" alt="*"></picture>
 
-1. **Download** the zip (below) and copy `FRAMELOG\` (DOS) or `WIN98\` (Windows 98) to the game PC, `HOST\` to the host PC. The host part is also its own small download, `FRAMELOG-HOST-<version>.zip` on the same release page: unzip it, double-click `FLLOG.BAT` to log a run and `REPORT.BAT` for the web pages.
+1. **Download** the zip (below) and copy `FRAMELOG\` (DOS) or `WIN98\` (Windows 98) to the game PC, `HOST\` to the host PC. The host part is also its own small download, `FRAMELOG-HOST-<version>.zip` on the same release page: unzip it and double-click `FRAMELOG HOST.BAT`: logging, results and reports are buttons in your browser.
 2. Plug a **null-modem cable** between COM1 of the game PC and the host (a USB-serial adapter is fine on the host).
 3. **DOS:** `FRAMELOG /COM:1` after HDPMI32I (or after SC55), then start your game.
    **Windows 98:** run `FRAMELOG`, then start the game - or `FRAMELOG C:\GAMES\QUAKE2\QUAKE2.EXE +timedemo 1 ...`.
@@ -171,7 +173,7 @@ Every line of FRAMELOG, every test rig and every GIF on this page (yes, Vee too)
 
 ## <picture><img src="docs/90s/star.gif" width="28" alt="*"></picture> Download Zone <picture><img src="docs/90s/star.gif" width="28" alt="*"></picture>
 
-<a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test13"><img src="docs/90s/btn-download.gif" alt="Download"></a> **[FRAMELOG-0.1-test13.zip](https://github.com/deon81997/framelog/releases/tag/v0.1-test13)** (release page) - DOS TSR, Windows 98 loader + hook DLL + test programs, host tools. Host PC only: **[FRAMELOG-HOST-0.1-test13.zip](https://github.com/deon81997/framelog/releases/download/v0.1-test13/FRAMELOG-HOST-0.1-test13.zip)** (double-click `FLLOG.BAT`, then `REPORT.BAT`). A test build: please send me your CSVs. Older builds: [releases](https://github.com/deon81997/framelog/releases).
+<a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test14"><img src="docs/90s/btn-download.gif" alt="Download"></a> **[FRAMELOG-0.1-test14.zip](https://github.com/deon81997/framelog/releases/tag/v0.1-test14)** (release page) - DOS TSR, Windows 98 loader + hook DLL + test programs, host tools. Host PC only: **[FRAMELOG-HOST-0.1-test14.zip](https://github.com/deon81997/framelog/releases/download/v0.1-test14/FRAMELOG-HOST-0.1-test14.zip)** (double-click `FRAMELOG HOST.BAT`). A test build: please send me your CSVs. Older builds: [releases](https://github.com/deon81997/framelog/releases).
 
 Host tools live in their own repo: **[serial-bench](https://github.com/deon81997/serial-bench)**.
 

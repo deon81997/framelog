@@ -50,6 +50,14 @@
 <h1 id="changelog">Changelog</h1>
 <p>Every build so far is a test build. They're on the <a href="https://github.com/deon81997/framelog/releases">releases page</a>,
 and each zip has the DOS, Windows 98 and host parts together.</p>
+<h2 id="test14-december-16-2026">test14 (December 16, 2026)</h2>
+<p><strong>FRAMELOG Host: no more command lines on the host PC.</strong> Double-click <code>FRAMELOG HOST.BAT</code> and every host tool opens in
+one browser page: log a run (the serial port is found for you, live fps and a frame-time graph, Stop button, or it
+stops by itself after the last frame), the cable test, the video-card test step by step (with a Skip button), batches
+of timedemos, a Results list with stats, side-by-side comparison graphs and the Shootout report, and the capture
+analyzer. It installs pyserial by itself and offers to install Python when it's missing. The command-line tools and
+the old BATs still work (in <code>HOST\app\</code> and <code>HOST\command-line\</code>). Host files only: the DOS and Windows 98 parts are
+test13's, unchanged.</p>
 <h2 id="test13-november-23-2026">test13 (November 23, 2026)</h2>
 <p><strong>Test your own video card without typing.</strong> On the host, double-click <code>CARDS.BAT</code>. On the retro PC run <code>CARDS1</code>,
 <code>CARDS2</code> (and <code>CARDS3</code> if it asks) in DOS, and double-click <code>WIN98\CARDS98.BAT</code> in Windows 98. Each step waits for a

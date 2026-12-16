@@ -1,5 +1,27 @@
 # HANDOFF — FRAMELOG
 
+## 2026-12-16 test14: FRAMELOG Host (host GUI, no command line)
+
+Done: serial-bench 74c2a3d flgui.py = FRAMELOG Host: stdlib ThreadingHTTPServer on 127.0.0.1:47110 (busy -> reuses a
+running instance via /api/ping, else a free port), opens the browser; tabs Log a run (port auto-pick: USB-serial
+first, live fps/avg/last/slowest/lost + 30 s frame-time canvas, Stop / auto-stop N s after the last frame), Link test
+(raw 9600), Card test (= CARDS.BAT steps/names, idle 15 per step, Skip step; part 4 = the 6-run suite), Batch (suite
+INI textarea -> suites/last.ini), Results (stats table, compare overlay + sorted frame times, move to deleted/, build +
+open the Shootout report), Capture (flcap on captures/*.avi; needs cv2), Help (No-bytes checklist). One job at a time.
+POST needs header X-FL + Host 127.0.0.1/localhost; /files/ serves only under HOST/. settings.json remembers port, PC,
+baud, metadata. Installs pyserial itself (pip, then --user); auto-quits after 20 min without a page and no job.
+fllog.py refactor: log_run()/log_suite()/raw_test() take a Reporter(on=callback, stop=fn); PortError instead of
+sys.exit inside; CLI output/exit codes unchanged (78 old tests pass + tests/test_gui.py 4 = 82).
+HOST pack layout (mkhost.sh): HOST/"FRAMELOG HOST.BAT" (finds py -3/python; no Python -> winget offer or python.org),
+HOST.TXT (rewritten: tabs, folders, No bytes, command line), app/ (all .py, 90s/, suites/example.ini, README.md),
+command-line/ (old BATs, now cd to HOST and call app\*.py, CSVs in results\), results/, captures/.
+test14 = test13 zip with HOST/ rebuilt (FRAMELOG/ and WIN98/ byte-identical). Docs: wiki Quick Start/Host Tools/Home/
+Changelog, README, site (build_guide.py docs/wiki).
+Tested here: fake game PC over socket:// (run, link test, card part 1 with skip, suite, report, busy, bad port,
+path traversal), Chrome screenshots. Not tested: the BAT files and the page on real Windows + a real COM port.
+Next 3: (1) user runs FRAMELOG HOST.BAT on the Windows host (port pick with the Tripp Lite cable); (2) D810 + P5PE-VM
+card results (test12 steps); (3) ring flush (test11 section).
+
 ## 2026-12-16 docs: "How It Works" diagrams
 
 Done: docs/diagrams/make_diagrams.py (plain Python, no packages) draws 6 SVGs into docs/90s/: diagram-overview, -dos,

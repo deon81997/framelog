@@ -6,7 +6,13 @@ The host is the second PC at the other end of the cable. It does everything the 
 the frames, crunching the numbers and drawing the graphs. The tools are small Python scripts from
 serial-bench, and a copy ships in the zip's `HOST` folder.
 
-You need Python 3 and two libraries:
+**The easy way (since test14):** double-click `FRAMELOG HOST.BAT` in the `HOST` folder. Every tool on this page is
+in one browser page there, with buttons instead of commands: log a run with a live graph, test the cable, run the
+video-card test, run a batch, compare runs, build the report, analyse a capture. It finds the serial port for you,
+and the only library it needs (pyserial) it installs by itself. The page is served by your own PC only.
+
+The rest of this page is the command line, which still works as a backup. The scripts are in `HOST\app\`. You need
+Python 3 and pyserial (matplotlib only for `flstats.py --png`):
 
 ```
 pip install pyserial matplotlib
@@ -31,7 +37,7 @@ is an emulator.
 While it records (since test9) it shows one status line that updates every second: frames so far, fps over the last
 second and since the start, the slowest recent frame and any lost frames. It also tells you when the game PC is
 connected but hasn't drawn anything yet. `--no-live` turns the line off; the CSV is the same either way. On Windows,
-`FLLOG.BAT` in the host zip does the same with a double-click, and `REPORT.BAT` builds the report pages.
+FRAMELOG Host (`FRAMELOG HOST.BAT`) does the same with buttons and a live graph.
 
 ### When nothing arrives (since test11)
 

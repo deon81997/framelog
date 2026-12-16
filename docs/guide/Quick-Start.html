@@ -63,15 +63,23 @@
 </ul>
 <p><br clear="right"></p>
 <h2 id="the-double-click-way-windows-host">The double-click way (Windows host)</h2>
-<p>If your host PC runs Windows, you don't have to type commands at all:</p>
+<p>If your host PC runs Windows, you don't have to type commands at all. Since test14 there is one thing to
+double-click: <strong><code>FRAMELOG HOST.BAT</code></strong>. It opens <strong>FRAMELOG Host</strong> in your web browser (a page served by your own PC;
+nothing goes on the internet). The first time, it installs the one Python library it needs, and if Python itself is
+missing it offers to install that too.</p>
 <ul>
-<li><strong><code>FLLOG.BAT</code></strong>: double-click it, pick the serial port and a name for the run, then start the game on the game PC.
-  Press Ctrl+C when it's done. The run is saved as <code>NAME.csv</code> with its stats. The first time, it installs the two
-  Python libraries it needs by itself.</li>
-<li><strong><code>REPORT.BAT</code></strong>: builds the HTML report (the Retro GPU Shootout) from all the CSVs in the folder and opens it.</li>
-<li><strong><code>LINKTEST.BAT</code></strong>: checks the cable on its own, without FRAMELOG. Handy when nothing arrives (see "Nothing
-  arrives?" below).</li>
+<li><strong>Log a run</strong>: the serial port is picked for you (USB adapters first). Type a name, press <strong>Start</strong>, play the game,
+  press <strong>Stop</strong> (or let it stop by itself 15 seconds after the last frame). While it logs you see fps, frame times,
+  lost frames and a scrolling frame-time graph. The run is saved in <code>results\</code> with its stats.</li>
+<li><strong>Link test</strong>: checks the cable on its own, without FRAMELOG. Handy when nothing arrives (see "Nothing arrives?"
+  below).</li>
+<li><strong>Card test</strong>: the video-card test below, step by step.</li>
+<li><strong>Batch</strong>: several timedemos back to back, one CSV per run.</li>
+<li><strong>Results</strong>: every run with its average fps and 1% / 0.1% lows. Tick runs and press <strong>Compare</strong> for their graphs side
+  by side, or <strong>Build the Shootout report</strong> for the web pages.</li>
+<li><strong>Capture</strong>: frame times from a Datapath / VGA capture video.</li>
 </ul>
+<p>The old <code>FLLOG.BAT</code>, <code>REPORT.BAT</code>, <code>LINKTEST.BAT</code> and <code>CARDS.BAT</code> are still there, in <code>HOST\command-line\</code>.</p>
 <h3 id="testing-your-own-video-card-test13">Testing your own video card (test13)</h3>
 <p>The card test runs every check from my emulator tests on your own PC, and you never type a command on either side:</p>
 <ol>

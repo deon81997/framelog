@@ -49,15 +49,15 @@ Then, depending on what you're doing:
 
 ## Download
 
-The current test build is **[v0.1-test13](https://github.com/deon81997/framelog/releases/tag/v0.1-test13)**
-(November 23, 2026). The release page has two zips:
+The current test build is **[v0.1-test14](https://github.com/deon81997/framelog/releases/tag/v0.1-test14)**
+(December 16, 2026). The release page has two zips:
 
-- **FRAMELOG-0.1-test13.zip**: everything (the DOS part, the Windows 98 part and the host tools).
-- **[FRAMELOG-HOST-0.1-test13.zip](https://github.com/deon81997/framelog/releases/download/v0.1-test13/FRAMELOG-HOST-0.1-test13.zip)**:
-  just the host tools, for the modern PC. Double-click `FLLOG.BAT` to log a run and `REPORT.BAT` for the web pages.
+- **FRAMELOG-0.1-test14.zip**: everything (the DOS part, the Windows 98 part and the host tools).
+- **[FRAMELOG-HOST-0.1-test14.zip](https://github.com/deon81997/framelog/releases/download/v0.1-test14/FRAMELOG-HOST-0.1-test14.zip)**:
+  just the host tools, for the modern PC. Double-click `FRAMELOG HOST.BAT`: everything is in one browser page.
 
-It's still a test build: everything works in emulators, and real-hardware runs are next. New in test13: you can
-**test your own video card without typing** (see [[Quick Start]]). If you try it, I'd love to see your CSVs.
+It's still a test build: everything works in emulators, and real-hardware runs are next. New in test14: **FRAMELOG Host**, one
+double-click window for all the host tools. Since test13 you can **test your own video card without typing** (see [[Quick Start]]). If you try it, I'd love to see your CSVs.
 Older builds: [releases](https://github.com/deon81997/framelog/releases), and what changed in each: [[Changelog]].
 
 ---

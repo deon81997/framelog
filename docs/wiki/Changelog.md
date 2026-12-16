@@ -3,6 +3,16 @@
 Every build so far is a test build. They're on the [releases page](https://github.com/deon81997/framelog/releases),
 and each zip has the DOS, Windows 98 and host parts together.
 
+## test14 (December 16, 2026)
+
+**FRAMELOG Host: no more command lines on the host PC.** Double-click `FRAMELOG HOST.BAT` and every host tool opens in
+one browser page: log a run (the serial port is found for you, live fps and a frame-time graph, Stop button, or it
+stops by itself after the last frame), the cable test, the video-card test step by step (with a Skip button), batches
+of timedemos, a Results list with stats, side-by-side comparison graphs and the Shootout report, and the capture
+analyzer. It installs pyserial by itself and offers to install Python when it's missing. The command-line tools and
+the old BATs still work (in `HOST\app\` and `HOST\command-line\`). Host files only: the DOS and Windows 98 parts are
+test13's, unchanged.
+
 ## test13 (November 23, 2026)
 
 **Test your own video card without typing.** On the host, double-click `CARDS.BAT`. On the retro PC run `CARDS1`,

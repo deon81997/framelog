@@ -1,7 +1,7 @@
 @echo off
 rem CARDS.BAT - host side of the FRAMELOG video-card test (retro PC: FRAMELOG\CARDS1/2/3.BAT, WIN98\CARDS98.BAT).
-rem Keep it in the HOST folder. CSVs go to results\<PC name>\. One window per part; it waits for each step itself.
-cd /d "%~dp0"
+rem Keep it in HOST\command-line. CSVs go to results\<PC name>\. One window per part; it waits for each step itself.
+cd /d "%~dp0.."
 set PY=python
 py -3 -c "" >nul 2>&1 && set PY=py -3
 %PY% -c "" >nul 2>&1 || (echo Python 3 is not installed: get it from https://www.python.org/ ^(tick "Add to PATH"^). & pause & exit /b)
@@ -27,15 +27,15 @@ goto menu
 :one
 echo.
 echo ===== waiting for step "%1": now press a key on the retro PC =====
-%PY% fllog.py %PORT% -o "results\%PC%\%PC%-%1.csv" --label "%PC%-%1" --idle 15
+%PY% app\fllog.py %PORT% -o "results\%PC%\%PC%-%1.csv" --label "%PC%-%1" --idle 15
 if errorlevel 2 echo The port did not open or no byte came: run LINKTEST.BAT, see HOST.TXT "No bytes".& pause
-if exist "results\%PC%\%PC%-%1.csv" %PY% flstats.py "results\%PC%\%PC%-%1.csv"
+if exist "results\%PC%\%PC%-%1.csv" %PY% app\flstats.py "results\%PC%\%PC%-%1.csv"
 exit /b
 :w98
 (echo [suite]& echo name = %PC%-win98& echo gap = 0& echo min_frames = 30& echo [r1]& echo [r2]& echo [r3]& echo [r4]& echo [r5]& echo [r6]) > results\%PC%\cards98.ini
 echo.
 echo ===== logging Windows 98: double-click WIN98\CARDS98.BAT on the retro PC; Ctrl+C here when it says Done =====
-%PY% fllog.py %PORT% --suite results\%PC%\cards98.ini -o results\%PC%
+%PY% app\fllog.py %PORT% --suite results\%PC%\cards98.ini -o results\%PC%
 exit /b
 :end
 echo CSVs are in %CD%\results\%PC%. Double-click REPORT.BAT for web pages.
