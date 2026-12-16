@@ -36,16 +36,18 @@ Ship: HDPMI32I.EXE (ours, version string "HDPMI32i ... + FRAMELOG") in the pack 
 FRAMELOG.TXT/wiki: when to use it, that SBEMU/SC-55 run on it (tested), stock HDPMI still works for everything else.
 Report: 5 lines + hardware steps for D810 / P5PE-VM (Heretic, Quake mode 0, Blood).
 
-## 2026-12-16 NEXT: FRAPS vs FRAMELOG overhead (not started)
+## 2026-12-16 FRAPS vs FRAMELOG overhead (86Box done; real hardware waits for the user)
 
-Goal: show whether FRAMELOG costs the game less CPU than FRAPS. FRAPS 1.9D installer (user's): priavte branch store-fraps
-(store/fraps19d.exe, NSIS: try /S). Rig = priavte testrig/framelog/w98cards.sh pattern (v3/run.sh G.BAT on the store-w98qi-86box-v3
-VM, gfxcard Voodoo3, P3B-F PII-450); 86Box = store-86rig (apt Qt5 libs first, LESSONS); Quake II 3.14 demo = store-win98games.
-Measure Quake II's own timedemo fps (q2demo1, software + OpenGL/3dfx ICD) in 4 setups: nothing / FRAMELOG (/COM:1 /Q, host
-fllog logging) / FRAPS overlay on / FRAPS overlay off (+ FRAPS benchmark logging if 1.9D has it). >= 3 runs each, alternate
-the order, one 86Box at a time (no other timing runs). First check FRAPS 1.9D starts on Win98 SE and hooks Q2 (screenshot the
-fps counter); if it does not hook D3D/OpenGL on 98, say so and stop. Result table -> serial-bench docs/FRAPS.md + README/wiki line.
-Ask the user for the same table on the D810 / P5PE-VM (steps in the report).
+Done: FRAPS 1.9D (priavte store-fraps) installed on the store-w98qi-86box-v3 VM C: (`/S /D=C:\FRAPS`; stays on the VM, store
+not re-uploaded: C:\FRAPS + HKLM\SOFTWARE\Fraps only). Hook check: counter shown in Q2 OpenGL (3dfx ICD), none in Q2 soft
+(1.9D hooks DDraw Flip / D3D8 Present / wglSwapBuffers only). 1.9D has NO overlay-off (Overlay Corner 0-3, 4 = top left),
+so setup 4 = FRAPS + Second Logging (FRAPSSEC.TXT). Rig: priavte testrig/framelog/fraps (mkfraps.sh ROUNDS FIRST > F.BAT,
+FRKILL.EXE = TerminateProcess on the " FRAPS 1.9D" window (title has a leading space), frapsum.py), run with
+`T=4500 sh v3/run.sh F.BAT FRAMELOG.EXE FLHOOK.DLL FRKILL.EXE FR0.REG FR1.REG` (~19 min per 3 rounds).
+Result (test14, 6 runs each, alternated): soft N 40.3, FRAMELOG 39.9, FRAPS 39.9, FRAPS+log 39.9 (all -1.0%); GL 44.6-59.5
+in every setup (86Box Voodoo3 noise, no conclusion). FRAMELOG 12/12 runs 0 lost. serial-bench docs/FRAPS.md + README line,
+wiki Measurements line. Open: GL on the D810 (X300) / P5PE-VM (6800) - steps in docs/FRAPS.md "Repeat it on a real PC";
+FRAMELOG soft 39.9 vs 40.3 now (test5 said 39.9 = 39.9: N was 39.9 then).
 
 ## 2026-12-16 test14: FRAMELOG Host (host GUI, no command line)
 

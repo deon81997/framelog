@@ -55,6 +55,8 @@ And measured in the games themselves:
 
 With NUKED SB-EMU and the SC-55 emulation running alongside, their load doesn't change either.
 
+FRAMELOG vs FRAPS 1.9D (12/16/2026, Quake II timedemo, 6 runs each): in the software renderer both cost the same, 40.3 -> 39.9 fps (1%), and FRAPS shows no counter there. OpenGL on the emulated Voodoo3 swings up to 30% between runs, so that comparison waits for real hardware. Details: [serial-bench docs/FRAPS.md](https://github.com/deon81997/serial-bench/blob/main/docs/FRAPS.md).
+
 ## Is the cable fast enough?
 
 Easily. Each frame is 9 bytes on the wire. At 115200 baud that's room for about 1280 frames per second, far beyond
