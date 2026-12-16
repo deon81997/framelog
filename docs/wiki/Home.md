@@ -17,6 +17,10 @@ far). The second PC does the heavy lifting: saving, stats, graphs, reports.
 
 ## What's in the box
 
+<p align="center"><img src="https://raw.githubusercontent.com/deon81997/framelog/main/docs/90s/diagram-overview.svg" width="960" alt="Game PC and host PC joined by a serial cable: what runs where"></p>
+
+Want the details in pictures? See **[[How It Works]]**.
+
 There are three parts, all in one zip:
 
 - **FRAMELOG for DOS** sits in memory and notices every page flip a DOS game makes: plain VGA, Mode X and VESA,
@@ -39,6 +43,7 @@ Then, depending on what you're doing:
 - Wondering if your game works: **[[Game Coverage]]**
 - Wondering if you can trust the numbers: **[[Measurements]]**
 - Testing on real hardware for me: **[[Hardware Test Checklist]]**
+- How it all fits together, in diagrams: **[[How It Works]]**
 - Curious how the bytes look on the wire: **[[Serial Protocol]]**
 - What's broken and what's next: **[[Known Issues and Roadmap]]**, **[[Changelog]]**
 

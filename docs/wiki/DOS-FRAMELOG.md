@@ -76,6 +76,10 @@ C:\FRAMELOG\FRAMELOG /COM:1
 
 ## How it spots a frame
 
+<p align="center"><img src="https://raw.githubusercontent.com/deon81997/framelog/main/docs/90s/diagram-dos.svg" width="960" alt="How FRAMELOG for DOS turns a page flip into a serial record"></p>
+
+<sub>More diagrams: [[How It Works]].</sub>
+
 Most DOS games draw the next frame into a hidden page of video memory and then tell the card to show that page.
 That "show this page now" moment is what FRAMELOG times. Games do it in a few ways, and FRAMELOG catches all of them:
 

@@ -104,6 +104,10 @@ Why not FRAPS? No overlay on your picture, no file writes during the game, and i
 
 Measured cost on a Pentium II 450: within run-to-run noise (about 0.5%) for every API.
 
+<p align="center"><img src="docs/90s/diagram-overview.svg" width="960" alt="How FRAMELOG works: game PC, serial cable, host PC"></p>
+
+How it all works, in six diagrams (DOS TSR, Windows 98 hooks, frame timing, wire format, host tools): **[How It Works](https://github.com/deon81997/framelog/wiki/How-It-Works)** on the wiki.
+
 ## <picture><img src="docs/90s/star.gif" width="28" alt="*"></picture> Cool Features <picture><img src="docs/90s/star.gif" width="28" alt="*"></picture>
 
 - <picture><img src="docs/90s/part-dos.gif" width="33" alt=""></picture> **DOS page flips** - traps the VGA start-address writes (CRTC 0Ch/0Dh), 8- and 16-bit; resident under HDPMI32i, runs **next to NUKED SB-EMU + SC-55** without touching their ports or timers.
@@ -177,6 +181,8 @@ Wire format: [docs/PROTOCOL.md](docs/PROTOCOL.md). DOS TSR: `dos/`. Windows 98: 
 
 <details>
 <summary><b>&gt;&gt; How it works (the long version) &lt;&lt;</b></summary>
+
+The same in pictures: [How It Works](https://github.com/deon81997/framelog/wiki/How-It-Works).
 
 ### Components
 

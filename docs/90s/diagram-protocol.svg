@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-label="The serial protocol: small, fixed records">
+<title>The serial protocol: small, fixed records</title>
+<defs><marker id="affff00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffff00"/></marker><marker id="aff66ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff66ff"/></marker><marker id="a66ffff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#66ffff"/></marker><marker id="a66ff66" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#66ff66"/></marker><marker id="affaa33" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa33"/></marker><marker id="ac0c0c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0c0c0"/></marker><marker id="aaaaaff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#aaaaff"/></marker></defs>
+<rect x="0" y="0" width="960" height="720" fill="#000033"/>
+<rect x="4" y="4" width="952" height="712" fill="none" stroke="#c0c0c0" stroke-width="3"/>
+<rect x="9" y="9" width="942" height="702" fill="none" stroke="#606060" stroke-width="1.5"/>
+<text x="482.0" y="44.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="26" fill="#ff66ff" font-weight="bold" text-anchor="middle">The serial protocol: small, fixed records</text>
+<text x="480.0" y="42.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="26" fill="#ffff00" font-weight="bold" text-anchor="middle">The serial protocol: small, fixed records</text>
+<text x="480.0" y="68.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#ccffcc" font-style="italic" text-anchor="middle">8N1, 115200 baud, little-endian. Every record carries a checksum so one bad byte never derails a log.</text>
+<text x="40.0" y="112.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="15" fill="#ffff00" font-weight="bold" text-anchor="start">Every record</text>
+<rect x="40" y="124" width="70" height="40" rx="6" fill="#00004d" stroke="#ffff00" stroke-width="2"/>
+<text x="75.0" y="150.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#ffff00" font-weight="bold" text-anchor="middle">A5h</text>
+<rect x="114" y="124" width="70" height="40" rx="6" fill="#00004d" stroke="#66ffff" stroke-width="2"/>
+<text x="149.0" y="150.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#66ffff" font-weight="bold" text-anchor="middle">type</text>
+<rect x="188" y="124" width="300" height="40" rx="6" fill="#00004d" stroke="#66ff66" stroke-width="2"/>
+<text x="338.0" y="150.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#66ff66" font-weight="bold" text-anchor="middle">payload (fixed size per type)</text>
+<rect x="492" y="124" width="70" height="40" rx="6" fill="#00004d" stroke="#ff66ff" stroke-width="2"/>
+<text x="527.0" y="150.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#ff66ff" font-weight="bold" text-anchor="middle">sum</text>
+<text x="580.0" y="136.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">sum = (type + payload bytes) mod 256</text>
+<text x="580.0" y="153.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">a reader that loses its place scans for A5h</text>
+<text x="580.0" y="170.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">and drops anything whose sum is wrong</text>
+<text x="40.0" y="196.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#ffff00" font-weight="bold" text-anchor="start">Example: one frame</text>
+<rect x="40" y="206" width="50" height="34" rx="6" fill="#00004d" stroke="#c0c0c0" stroke-width="2"/>
+<text x="65.0" y="228.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12" fill="#99ff99" text-anchor="middle">A5</text>
+<rect x="94" y="206" width="50" height="34" rx="6" fill="#00004d" stroke="#c0c0c0" stroke-width="2"/>
+<text x="119.0" y="228.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12" fill="#99ff99" text-anchor="middle">'F'</text>
+<rect x="148" y="206" width="110" height="34" rx="6" fill="#00004d" stroke="#c0c0c0" stroke-width="2"/>
+<text x="203.0" y="228.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12" fill="#99ff99" text-anchor="middle">frame u16</text>
+<rect x="262" y="206" width="230" height="34" rx="6" fill="#00004d" stroke="#c0c0c0" stroke-width="2"/>
+<text x="377.0" y="228.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12" fill="#99ff99" text-anchor="middle">delta u32 (TSC ticks)</text>
+<rect x="496" y="206" width="50" height="34" rx="6" fill="#00004d" stroke="#c0c0c0" stroke-width="2"/>
+<text x="521.0" y="228.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12" fill="#99ff99" text-anchor="middle">sum</text>
+<text x="560.0" y="228.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">= 9 bytes = 90 bits on the wire -&gt; 1280 frames/s at 115200</text>
+<text x="40.0" y="284.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="15" fill="#ffff00" font-weight="bold" text-anchor="start">Record types</text>
+<rect x="40" y="300" width="430" height="208" rx="6" fill="#00004d" stroke="#66ffff" stroke-width="2"/>
+<text x="56.0" y="318.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#66ffff" font-weight="bold" text-anchor="start">type</text>
+<text x="104.0" y="318.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#66ffff" font-weight="bold" text-anchor="start">bytes</text>
+<text x="156.0" y="318.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#66ffff" font-weight="bold" text-anchor="start">meaning</text>
+<text x="68.0" y="344.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" fill="#ffff00" font-weight="bold" text-anchor="middle">H</text>
+<text x="122.0" y="344.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="middle">8</text>
+<text x="156.0" y="344.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">header: version, DOS/Win98, tsc_hz, modes</text>
+<text x="68.0" y="370.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" fill="#ffff00" font-weight="bold" text-anchor="middle">M</text>
+<text x="122.0" y="370.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="middle">16</text>
+<text x="156.0" y="370.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">run info chunk: gpu, res, cpu...</text>
+<text x="68.0" y="396.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" fill="#ffff00" font-weight="bold" text-anchor="middle">B</text>
+<text x="122.0" y="396.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="middle">8</text>
+<text x="156.0" y="396.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">begin: TSC when logging started</text>
+<text x="68.0" y="422.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" fill="#ffff00" font-weight="bold" text-anchor="middle">F</text>
+<text x="122.0" y="422.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="middle">6</text>
+<text x="156.0" y="422.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">frame: number + delta since last</text>
+<text x="68.0" y="448.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" fill="#ffff00" font-weight="bold" text-anchor="middle">G</text>
+<text x="122.0" y="448.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="middle">10</text>
+<text x="156.0" y="448.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">same as F, 64-bit delta (long pause)</text>
+<text x="68.0" y="474.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" fill="#ffff00" font-weight="bold" text-anchor="middle">D</text>
+<text x="122.0" y="474.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="middle">4</text>
+<text x="156.0" y="474.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">frames lost (ring full)</text>
+<text x="68.0" y="500.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" fill="#ffff00" font-weight="bold" text-anchor="middle">E</text>
+<text x="122.0" y="500.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="middle">8</text>
+<text x="156.0" y="500.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">end: total frames + lost</text>
+<text x="40.0" y="540.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#ffff00" font-weight="bold" text-anchor="start">Host -&gt; game PC: single bytes</text>
+<text x="40.0" y="558.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="13" fill="#99ff99" text-anchor="start">S  start logging</text>
+<text x="40.0" y="576.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="13" fill="#99ff99" text-anchor="start">X  stop logging</text>
+<text x="40.0" y="594.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#b8b8a0" font-style="italic" text-anchor="start">The DOS TSR reads them at the next flip;</text>
+<text x="40.0" y="612.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#b8b8a0" font-style="italic" text-anchor="start">unknown bytes are ignored.</text>
+<rect x="500" y="266" width="120" height="30" rx="6" fill="#00004d" stroke="#ff66ff" stroke-width="2"/>
+<text x="560.0" y="286.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#ff66ff" font-weight="bold" text-anchor="middle">HOST</text>
+<rect x="800" y="266" width="120" height="30" rx="6" fill="#00004d" stroke="#66ff66" stroke-width="2"/>
+<text x="860.0" y="286.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#66ff66" font-weight="bold" text-anchor="middle">GAME PC</text>
+<line x1="560" y1="296" x2="560" y2="696" stroke="#ff66ff" stroke-dasharray="4 4"/>
+<line x1="860" y1="296" x2="860" y2="696" stroke="#66ff66" stroke-dasharray="4 4"/>
+<path d="M562.0,322.0 L856.0,322.0" fill="none" stroke="#ff66ff" stroke-width="2" marker-end="url(#aff66ff)"/>
+<text x="710.0" y="316.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#ff66ff" font-weight="bold" text-anchor="middle">S</text>
+<path d="M858.0,359.0 L564.0,359.0" fill="none" stroke="#ffff00" stroke-width="2" marker-end="url(#affff00)"/>
+<text x="710.0" y="353.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#ffff00" font-weight="bold" text-anchor="middle">H  header</text>
+<path d="M858.0,396.0 L564.0,396.0" fill="none" stroke="#aaaaff" stroke-width="2" marker-end="url(#aaaaaff)"/>
+<text x="710.0" y="390.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#aaaaff" font-weight="bold" text-anchor="middle">M M M  run info</text>
+<path d="M858.0,433.0 L564.0,433.0" fill="none" stroke="#ffff00" stroke-width="2" marker-end="url(#affff00)"/>
+<text x="710.0" y="427.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#ffff00" font-weight="bold" text-anchor="middle">B  begin</text>
+<path d="M858.0,470.0 L564.0,470.0" fill="none" stroke="#66ff66" stroke-width="2" marker-end="url(#a66ff66)"/>
+<text x="710.0" y="464.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#66ff66" font-weight="bold" text-anchor="middle">F F F F ...  one per frame</text>
+<path d="M858.0,507.0 L564.0,507.0" fill="none" stroke="#ffaa33" stroke-width="2" marker-end="url(#affaa33)"/>
+<text x="710.0" y="501.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#ffaa33" font-weight="bold" text-anchor="middle">D  lost frames (rare)</text>
+<path d="M858.0,544.0 L564.0,544.0" fill="none" stroke="#aaaaff" stroke-width="2" marker-end="url(#aaaaaff)"/>
+<text x="710.0" y="538.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#aaaaff" font-weight="bold" text-anchor="middle">M  mode changed</text>
+<path d="M858.0,581.0 L564.0,581.0" fill="none" stroke="#66ff66" stroke-width="2" marker-end="url(#a66ff66)"/>
+<text x="710.0" y="575.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#66ff66" font-weight="bold" text-anchor="middle">F F F ...</text>
+<path d="M562.0,618.0 L856.0,618.0" fill="none" stroke="#ff66ff" stroke-width="2" marker-end="url(#aff66ff)"/>
+<text x="710.0" y="612.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#ff66ff" font-weight="bold" text-anchor="middle">X</text>
+<path d="M858.0,655.0 L564.0,655.0" fill="none" stroke="#ffff00" stroke-width="2" marker-end="url(#affff00)"/>
+<text x="710.0" y="649.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#ffff00" font-weight="bold" text-anchor="middle">E  totals</text>
+</svg>

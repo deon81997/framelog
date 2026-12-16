@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="590" viewBox="0 0 960 590" role="img" aria-label="What counts as a frame, on a timeline">
+<title>What counts as a frame, on a timeline</title>
+<defs><marker id="affff00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffff00"/></marker><marker id="aff66ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff66ff"/></marker><marker id="a66ffff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#66ffff"/></marker><marker id="a66ff66" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#66ff66"/></marker><marker id="affaa33" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa33"/></marker><marker id="ac0c0c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0c0c0"/></marker><marker id="aaaaaff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#aaaaff"/></marker></defs>
+<rect x="0" y="0" width="960" height="590" fill="#000033"/>
+<rect x="4" y="4" width="952" height="582" fill="none" stroke="#c0c0c0" stroke-width="3"/>
+<rect x="9" y="9" width="942" height="572" fill="none" stroke="#606060" stroke-width="1.5"/>
+<text x="482.0" y="44.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="26" fill="#ff66ff" font-weight="bold" text-anchor="middle">What counts as a frame, on a timeline</text>
+<text x="480.0" y="42.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="26" fill="#ffff00" font-weight="bold" text-anchor="middle">What counts as a frame, on a timeline</text>
+<text x="480.0" y="68.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#ccffcc" font-style="italic" text-anchor="middle">Every frame time is the gap between two "show it now" moments, measured with the CPU's own clock.</text>
+<text x="30.0" y="122.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#ff66ff" font-weight="bold" text-anchor="start">HOST</text>
+<line x1="90" y1="130" x2="920" y2="130" stroke="#ff66ff" stroke-width="1.5"/>
+<path d="M130.0,130.0 L130.0,236.0" fill="none" stroke="#ff66ff" stroke-width="2" marker-end="url(#aff66ff)"/>
+<text x="138.0" y="150.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="15" fill="#ff66ff" font-weight="bold" text-anchor="start">S</text>
+<path d="M842.0,130.0 L842.0,236.0" fill="none" stroke="#ff66ff" stroke-width="2" marker-end="url(#aff66ff)"/>
+<text x="850.0" y="150.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="15" fill="#ff66ff" font-weight="bold" text-anchor="start">X</text>
+<text x="30.0" y="262.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#66ff66" font-weight="bold" text-anchor="start">GAME</text>
+<line x1="90" y1="250" x2="920" y2="250" stroke="#66ff66" stroke-width="2"/>
+<line x1="100" y1="222" x2="100" y2="278" stroke="#c0c0c0" stroke-width="4"/>
+<line x1="200" y1="222" x2="200" y2="278" stroke="#66ffff" stroke-width="4"/>
+<line x1="300" y1="222" x2="300" y2="278" stroke="#ffff00" stroke-width="4"/>
+<line x1="400" y1="222" x2="400" y2="278" stroke="#ffff00" stroke-width="4"/>
+<line x1="560" y1="222" x2="560" y2="278" stroke="#ffff00" stroke-width="4"/>
+<line x1="660" y1="222" x2="660" y2="278" stroke="#ffff00" stroke-width="4"/>
+<line x1="760" y1="222" x2="760" y2="278" stroke="#ffff00" stroke-width="4"/>
+<line x1="880" y1="222" x2="880" y2="278" stroke="#c0c0c0" stroke-width="4"/>
+<text x="100.0" y="300.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="middle">before S:</text>
+<text x="100.0" y="314.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="middle">not logged</text>
+<text x="200.0" y="300.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#66ffff" font-weight="bold" text-anchor="middle">B = start line</text>
+<text x="200.0" y="314.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="middle">(not a frame)</text>
+<text x="880.0" y="300.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="middle">after X</text>
+<text x="300.0" y="300.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#ffff00" font-weight="bold" text-anchor="middle">F1</text>
+<text x="400.0" y="300.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#ffff00" font-weight="bold" text-anchor="middle">F2</text>
+<text x="560.0" y="300.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#ffff00" font-weight="bold" text-anchor="middle">F3</text>
+<text x="660.0" y="300.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#ffff00" font-weight="bold" text-anchor="middle">F4</text>
+<text x="760.0" y="300.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#ffff00" font-weight="bold" text-anchor="middle">F5</text>
+<path d="M204.0,200.0 L296.0,200.0" fill="none" stroke="#ffaa33" stroke-width="1.5" marker-end="url(#affaa33)" marker-start="url(#affaa33)"/>
+<path d="M304.0,200.0 L396.0,200.0" fill="none" stroke="#ffaa33" stroke-width="1.5" marker-end="url(#affaa33)" marker-start="url(#affaa33)"/>
+<path d="M404.0,200.0 L556.0,200.0" fill="none" stroke="#ffaa33" stroke-width="1.5" marker-end="url(#affaa33)" marker-start="url(#affaa33)"/>
+<path d="M564.0,200.0 L656.0,200.0" fill="none" stroke="#ffaa33" stroke-width="1.5" marker-end="url(#affaa33)" marker-start="url(#affaa33)"/>
+<path d="M664.0,200.0 L756.0,200.0" fill="none" stroke="#ffaa33" stroke-width="1.5" marker-end="url(#affaa33)" marker-start="url(#affaa33)"/>
+<text x="250.0" y="192.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#ffaa33" text-anchor="middle">delta</text>
+<text x="350.0" y="192.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#ffaa33" text-anchor="middle">delta</text>
+<text x="480.0" y="192.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#ffaa33" font-weight="bold" text-anchor="middle">long delta = a stutter</text>
+<text x="610.0" y="192.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#ffaa33" text-anchor="middle">delta</text>
+<text x="710.0" y="192.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#ffaa33" text-anchor="middle">delta</text>
+<text x="842.0" y="262.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="15" fill="#ff66ff" font-weight="bold" text-anchor="middle">E</text>
+<path d="M650,280 L560,360 M670,280 L760,360" stroke="#c0c0c0" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="420" y="360" width="500" height="120" rx="6" fill="#00004d" stroke="#c0c0c0" stroke-width="2"/>
+<rect x="420" y="360" width="500" height="24" rx="6" fill="#c0c0c0"/><rect x="420" y="376" width="500" height="8" fill="#c0c0c0"/>
+<text x="670.0" y="377.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">DOS close-up: one flip, two port writes</text>
+<line x1="440" y1="450" x2="600" y2="450" stroke="#66ff66" stroke-width="1.5"/>
+<line x1="500" y1="420" x2="500" y2="466" stroke="#ffff00" stroke-width="4"/>
+<line x1="528" y1="426" x2="528" y2="466" stroke="#c0c0c0" stroke-width="3"/>
+<text x="500.0" y="414.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="11" fill="#99ff99" text-anchor="middle">0Ch</text>
+<text x="536.0" y="420.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="11" fill="#99ff99" text-anchor="start">0Dh</text>
+<text x="620.0" y="430.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">port writes &lt; 0.5 ms apart</text>
+<text x="620.0" y="448.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">= one flip, timed at the</text>
+<text x="620.0" y="466.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">first (yellow) write</text>
+<text x="40.0" y="360.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#ffff00" font-weight="bold" text-anchor="start">The rules</text>
+<text x="40.0" y="378.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="start">N frames shown after S</text>
+<text x="40.0" y="396.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="start">-&gt; N-1 frame times</text>
+<text x="40.0" y="414.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="start"></text>
+<text x="40.0" y="432.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="start">ms = delta / tsc_hz x 1000</text>
+<text x="40.0" y="450.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#b8b8a0" font-style="italic" text-anchor="start">(tsc_hz comes in the H header)</text>
+<text x="40.0" y="468.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="start"></text>
+<text x="40.0" y="486.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="start">only successful presents count</text>
+<text x="40.0" y="504.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#b8b8a0" font-style="italic" text-anchor="start">(Win98: "still drawing" is not a frame)</text>
+<text x="480.0" y="562.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="middle">Averages hide the long deltas. FRAMELOG keeps every one, so 1% and 0.1% lows show the stutter.</text>
+</svg>

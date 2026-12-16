@@ -2,6 +2,10 @@
 
 This page is for the curious and for anyone writing their own host tool. It describes exactly what goes over the cable. It's small: the host sends single letters, and the game PC sends short fixed-size records with a checksum, so a garbled byte never derails a whole log.
 
+<p align="center"><img src="https://raw.githubusercontent.com/deon81997/framelog/main/docs/90s/diagram-protocol.svg" width="960" alt="Record layout, record types and a log session on the wire"></p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/deon81997/framelog/main/docs/90s/diagram-timing.svg" width="960" alt="What counts as a frame, on a timeline"></p>
+
 The master copy is [docs/PROTOCOL.md](https://github.com/deon81997/framelog/blob/main/docs/PROTOCOL.md) in the repo; if this page and that file ever disagree, the file wins.
 
 One protocol for the DOS TSR and the Win98 hook DLL. 8N1, default 115200 baud, no flow control.

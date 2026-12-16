@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760" role="img" aria-label="FRAMELOG for Windows 98: hooks in memory">
+<title>FRAMELOG for Windows 98: hooks in memory</title>
+<defs><marker id="affff00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffff00"/></marker><marker id="aff66ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff66ff"/></marker><marker id="a66ffff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#66ffff"/></marker><marker id="a66ff66" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#66ff66"/></marker><marker id="affaa33" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa33"/></marker><marker id="ac0c0c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0c0c0"/></marker><marker id="aaaaaff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#aaaaff"/></marker></defs>
+<rect x="0" y="0" width="960" height="760" fill="#000033"/>
+<rect x="4" y="4" width="952" height="752" fill="none" stroke="#c0c0c0" stroke-width="3"/>
+<rect x="9" y="9" width="942" height="742" fill="none" stroke="#606060" stroke-width="1.5"/>
+<text x="482.0" y="44.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="26" fill="#ff66ff" font-weight="bold" text-anchor="middle">FRAMELOG for Windows 98: hooks in memory</text>
+<text x="480.0" y="42.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="26" fill="#ffff00" font-weight="bold" text-anchor="middle">FRAMELOG for Windows 98: hooks in memory</text>
+<text x="480.0" y="68.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#ccffcc" font-style="italic" text-anchor="middle">FLHOOK.DLL rides inside the game; FRAMELOG.EXE owns the serial port. Nothing on disk changes.</text>
+<rect x="20" y="96" width="280" height="600" rx="10" fill="none" stroke="#66ff66" stroke-width="2" stroke-dasharray="10 6"/>
+<rect x="36" y="85" width="123" height="22" fill="#000033"/>
+<text x="46.0" y="101.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#66ff66" font-weight="bold" text-anchor="start">FRAMELOG.EXE</text>
+<rect x="320" y="96" width="620" height="600" rx="10" fill="none" stroke="#66ffff" stroke-width="2" stroke-dasharray="10 6"/>
+<rect x="336" y="85" width="123" height="22" fill="#000033"/>
+<text x="346.0" y="101.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#66ffff" font-weight="bold" text-anchor="start">Game process</text>
+<rect x="40" y="116" width="240" height="162" rx="6" fill="#00004d" stroke="#66ff66" stroke-width="2"/>
+<rect x="40" y="116" width="240" height="24" rx="6" fill="#66ff66"/><rect x="40" y="132" width="240" height="8" fill="#66ff66"/>
+<text x="160.0" y="133.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">Loader</text>
+<text x="52.0" y="160.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">starts FLHOOK.DLL in</text>
+<text x="52.0" y="177.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">every program that</text>
+<text x="52.0" y="194.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">opens a window</text>
+<text x="52.0" y="211.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start"></text>
+<text x="52.0" y="228.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">or launches the game</text>
+<text x="52.0" y="245.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">paused and loads it</text>
+<text x="52.0" y="262.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">before its first step</text>
+<path d="M280.0,170.0 L360.0,170.0" fill="none" stroke="#66ff66" stroke-width="2.5" marker-end="url(#a66ff66)"/>
+<rect x="296.2" y="148.0" width="47.6" height="16" fill="#000033"/>
+<text x="320.0" y="160.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#66ff66" text-anchor="middle">inject</text>
+<rect x="360" y="122" width="560" height="46" rx="6" fill="#00004d" stroke="#66ffff" stroke-width="2"/>
+<text x="640.0" y="150.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="16" fill="#66ffff" font-weight="bold" text-anchor="middle">FLHOOK.DLL</text>
+<path d="M424.0,168.0 L424.0,190.0" fill="none" stroke="#66ffff" stroke-width="1.5" marker-end="url(#a66ffff)"/>
+<rect x="360" y="192" width="134" height="112" rx="6" fill="#00004d" stroke="#aaaaff" stroke-width="2"/>
+<rect x="360" y="192" width="134" height="24" rx="6" fill="#aaaaff"/><rect x="360" y="208" width="134" height="8" fill="#aaaaff"/>
+<text x="427.0" y="209.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">DDraw, D3D 5-7</text>
+<text x="372.0" y="236.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="11" fill="#99ff99" text-anchor="start">Flip, Blt, BltFast</text>
+<text x="372.0" y="252.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#f2f2d0" text-anchor="start">shared vtable slots;</text>
+<text x="372.0" y="268.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#f2f2d0" text-anchor="start">a watchdog re-hooks</text>
+<path d="M424.0,304.0 L640.0,332.0" fill="none" stroke="#aaaaff" stroke-width="1.6" marker-end="url(#aaaaaff)"/>
+<path d="M566.0,168.0 L566.0,190.0" fill="none" stroke="#66ffff" stroke-width="1.5" marker-end="url(#a66ffff)"/>
+<rect x="502" y="192" width="134" height="112" rx="6" fill="#00004d" stroke="#aaaaff" stroke-width="2"/>
+<rect x="502" y="192" width="134" height="24" rx="6" fill="#aaaaff"/><rect x="502" y="208" width="134" height="8" fill="#aaaaff"/>
+<text x="569.0" y="209.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">Direct3D 8 / 9</text>
+<text x="514.0" y="236.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="11" fill="#99ff99" text-anchor="start">Present</text>
+<text x="514.0" y="252.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#f2f2d0" text-anchor="start">found by following</text>
+<text x="514.0" y="268.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#f2f2d0" text-anchor="start">Direct3DCreate8/9</text>
+<path d="M566.0,304.0 L640.0,332.0" fill="none" stroke="#aaaaff" stroke-width="1.6" marker-end="url(#aaaaaff)"/>
+<path d="M708.0,168.0 L708.0,190.0" fill="none" stroke="#66ffff" stroke-width="1.5" marker-end="url(#a66ffff)"/>
+<rect x="644" y="192" width="134" height="112" rx="6" fill="#00004d" stroke="#aaaaff" stroke-width="2"/>
+<rect x="644" y="192" width="134" height="24" rx="6" fill="#aaaaff"/><rect x="644" y="208" width="134" height="8" fill="#aaaaff"/>
+<text x="711.0" y="209.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">Glide 2 / 3</text>
+<text x="656.0" y="236.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="11" fill="#99ff99" text-anchor="start">grBufferSwap</text>
+<text x="656.0" y="252.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#f2f2d0" text-anchor="start">a small jump at the</text>
+<text x="656.0" y="268.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#f2f2d0" text-anchor="start">start of the function</text>
+<path d="M708.0,304.0 L640.0,332.0" fill="none" stroke="#aaaaff" stroke-width="1.6" marker-end="url(#aaaaaff)"/>
+<path d="M850.0,168.0 L850.0,190.0" fill="none" stroke="#66ffff" stroke-width="1.5" marker-end="url(#a66ffff)"/>
+<rect x="786" y="192" width="134" height="112" rx="6" fill="#00004d" stroke="#aaaaff" stroke-width="2"/>
+<rect x="786" y="192" width="134" height="24" rx="6" fill="#aaaaff"/><rect x="786" y="208" width="134" height="8" fill="#aaaaff"/>
+<text x="853.0" y="209.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">OpenGL</text>
+<text x="798.0" y="236.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="11" fill="#99ff99" text-anchor="start">wglSwapBuffers</text>
+<text x="798.0" y="252.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#f2f2d0" text-anchor="start">any GL DLL or MiniGL</text>
+<text x="798.0" y="268.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#f2f2d0" text-anchor="start">+ gdi32 SwapBuffers</text>
+<path d="M850.0,304.0 L640.0,332.0" fill="none" stroke="#aaaaff" stroke-width="1.6" marker-end="url(#aaaaaff)"/>
+<rect x="420" y="334" width="440" height="132" rx="6" fill="#00004d" stroke="#ffaa33" stroke-width="2"/>
+<rect x="420" y="334" width="440" height="24" rx="6" fill="#ffaa33"/><rect x="420" y="350" width="440" height="8" fill="#ffaa33"/>
+<text x="640.0" y="351.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">Is it really a frame?</text>
+<text x="432.0" y="378.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">the call worked (not "still drawing")</text>
+<text x="432.0" y="395.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">outermost call only: D3D8 over DirectDraw,</text>
+<text x="432.0" y="412.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">SwapBuffers over Glide never count twice</text>
+<text x="432.0" y="429.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">only the program being logged</text>
+<text x="432.0" y="446.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">flips win over blts in the same game</text>
+<path d="M640.0,466.0 L640.0,490.0" fill="none" stroke="#ffaa33" stroke-width="2.5" marker-end="url(#affaa33)"/>
+<rect x="420" y="492" width="440" height="52" rx="6" fill="#00004d" stroke="#66ff66" stroke-width="2"/>
+<text x="640.0" y="515.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#66ff66" font-weight="bold" text-anchor="middle">RDTSC on entry = the frame's time</text>
+<text x="640.0" y="534.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="middle">like PresentMon's MsBetweenPresents</text>
+<path d="M640.0,544.0 L640.0,586.0" fill="none" stroke="#66ff66" stroke-width="2.5" marker-end="url(#a66ff66)"/>
+<rect x="40" y="588" width="880" height="52" rx="6" fill="#1a1a00" stroke="#ffff00" stroke-width="2"/>
+<text x="480.0" y="610.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#ffff00" font-weight="bold" text-anchor="middle">shared ring: 4096 frame events in a file mapping above 80000000h</text>
+<text x="480.0" y="628.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="middle">Win9x maps it at the same address in every process, so the game writes and the loader reads</text>
+<path d="M160.0,588.0 L160.0,520.0" fill="none" stroke="#66ff66" stroke-width="2.5" marker-end="url(#a66ff66)"/>
+<rect x="40" y="400" width="240" height="118" rx="6" fill="#00004d" stroke="#66ff66" stroke-width="2"/>
+<rect x="40" y="400" width="240" height="24" rx="6" fill="#66ff66"/><rect x="40" y="416" width="240" height="8" fill="#66ff66"/>
+<text x="160.0" y="417.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">Worker thread</text>
+<text x="52.0" y="444.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">drains the ring,</text>
+<text x="52.0" y="461.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">builds H / M / B / F / E</text>
+<text x="52.0" y="478.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">records and</text>
+<text x="52.0" y="495.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">hands them to the port</text>
+<path d="M160.0,400.0 L160.0,384.0" fill="none" stroke="#ffff00" stroke-width="2.5" marker-end="url(#affff00)"/>
+<rect x="40" y="290" width="240" height="92" rx="6" fill="#00004d" stroke="#ffff00" stroke-width="2"/>
+<rect x="40" y="290" width="240" height="24" rx="6" fill="#ffff00"/><rect x="40" y="306" width="240" height="8" fill="#ffff00"/>
+<text x="160.0" y="307.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">COM port</text>
+<text x="52.0" y="334.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12" fill="#99ff99" text-anchor="start">WriteFile  &gt;&gt;&gt; host</text>
+<text x="52.0" y="351.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12" fill="#99ff99" text-anchor="start">ReadFile   &lt;&lt;&lt; S / X</text>
+<text x="480.0" y="724.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="middle">Patches live only in memory and are put back when FRAMELOG quits. No fake ddraw.dll or opengl32.dll. Windows 95 / 98 / ME.</text>
+</svg>

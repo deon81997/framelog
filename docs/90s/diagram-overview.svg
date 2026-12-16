@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="How FRAMELOG works: the big picture">
+<title>How FRAMELOG works: the big picture</title>
+<defs><marker id="affff00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffff00"/></marker><marker id="aff66ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff66ff"/></marker><marker id="a66ffff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#66ffff"/></marker><marker id="a66ff66" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#66ff66"/></marker><marker id="affaa33" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa33"/></marker><marker id="ac0c0c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0c0c0"/></marker><marker id="aaaaaff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#aaaaff"/></marker></defs>
+<rect x="0" y="0" width="960" height="600" fill="#000033"/>
+<rect x="4" y="4" width="952" height="592" fill="none" stroke="#c0c0c0" stroke-width="3"/>
+<rect x="9" y="9" width="942" height="582" fill="none" stroke="#606060" stroke-width="1.5"/>
+<text x="482.0" y="44.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="26" fill="#ff66ff" font-weight="bold" text-anchor="middle">How FRAMELOG works: the big picture</text>
+<text x="480.0" y="42.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="26" fill="#ffff00" font-weight="bold" text-anchor="middle">How FRAMELOG works: the big picture</text>
+<text x="480.0" y="68.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#ccffcc" font-style="italic" text-anchor="middle">The game PC only notes the time of each frame. The host PC does everything else.</text>
+<rect x="24" y="96" width="330" height="430" rx="10" fill="none" stroke="#66ff66" stroke-width="2" stroke-dasharray="10 6"/>
+<rect x="40" y="85" width="252" height="22" fill="#000033"/>
+<text x="50.0" y="101.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#66ff66" font-weight="bold" text-anchor="start">GAME PC (the retro machine)</text>
+<rect x="48" y="122" width="282" height="92" rx="6" fill="#00004d" stroke="#c0c0c0" stroke-width="2"/>
+<rect x="48" y="122" width="282" height="24" rx="6" fill="#c0c0c0"/><rect x="48" y="138" width="282" height="8" fill="#c0c0c0"/>
+<text x="189.0" y="139.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">Your game</text>
+<text x="60.0" y="166.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="start">draws the next frame out of sight,</text>
+<text x="60.0" y="184.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="start">then says "show it now"</text>
+<text x="60.0" y="202.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="13" fill="#99ff99" text-anchor="start">flip / swap / present</text>
+<path d="M189.0,214.0 L189.0,248.0" fill="none" stroke="#66ff66" stroke-width="2.5" marker-end="url(#a66ff66)"/>
+<rect x="105.8" y="224.0" width="166.4" height="16" fill="#000033"/>
+<text x="189.0" y="236.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#66ff66" text-anchor="middle">the "show it now" moment</text>
+<rect x="48" y="250" width="282" height="150" rx="6" fill="#00004d" stroke="#66ff66" stroke-width="2"/>
+<rect x="48" y="250" width="282" height="24" rx="6" fill="#66ff66"/><rect x="48" y="266" width="282" height="8" fill="#66ff66"/>
+<text x="189.0" y="267.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">FRAMELOG</text>
+<text x="60.0" y="294.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#ffff00" font-weight="bold" text-anchor="start">DOS: TSR under HDPMI32i</text>
+<text x="60.0" y="312.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#ffff00" font-weight="bold" text-anchor="start">Win98: FLHOOK.DLL in the game</text>
+<text x="60.0" y="330.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="start">reads the CPU clock (RDTSC)</text>
+<text x="60.0" y="348.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="start">and queues the time. That's all</text>
+<text x="60.0" y="366.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="start">the game pays for: &lt; 1% CPU</text>
+<text x="60.0" y="384.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#b8b8a0" font-style="italic" text-anchor="start">no overlay, no disk, no patched files</text>
+<path d="M189.0,400.0 L189.0,430.0" fill="none" stroke="#66ff66" stroke-width="2.5" marker-end="url(#a66ff66)"/>
+<rect x="48" y="432" width="282" height="74" rx="6" fill="#00004d" stroke="#ffff00" stroke-width="2"/>
+<rect x="48" y="432" width="282" height="24" rx="6" fill="#ffff00"/><rect x="48" y="448" width="282" height="8" fill="#ffff00"/>
+<text x="189.0" y="449.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">COM port (UART)</text>
+<text x="60.0" y="476.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="start">9 bytes per frame on the wire</text>
+<text x="60.0" y="494.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="start">115200 baud = up to 1280 fps</text>
+<path d="M330.0,470.0 L586.0,470.0" fill="none" stroke="#ffff00" stroke-width="5" marker-end="url(#affff00)"/>
+<text x="458.0" y="458.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#ffff00" font-weight="bold" text-anchor="middle">frame records  &gt;&gt;&gt;</text>
+<path d="M586.0,492.0 L330.0,492.0" fill="none" stroke="#66ffff" stroke-width="2" marker-end="url(#a66ffff)"/>
+<text x="458.0" y="512.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#66ffff" font-weight="bold" text-anchor="middle">&lt;&lt;&lt;  S = start, X = stop</text>
+<text x="458.0" y="436.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" font-style="italic" text-anchor="middle">null-modem serial cable</text>
+<rect x="606" y="96" width="330" height="430" rx="10" fill="none" stroke="#ff66ff" stroke-width="2" stroke-dasharray="10 6"/>
+<rect x="622" y="85" width="217" height="22" fill="#000033"/>
+<text x="632.0" y="101.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#ff66ff" font-weight="bold" text-anchor="start">HOST PC (any modern PC)</text>
+<rect x="630" y="432" width="282" height="74" rx="6" fill="#00004d" stroke="#ff66ff" stroke-width="2"/>
+<rect x="630" y="432" width="282" height="24" rx="6" fill="#ff66ff"/><rect x="630" y="448" width="282" height="8" fill="#ff66ff"/>
+<text x="771.0" y="449.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">fllog.py</text>
+<text x="642.0" y="476.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="start">records + live fps line,</text>
+<text x="642.0" y="494.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="start">one CSV per run</text>
+<path d="M771.0,432.0 L771.0,402.0" fill="none" stroke="#ff66ff" stroke-width="2.5" marker-end="url(#aff66ff)"/>
+<rect x="630" y="324" width="282" height="76" rx="6" fill="#00004d" stroke="#c0c0c0" stroke-width="2"/>
+<rect x="630" y="324" width="282" height="24" rx="6" fill="#c0c0c0"/><rect x="630" y="340" width="282" height="8" fill="#c0c0c0"/>
+<text x="771.0" y="341.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">run.csv</text>
+<text x="642.0" y="368.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="start">one row per frame (ms)</text>
+<text x="642.0" y="386.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="start">+ run info: gpu, res, cpu, game</text>
+<path d="M700.0,324.0 L700.0,296.0" fill="none" stroke="#ff66ff" stroke-width="2.5" marker-end="url(#aff66ff)"/>
+<path d="M842.0,324.0 L842.0,296.0" fill="none" stroke="#ff66ff" stroke-width="2.5" marker-end="url(#aff66ff)"/>
+<rect x="630" y="192" width="136" height="102" rx="6" fill="#00004d" stroke="#66ffff" stroke-width="2"/>
+<rect x="630" y="192" width="136" height="24" rx="6" fill="#66ffff"/><rect x="630" y="208" width="136" height="8" fill="#66ffff"/>
+<text x="698.0" y="209.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">flstats.py</text>
+<text x="642.0" y="236.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">avg fps,</text>
+<text x="642.0" y="253.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">1% / 0.1% lows,</text>
+<text x="642.0" y="270.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">frame-time PNG</text>
+<rect x="776" y="192" width="136" height="102" rx="6" fill="#00004d" stroke="#66ffff" stroke-width="2"/>
+<rect x="776" y="192" width="136" height="24" rx="6" fill="#66ffff"/><rect x="776" y="208" width="136" height="8" fill="#66ffff"/>
+<text x="844.0" y="209.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">flreport.py</text>
+<text x="788.0" y="236.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">HTML "Retro</text>
+<text x="788.0" y="253.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">GPU Shootout"</text>
+<text x="788.0" y="270.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">pages</text>
+<text x="771.0" y="128.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#b8b8a0" font-style="italic" text-anchor="middle">saving, stats, graphs and reports</text>
+<text x="771.0" y="146.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#b8b8a0" font-style="italic" text-anchor="middle">all happen here, never on the</text>
+<text x="771.0" y="164.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#b8b8a0" font-style="italic" text-anchor="middle">game PC</text>
+<rect x="24" y="542" width="912" height="42" rx="6" fill="#000033" stroke="#ffaa33" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="40.0" y="568.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#ffaa33" font-weight="bold" text-anchor="start">Optional for games that never flip:</text>
+<text x="320.0" y="568.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="start">VGA out -&gt; capture card -&gt; flcap.py finds each new frame in the video -&gt; the same CSV</text>
+</svg>

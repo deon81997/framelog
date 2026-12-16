@@ -1,5 +1,14 @@
 # HANDOFF — FRAMELOG
 
+## 2026-12-16 docs: "How It Works" diagrams
+
+Done: docs/diagrams/make_diagrams.py (plain Python, no packages) draws 6 SVGs into docs/90s/: diagram-overview, -dos,
+-win98, -timing, -protocol, -host (site colours, common fonts). New wiki page docs/wiki/How-It-Works.md (all 6 + text),
+in _Sidebar after Quick Start; diagrams also on Home (overview), DOS FRAMELOG (dos), Windows 98 FRAMELOG (win98),
+Serial Protocol (protocol + timing), Host Tools (host), README "What is this?" (overview), docs/index.html (overview,
+links to guide/How-It-Works.html) and docs/PROTOCOL.md. Wiki pages use raw.githubusercontent URLs, which
+build_guide.py turns into ../90s/ on the site. To change a diagram: edit the script, run it, push.
+
 ## 2026-11-23 test13: card test batches (no typing)
 
 Done: pack/CARDS1/2/3.BAT (DOS: HDPMI32I found in FRAMELOG dir / C:\HDPMI / C:\SC55 / C:\NUKEDSB; steps FLIP, FLIP B, Duke

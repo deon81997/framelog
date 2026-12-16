@@ -23,6 +23,7 @@
 <ul>
 <li><a href="Home.html">Home</a></li>
 <li><a href="Quick-Start.html">Quick Start</a></li>
+<li><a href="How-It-Works.html">How It Works</a></li>
 </ul>
 <p><strong>Using it</strong></p>
 <ul>
@@ -48,6 +49,8 @@
     <main class="guide-body wiki">
 <h1 id="serial-protocol">Serial Protocol</h1>
 <p>This page is for the curious and for anyone writing their own host tool. It describes exactly what goes over the cable. It's small: the host sends single letters, and the game PC sends short fixed-size records with a checksum, so a garbled byte never derails a whole log.</p>
+<p align="center"><img src="../90s/diagram-protocol.svg" width="960" alt="Record layout, record types and a log session on the wire"></p>
+<p align="center"><img src="../90s/diagram-timing.svg" width="960" alt="What counts as a frame, on a timeline"></p>
 <p>The master copy is <a href="https://github.com/deon81997/framelog/blob/main/docs/PROTOCOL.md">docs/PROTOCOL.md</a> in the repo; if this page and that file ever disagree, the file wins.</p>
 <p>One protocol for the DOS TSR and the Win98 hook DLL. 8N1, default 115200 baud, no flow control.
 Little-endian. All timing is in TSC ticks of the game PC; the header gives the TSC rate.</p>

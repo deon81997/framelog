@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="The host tools: from bytes to graphs">
+<title>The host tools: from bytes to graphs</title>
+<defs><marker id="affff00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffff00"/></marker><marker id="aff66ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff66ff"/></marker><marker id="a66ffff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#66ffff"/></marker><marker id="a66ff66" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#66ff66"/></marker><marker id="affaa33" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa33"/></marker><marker id="ac0c0c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0c0c0"/></marker><marker id="aaaaaff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#aaaaff"/></marker></defs>
+<rect x="0" y="0" width="960" height="560" fill="#000033"/>
+<rect x="4" y="4" width="952" height="552" fill="none" stroke="#c0c0c0" stroke-width="3"/>
+<rect x="9" y="9" width="942" height="542" fill="none" stroke="#606060" stroke-width="1.5"/>
+<text x="482.0" y="44.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="26" fill="#ff66ff" font-weight="bold" text-anchor="middle">The host tools: from bytes to graphs</text>
+<text x="480.0" y="42.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="26" fill="#ffff00" font-weight="bold" text-anchor="middle">The host tools: from bytes to graphs</text>
+<text x="480.0" y="68.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#ccffcc" font-style="italic" text-anchor="middle">Small Python scripts from serial-bench. They run on any modern PC; the CSV is the hand-off point.</text>
+<rect x="24" y="110" width="160" height="120" rx="6" fill="#00004d" stroke="#ffff00" stroke-width="2"/>
+<rect x="24" y="110" width="160" height="24" rx="6" fill="#ffff00"/><rect x="24" y="126" width="160" height="8" fill="#ffff00"/>
+<text x="104.0" y="127.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">Serial in</text>
+<text x="36.0" y="154.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">COM3, /dev/ttyUSB0</text>
+<text x="36.0" y="171.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">or socket:// for</text>
+<text x="36.0" y="188.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">an emulator</text>
+<path d="M184.0,170.0 L220.0,170.0" fill="none" stroke="#ffff00" stroke-width="2.5" marker-end="url(#affff00)"/>
+<rect x="222" y="110" width="190" height="120" rx="6" fill="#00004d" stroke="#aaaaff" stroke-width="2"/>
+<rect x="222" y="110" width="190" height="24" rx="6" fill="#aaaaff"/><rect x="222" y="126" width="190" height="8" fill="#aaaaff"/>
+<text x="317.0" y="127.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">flproto.py</text>
+<text x="234.0" y="154.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">decodes records,</text>
+<text x="234.0" y="171.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">checks sums, resyncs</text>
+<text x="234.0" y="188.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">after line noise,</text>
+<text x="234.0" y="205.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">joins M chunks</text>
+<path d="M412.0,170.0 L448.0,170.0" fill="none" stroke="#aaaaff" stroke-width="2.5" marker-end="url(#aaaaaff)"/>
+<rect x="450" y="96" width="250" height="186" rx="6" fill="#00004d" stroke="#ff66ff" stroke-width="2"/>
+<rect x="450" y="96" width="250" height="24" rx="6" fill="#ff66ff"/><rect x="450" y="112" width="250" height="8" fill="#ff66ff"/>
+<text x="575.0" y="113.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">fllog.py</text>
+<text x="462.0" y="140.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">live line: fps, slowest</text>
+<text x="462.0" y="157.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">frame, lost frames</text>
+<text x="462.0" y="174.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start"></text>
+<text x="462.0" y="191.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">--suite: one stream -&gt;</text>
+<text x="462.0" y="208.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">one CSV per timedemo</text>
+<text x="462.0" y="225.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start"></text>
+<text x="462.0" y="242.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">says PORT BUSY / NO BYTES</text>
+<text x="462.0" y="259.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">instead of an empty CSV</text>
+<path d="M700.0,170.0 L736.0,170.0" fill="none" stroke="#ff66ff" stroke-width="2.5" marker-end="url(#aff66ff)"/>
+<rect x="738" y="110" width="198" height="140" rx="6" fill="#00004d" stroke="#c0c0c0" stroke-width="2"/>
+<rect x="738" y="110" width="198" height="24" rx="6" fill="#c0c0c0"/><rect x="738" y="126" width="198" height="8" fill="#c0c0c0"/>
+<text x="837.0" y="127.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">CSV per run</text>
+<text x="750.0" y="154.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">frame times in ms</text>
+<text x="750.0" y="171.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start"># gpu= res= cpu= game=</text>
+<text x="750.0" y="188.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start"></text>
+<text x="750.0" y="205.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="start">your options win;</text>
+<text x="750.0" y="222.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="start">the game PC's run info</text>
+<text x="750.0" y="239.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="start">fills the gaps</text>
+<path d="M800.0,250.0 L640.0,344.0" fill="none" stroke="#66ffff" stroke-width="2.5" marker-end="url(#a66ffff)"/>
+<path d="M870.0,250.0 L870.0,344.0" fill="none" stroke="#66ffff" stroke-width="2.5" marker-end="url(#a66ffff)"/>
+<rect x="450" y="346" width="290" height="140" rx="6" fill="#00004d" stroke="#66ffff" stroke-width="2"/>
+<rect x="450" y="346" width="290" height="24" rx="6" fill="#66ffff"/><rect x="450" y="362" width="290" height="8" fill="#66ffff"/>
+<text x="595.0" y="363.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">flstats.py</text>
+<text x="462.0" y="390.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">frames, length, average fps</text>
+<text x="462.0" y="407.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">min / max frame</text>
+<text x="462.0" y="424.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">1% and 0.1% lows</text>
+<text x="462.0" y="441.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">PNG of every frame time</text>
+<text x="462.0" y="458.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="start">--group-by gpu, --where, --skip</text>
+<rect x="752" y="346" width="184" height="140" rx="6" fill="#00004d" stroke="#66ffff" stroke-width="2"/>
+<rect x="752" y="346" width="184" height="24" rx="6" fill="#66ffff"/><rect x="752" y="362" width="184" height="8" fill="#66ffff"/>
+<text x="844.0" y="363.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">flreport.py</text>
+<text x="764.0" y="390.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">90s-style HTML</text>
+<text x="764.0" y="407.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">Retro GPU Shootout:</text>
+<text x="764.0" y="424.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">per game, per card,</text>
+<text x="764.0" y="441.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">per run, + CSV/JSON</text>
+<text x="764.0" y="458.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="start">--3d magazine charts</text>
+<rect x="24" y="346" width="388" height="140" rx="6" fill="#00004d" stroke="#ffaa33" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="24" y="346" width="388" height="24" rx="6" fill="#ffaa33"/><rect x="24" y="362" width="388" height="8" fill="#ffaa33"/>
+<text x="218.0" y="363.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">flcap.py  (no serial needed)</text>
+<text x="36.0" y="390.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">for games that never flip: record the VGA</text>
+<text x="36.0" y="407.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">output with a capture card; it finds new</text>
+<text x="36.0" y="424.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">frames, tear lines and runts in the video</text>
+<text x="36.0" y="441.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">and writes the same kind of CSV</text>
+<text x="36.0" y="458.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="start">--serial run.csv lines both up</text>
+<path d="M330.0,346.0 L330.0,314.0 L718.0,314.0 L718.0,236.0 L736.0,236.0" fill="none" stroke="#ffaa33" stroke-width="1.8" marker-end="url(#affaa33)" stroke-dasharray="6 4"/>
+<text x="524.0" y="307.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#ffaa33" font-style="italic" text-anchor="middle">same CSV format</text>
+<text x="480.0" y="524.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="13" fill="#f2f2d0" text-anchor="middle">Recording: FLLOG.BAT  -  Reports: REPORT.BAT  -  Cable check: LINKTEST.BAT</text>
+</svg>

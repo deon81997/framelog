@@ -14,6 +14,8 @@ pip install pyserial matplotlib
 
 <br clear="right">
 
+<p align="center"><img src="https://raw.githubusercontent.com/deon81997/framelog/main/docs/90s/diagram-host.svg" width="960" alt="The host tools, from serial bytes to CSVs, stats and reports"></p>
+
 ## fllog.py: recording
 
 This is the one you'll use every time. It tells the game PC to start, writes every frame to a CSV file, and tells it

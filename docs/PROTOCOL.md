@@ -1,5 +1,7 @@
 # FRAMELOG serial protocol (version 1)
 
+<p align="center"><img src="90s/diagram-protocol.svg" width="960" alt="Record layout, record types and a log session on the wire"></p>
+
 One protocol for the DOS TSR and the Win98 hook DLL. 8N1, default 115200 baud, no flow control.
 Little-endian. All timing is in TSC ticks of the game PC; the header gives the TSC rate.
 

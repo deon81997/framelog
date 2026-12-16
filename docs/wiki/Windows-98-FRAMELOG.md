@@ -69,6 +69,10 @@ Windows version. Your CSVs come out labelled without you typing anything.
 
 ## How the hooks work
 
+<p align="center"><img src="https://raw.githubusercontent.com/deon81997/framelog/main/docs/90s/diagram-win98.svg" width="960" alt="How FLHOOK.DLL and FRAMELOG.EXE get a frame time from the game to the COM port"></p>
+
+<sub>More diagrams: [[How It Works]].</sub>
+
 If you're curious:
 
 - **DirectDraw**: on Windows 9x, DirectDraw keeps its function tables in memory every program shares. FRAMELOG

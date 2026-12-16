@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Quick Start]]
+- [[How It Works]]
 
 **Using it**
 

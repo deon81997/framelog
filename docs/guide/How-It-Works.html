@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How It Works ~ FRAMELOG Guide</title>
+<link rel="icon" href="../90s/vee-small.gif">
+<link rel="stylesheet" href="../site.css">
+<script src="../bg.js" defer></script>
+</head>
+<body>
+<!-- Made by docs/build_guide.py from the GitHub wiki. Edit the wiki, then run the script again. -->
+<div class="page guide">
+  <div class="guide-top">
+    <a href="../index.html" class="guide-home"><img src="../90s/vee-small.gif" width="40" alt=""> <b>FRAMELOG</b></a>
+    <span class="guide-crumbs"><a href="../index.html">Homepage</a> &raquo; <a href="Home.html">Guide</a> &raquo; How It Works</span>
+    <span class="guide-links"><a href="https://github.com/deon81997/framelog/releases/latest">Latest download</a> &middot; <a href="https://github.com/deon81997/framelog/wiki/How-It-Works">This page on GitHub</a></span>
+  </div>
+  <div class="guide-cols">
+    <nav class="guide-nav">
+      <details open class="guide-menu"><summary><b>~ Guide menu ~</b></summary>
+<p><strong>FRAMELOG</strong></p>
+<ul>
+<li><a href="Home.html">Home</a></li>
+<li><a href="Quick-Start.html">Quick Start</a></li>
+<li><a href="How-It-Works.html" class="here">How It Works</a></li>
+</ul>
+<p><strong>Using it</strong></p>
+<ul>
+<li><a href="DOS-FRAMELOG.html">DOS FRAMELOG</a></li>
+<li><a href="Windows-98-FRAMELOG.html">Windows 98 FRAMELOG</a></li>
+<li><a href="Host-Tools.html">Host Tools</a></li>
+</ul>
+<p><strong>Results</strong></p>
+<ul>
+<li><a href="Game-Coverage.html">Game Coverage</a></li>
+<li><a href="Measurements.html">Measurements</a></li>
+<li><a href="Hardware-Test-Checklist.html">Hardware Test Checklist</a></li>
+</ul>
+<p><strong>More</strong></p>
+<ul>
+<li><a href="Known-Issues-and-Roadmap.html">Known Issues and Roadmap</a></li>
+<li><a href="Changelog.html">Changelog</a></li>
+<li><a href="Serial-Protocol.html">Serial Protocol</a></li>
+</ul>
+<p><strong><a href="https://github.com/deon81997/framelog/releases/tag/v0.1-test13">Download test13</a></strong></p>
+      </details>
+    </nav>
+    <main class="guide-body wiki">
+<h1 id="how-it-works">How It Works</h1>
+<p>This page explains FRAMELOG in pictures, from the big picture down to the bytes on the cable. Each diagram has a
+short "what you're looking at" underneath. The other pages go into the details: <a href="DOS-FRAMELOG.html">DOS FRAMELOG</a>,
+<a href="Windows-98-FRAMELOG.html">Windows 98 FRAMELOG</a>, <a href="Serial-Protocol.html">Serial Protocol</a> and <a href="Host-Tools.html">Host Tools</a>.</p>
+<h2 id="the-big-picture">The big picture</h2>
+<p align="center"><img src="../90s/diagram-overview.svg" width="960" alt="Game PC with the game, FRAMELOG and its COM port, joined by a serial cable to the host PC running fllog.py, which writes CSVs for flstats.py and flreport.py"></p>
+<p>Two PCs and one cable. On the <strong>game PC</strong>, FRAMELOG waits for the moment the game says "show this frame now",
+reads the CPU's clock and queues the time. That's all the game pays for. The time goes out of the COM port as a
+9-byte record. On the <strong>host PC</strong>, <code>fllog.py</code> writes every frame to a CSV, and <code>flstats.py</code> and <code>flreport.py</code> turn
+the CSVs into numbers, graphs and web pages. The host also tells the game PC when to start (<code>S</code>) and stop (<code>X</code>).</p>
+<p>For the few games that never flip pages, a VGA capture card and <code>flcap.py</code> can find the frames in the video instead,
+and they end up in the same kind of CSV.</p>
+<h2 id="inside-the-dos-tsr">Inside the DOS TSR</h2>
+<p align="center"><img src="../90s/diagram-dos.svg" width="960" alt="The five ways a DOS game shows a frame (CRTC start address, VESA flip, banked VESA, vsync wait, Glide buffer swap) all lead to frame_event, a timestamp ring, pump() and the UART"></p>
+<p>A DOS game can show a frame in five ways, and FRAMELOG has a catch for each:</p>
+<ul>
+<li><strong>VGA and Mode X</strong>: the game writes a new start address to CRTC registers 0Ch/0Dh. An HDPMI32i port trap on
+  3D4h/3D5h sees the write.</li>
+<li><strong>VESA</strong>: INT 10h 4F07h, or the faster VBE 2.0 protected-mode table. FRAMELOG gives the game a copy of that table
+  whose SetDisplayStart notes the time first.</li>
+<li><strong>Banked VESA</strong> (<code>/BANK</code>): older VBE 1.2 cards copy each frame in 64 KB banks. A bank switch back to the top of
+  the screen is one frame.</li>
+<li><strong>Vsync waits</strong> (<code>/3DA</code>): for games that draw on the visible screen but wait for the retrace first.</li>
+<li><strong>3dfx Glide</strong>: <code>grBufferSwap</code> is hooked in memory as the game loads.</li>
+</ul>
+<p>All five call the same function, which reads the TSC and puts the time in a ring. Then <code>pump()</code>, still inside the
+same trap, turns the times into records and feeds the UART. There's no timer interrupt and no keyboard hook, which is
+why FRAMELOG can sit next to NUKED SB-EMU and the SC-55 without getting in their way.</p>
+<h2 id="inside-the-windows-98-hook">Inside the Windows 98 hook</h2>
+<p align="center"><img src="../90s/diagram-win98.svg" width="960" alt="FRAMELOG.EXE injects FLHOOK.DLL into the game; hooks on DirectDraw, Direct3D 8/9, Glide and OpenGL pass a frame filter, read RDTSC and fill a shared ring that the loader's worker thread sends to the COM port"></p>
+<p>On Windows 98 the work is split in two. <strong>FLHOOK.DLL</strong> goes into the game, either through Windows' own window hooks
+or, when FRAMELOG starts the game itself, before the game's first instruction. Inside, it hooks every "present"
+call: DirectDraw and Direct3D 5-7 <code>Flip</code>/<code>Blt</code>/<code>BltFast</code>, Direct3D 8/9 <code>Present</code>, Glide <code>grBufferSwap</code> and OpenGL
+<code>wglSwapBuffers</code>. A call only counts if it worked, isn't nested inside another hooked call, and comes from the game
+being logged. Then the DLL reads the TSC and drops the time into a ring in shared memory.</p>
+<p><strong>FRAMELOG.EXE</strong> owns the COM port. Its worker thread empties the ring and sends the records, and it reads the
+host's <code>S</code> and <code>X</code>. The game never waits on the serial port.</p>
+<h2 id="what-a-frame-time-is">What a frame time is</h2>
+<p align="center"><img src="../90s/diagram-timing.svg" width="960" alt="Timeline: after the host sends S, the first flip is the start line B, every later flip is a frame whose time is the gap to the one before; a long gap is a stutter; the host's X ends the log with E"></p>
+<p>A frame time is the gap between two "show it now" moments, in CPU clock ticks. After the host sends <code>S</code>, the next
+flip is the start line (<code>B</code>), not a frame. Each flip after it is a frame, so N flips give N-1 frame times. The
+<code>H</code> header tells the host how fast the clock runs, and that turns ticks into milliseconds.</p>
+<p>On DOS, a game usually writes the start address as two port writes (0Ch, then 0Dh). Writes less than half a
+millisecond apart count as one flip, timed at the first write.</p>
+<p>Keeping every single frame time is the whole point. One long gap in a sea of short ones is a stutter you can feel,
+and it's what the 1% and 0.1% lows on <a href="Host-Tools.html">Host Tools</a> measure.</p>
+<h2 id="on-the-wire">On the wire</h2>
+<p align="center"><img src="../90s/diagram-protocol.svg" width="960" alt="Record layout A5h, type, payload, checksum; a 9-byte F record; the record types H M B F G D E; and a log session: S, H, M, B, F..., D, M, F..., X, E"></p>
+<p>Every record starts with <code>A5h</code> and a type letter, has a payload whose size depends on the type, and ends with a
+checksum. If a byte gets garbled, the host scans for the next <code>A5h</code> whose checksum adds up and carries on. A frame
+is 9 bytes, so 115200 baud has room for 1280 frames a second. The full byte-by-byte description is on
+<a href="Serial-Protocol.html">Serial Protocol</a>.</p>
+<h2 id="on-the-host">On the host</h2>
+<p align="center"><img src="../90s/diagram-host.svg" width="960" alt="Serial bytes go through flproto.py and fllog.py into one CSV per run; flstats.py and flreport.py read the CSVs; flcap.py makes the same CSV from captured video"></p>
+<p><code>flproto.py</code> decodes the records and <code>fllog.py</code> writes them to CSVs: one per run, or one per timedemo with
+<code>--suite</code>. The CSV is the hand-off point. Everything after it (<code>flstats.py</code>, <code>flreport.py</code>, your spreadsheet) just
+reads files, and <code>flcap.py</code> writes the same format from captured video. See <a href="Host-Tools.html">Host Tools</a> for every option.</p>
+<p><sub>The diagrams are drawn by <code>docs/diagrams/make_diagrams.py</code>. Change the text there and run it again to update
+them.</sub></p>
+      <div class="top"><a href="#">^ back to top ^</a></div>
+    </main>
+  </div>
+  <footer class="guide-footer">
+<p>Something wrong, missing or confusing? <a href="https://github.com/deon81997/framelog/issues">Open an issue</a>. Wiki sources live in <code>docs/wiki/</code> in the repo.</p>
+  </footer>
+</div>
+<script>
+// Phones: start with the guide menu folded so the page text comes first.
+if (window.matchMedia && matchMedia("(max-width: 760px)").matches) {
+  var m = document.querySelector(".guide-menu"); if (m) m.open = false;
+}
+</script>
+</body>
+</html>

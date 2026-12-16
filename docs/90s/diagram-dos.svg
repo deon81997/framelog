@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="800" viewBox="0 0 960 800" role="img" aria-label="FRAMELOG for DOS: inside the TSR">
+<title>FRAMELOG for DOS: inside the TSR</title>
+<defs><marker id="affff00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffff00"/></marker><marker id="aff66ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff66ff"/></marker><marker id="a66ffff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#66ffff"/></marker><marker id="a66ff66" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#66ff66"/></marker><marker id="affaa33" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa33"/></marker><marker id="ac0c0c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0c0c0"/></marker><marker id="aaaaaff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#aaaaff"/></marker></defs>
+<rect x="0" y="0" width="960" height="800" fill="#000033"/>
+<rect x="4" y="4" width="952" height="792" fill="none" stroke="#c0c0c0" stroke-width="3"/>
+<rect x="9" y="9" width="942" height="782" fill="none" stroke="#606060" stroke-width="1.5"/>
+<text x="482.0" y="44.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="26" fill="#ff66ff" font-weight="bold" text-anchor="middle">FRAMELOG for DOS: inside the TSR</text>
+<text x="480.0" y="42.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="26" fill="#ffff00" font-weight="bold" text-anchor="middle">FRAMELOG for DOS: inside the TSR</text>
+<text x="480.0" y="68.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#ccffcc" font-style="italic" text-anchor="middle">Five ways a DOS game can show a frame. Each one ends in the same place: a timestamp.</text>
+<rect x="330" y="88" width="300" height="48" rx="6" fill="#00004d" stroke="#c0c0c0" stroke-width="2"/>
+<text x="480.0" y="118.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="15" fill="#f2f2d0" font-weight="bold" text-anchor="middle">DOS game (protected mode)</text>
+<path d="M480.0,136.0 L104.0,160.0" fill="none" stroke="#c0c0c0" stroke-width="1.5" marker-end="url(#ac0c0c0)"/>
+<rect x="20" y="162" width="168" height="150" rx="6" fill="#00004d" stroke="#66ffff" stroke-width="2"/>
+<rect x="20" y="162" width="168" height="24" rx="6" fill="#66ffff"/><rect x="20" y="178" width="168" height="8" fill="#66ffff"/>
+<text x="104.0" y="179.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">VGA / Mode X</text>
+<text x="32.0" y="206.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12" fill="#99ff99" text-anchor="start">OUT 3D4h / 3D5h</text>
+<text x="32.0" y="223.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">CRTC regs 0Ch/0Dh</text>
+<text x="32.0" y="240.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">(start address)</text>
+<text x="32.0" y="257.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start"></text>
+<text x="32.0" y="274.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">caught by an</text>
+<text x="32.0" y="291.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">HDPMI port trap</text>
+<text x="104.0" y="334.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#66ffff" font-weight="bold" text-anchor="middle">always on</text>
+<path d="M104.0,342.0 L480.0,398.0" fill="none" stroke="#66ffff" stroke-width="1.8" marker-end="url(#a66ffff)"/>
+<path d="M480.0,136.0 L292.0,160.0" fill="none" stroke="#c0c0c0" stroke-width="1.5" marker-end="url(#ac0c0c0)"/>
+<rect x="208" y="162" width="168" height="150" rx="6" fill="#00004d" stroke="#66ffff" stroke-width="2"/>
+<rect x="208" y="162" width="168" height="24" rx="6" fill="#66ffff"/><rect x="208" y="178" width="168" height="8" fill="#66ffff"/>
+<text x="292.0" y="179.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">VESA flip</text>
+<text x="220.0" y="206.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12" fill="#99ff99" text-anchor="start">INT 10h 4F07h</text>
+<text x="220.0" y="223.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">or the VBE 2.0</text>
+<text x="220.0" y="240.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">protected-mode</text>
+<text x="220.0" y="257.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">table: a copy whose</text>
+<text x="220.0" y="274.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">SetDisplayStart</text>
+<text x="220.0" y="291.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">notes the time first</text>
+<text x="292.0" y="334.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#66ffff" font-weight="bold" text-anchor="middle">always on</text>
+<path d="M292.0,342.0 L480.0,398.0" fill="none" stroke="#66ffff" stroke-width="1.8" marker-end="url(#a66ffff)"/>
+<path d="M480.0,136.0 L480.0,160.0" fill="none" stroke="#c0c0c0" stroke-width="1.5" marker-end="url(#ac0c0c0)"/>
+<rect x="396" y="162" width="168" height="150" rx="6" fill="#00004d" stroke="#aaaaff" stroke-width="2"/>
+<rect x="396" y="162" width="168" height="24" rx="6" fill="#aaaaff"/><rect x="396" y="178" width="168" height="8" fill="#aaaaff"/>
+<text x="480.0" y="179.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">Banked VESA</text>
+<text x="408.0" y="206.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12" fill="#99ff99" text-anchor="start">INT 10h 4F05h</text>
+<text x="408.0" y="223.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">VBE 1.2 cards copy</text>
+<text x="408.0" y="240.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">in 64 KB banks;</text>
+<text x="408.0" y="257.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">bank wraps back to</text>
+<text x="408.0" y="274.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">the top = 1 frame</text>
+<text x="408.0" y="291.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="start">Duke3D 640x480 on S3</text>
+<text x="480.0" y="334.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#aaaaff" font-weight="bold" text-anchor="middle">/BANK</text>
+<path d="M480.0,342.0 L480.0,398.0" fill="none" stroke="#aaaaff" stroke-width="1.8" marker-end="url(#aaaaaff)"/>
+<path d="M480.0,136.0 L668.0,160.0" fill="none" stroke="#c0c0c0" stroke-width="1.5" marker-end="url(#ac0c0c0)"/>
+<rect x="584" y="162" width="168" height="150" rx="6" fill="#00004d" stroke="#aaaaff" stroke-width="2"/>
+<rect x="584" y="162" width="168" height="24" rx="6" fill="#aaaaff"/><rect x="584" y="178" width="168" height="8" fill="#aaaaff"/>
+<text x="668.0" y="179.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">Vsync wait</text>
+<text x="596.0" y="206.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12" fill="#99ff99" text-anchor="start">IN 3DAh trap</text>
+<text x="596.0" y="223.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">first retrace start</text>
+<text x="596.0" y="240.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">after &gt;= 6 ms away</text>
+<text x="596.0" y="257.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">from 3DAh = one</text>
+<text x="596.0" y="274.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">vsync wait = 1 frame</text>
+<text x="596.0" y="291.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="start">games that never flip</text>
+<text x="668.0" y="334.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#aaaaff" font-weight="bold" text-anchor="middle">/3DA</text>
+<path d="M668.0,342.0 L480.0,398.0" fill="none" stroke="#aaaaff" stroke-width="1.8" marker-end="url(#aaaaaff)"/>
+<path d="M480.0,136.0 L856.0,160.0" fill="none" stroke="#c0c0c0" stroke-width="1.5" marker-end="url(#ac0c0c0)"/>
+<rect x="772" y="162" width="168" height="150" rx="6" fill="#00004d" stroke="#ffaa33" stroke-width="2"/>
+<rect x="772" y="162" width="168" height="24" rx="6" fill="#ffaa33"/><rect x="772" y="178" width="168" height="8" fill="#ffaa33"/>
+<text x="856.0" y="179.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">3dfx Glide</text>
+<text x="784.0" y="206.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12" fill="#99ff99" text-anchor="start">grBufferSwap</text>
+<text x="784.0" y="223.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">hooked in memory:</text>
+<text x="784.0" y="240.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">GLIDE2X.OVL at load,</text>
+<text x="784.0" y="257.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">or a one-time scan</text>
+<text x="784.0" y="274.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">of the .EXE / .BDD</text>
+<text x="784.0" y="291.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="start">disk files untouched</text>
+<text x="856.0" y="334.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#ffaa33" font-weight="bold" text-anchor="middle">always on</text>
+<path d="M856.0,342.0 L480.0,398.0" fill="none" stroke="#ffaa33" stroke-width="1.8" marker-end="url(#affaa33)"/>
+<rect x="250" y="400" width="460" height="70" rx="6" fill="#00004d" stroke="#66ff66" stroke-width="2"/>
+<rect x="250" y="400" width="460" height="24" rx="6" fill="#66ff66"/><rect x="250" y="416" width="460" height="8" fill="#66ff66"/>
+<text x="480.0" y="417.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">frame_event(now)</text>
+<text x="262.0" y="444.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">RDTSC timestamp; start-address writes &lt; 0.5 ms</text>
+<text x="262.0" y="461.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">apart are one flip, timed at the first write</text>
+<path d="M480.0,470.0 L480.0,494.0" fill="none" stroke="#66ff66" stroke-width="2.5" marker-end="url(#a66ff66)"/>
+<rect x="250" y="496" width="460" height="46" rx="6" fill="#00004d" stroke="#66ff66" stroke-width="2"/>
+<text x="480.0" y="516.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#66ff66" font-weight="bold" text-anchor="middle">timestamp ring</text>
+<text x="480.0" y="533.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="middle">(a lost slot is counted and sent as a D record)</text>
+<path d="M480.0,542.0 L480.0,566.0" fill="none" stroke="#66ff66" stroke-width="2.5" marker-end="url(#a66ff66)"/>
+<rect x="250" y="568" width="460" height="120" rx="6" fill="#00004d" stroke="#66ff66" stroke-width="2"/>
+<rect x="250" y="568" width="460" height="24" rx="6" fill="#66ff66"/><rect x="250" y="584" width="460" height="8" fill="#66ff66"/>
+<text x="480.0" y="585.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">pump()  - runs inside the trap itself</text>
+<text x="262.0" y="612.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">no timer, no IRQ0, no extra interrupt</text>
+<text x="262.0" y="629.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">reads one host byte: S starts, X stops</text>
+<text x="262.0" y="646.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">turns timestamps into F records (delta in TSC ticks)</text>
+<text x="262.0" y="663.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">adds H header, M run info, B begin, D lost, E end</text>
+<path d="M480.0,688.0 L480.0,712.0" fill="none" stroke="#ffff00" stroke-width="2.5" marker-end="url(#affff00)"/>
+<rect x="250" y="714" width="460" height="56" rx="6" fill="#00004d" stroke="#ffff00" stroke-width="2"/>
+<text x="480.0" y="736.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#ffff00" font-weight="bold" text-anchor="middle">UART ring -&gt; COM port FIFO</text>
+<text x="480.0" y="755.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="middle">one FIFO load per flip -&gt; cable -&gt; host PC</text>
+<rect x="20" y="400" width="212" height="370" rx="6" fill="#00004d" stroke="#ff66ff" stroke-width="2"/>
+<rect x="20" y="400" width="212" height="24" rx="6" fill="#ff66ff"/><rect x="20" y="416" width="212" height="8" fill="#ff66ff"/>
+<text x="126.0" y="417.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">Next to SB-EMU</text>
+<text x="32.0" y="444.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">SB-EMU traps:</text>
+<text x="32.0" y="461.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="start">sound, PIC, joystick,</text>
+<text x="32.0" y="478.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="start">keyboard 60h, speaker</text>
+<text x="32.0" y="495.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start"></text>
+<text x="32.0" y="512.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">FRAMELOG traps:</text>
+<text x="32.0" y="529.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="start">VGA 3D4h/3D5h (+3DAh)</text>
+<text x="32.0" y="546.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start"></text>
+<text x="32.0" y="563.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">never touches the PIT,</text>
+<text x="32.0" y="580.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">IRQ0, INT 1Ch or the</text>
+<text x="32.0" y="597.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">keyboard</text>
+<text x="32.0" y="614.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start"></text>
+<text x="32.0" y="631.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">own COM port (not</text>
+<text x="32.0" y="648.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">SB-EMU's /DBG or MIDI)</text>
+<rect x="728" y="400" width="212" height="370" rx="6" fill="#00004d" stroke="#66ffff" stroke-width="2"/>
+<rect x="728" y="400" width="212" height="24" rx="6" fill="#66ffff"/><rect x="728" y="416" width="212" height="8" fill="#66ffff"/>
+<text x="834.0" y="417.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="14" fill="#000022" font-weight="bold" text-anchor="middle">Load order</text>
+<text x="740.0" y="444.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12" fill="#99ff99" text-anchor="start">HDPMI32I -r -x</text>
+<text x="740.0" y="461.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="start">DOS extender</text>
+<text x="740.0" y="478.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start"></text>
+<text x="740.0" y="495.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12" fill="#99ff99" text-anchor="start">SBEMU ... (+ SC-55)</text>
+<text x="740.0" y="512.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="start">optional</text>
+<text x="740.0" y="529.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start"></text>
+<text x="740.0" y="546.0" font-family="'Courier New', Courier, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12" fill="#99ff99" text-anchor="start">FRAMELOG /COM:1</text>
+<text x="740.0" y="563.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="start">stays resident</text>
+<text x="740.0" y="580.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start"></text>
+<text x="740.0" y="597.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">then run any game:</text>
+<text x="740.0" y="614.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">every one is logged,</text>
+<text x="740.0" y="631.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start">no per-game setup</text>
+<text x="740.0" y="648.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="12" fill="#f2f2d0" text-anchor="start"></text>
+<text x="740.0" y="665.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="start">cost: ~0.35% CPU at</text>
+<text x="740.0" y="682.0" font-family="Verdana, Tahoma, 'DejaVu Sans', 'Bitstream Vera Sans', Arial, sans-serif" font-size="11" fill="#b8b8a0" font-style="italic" text-anchor="start">70 fps on a PII-450</text>
+</svg>
