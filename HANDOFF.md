@@ -41,15 +41,13 @@ live). priavte testrig/framelog/wavgaps.py = WAV dropouts.
 Test downloads (/tmp/dl): crazii/HX git 43182b4, HXRT217.zip (sourceforge, licence text), JWasm git 0a1008d, OW
 ow-snapshot, 86Box source (cmake -DDEBUGREGS486=ON), quake106.zip (archive.org Quake_802, md5 8cee4d03),
 blood.exe emulated.zip (archive.org blood.exe, installed shareware 1.11) + blood.zip (installer).
-Open: hardware (D810, P5PE-VM: list below); Blood on a real PC; VBE 1.2 banked copy games with /WATCH; Glide re-run
-on the patched host if anyone doubts it.
+Open: hardware FLIP checks (D810, P5PE-VM: list below); user 12/16: no game runs needed on hardware (Heretic, Quake,
+Duke SM2, Blood stay QEMU-only / Blood untested); VBE 1.2 banked copy games with /WATCH.
 Hardware steps (both PCs, MS-DOS mode, null-modem to the host, host logging with FRAMELOG HOST):
  1. Copy FRAMELOG\HDPMI\HDPMI32I.EXE over C:\HDPMI\HDPMI32I.EXE (keep HDPMI32I.OLD); boot SC55 as usual; FLIP 20 70
-    with plain FRAMELOG /COM:1 = same fps/0 lost as before (regression).
+    with plain FRAMELOG /COM:1 = same fps/0 lost as before, SC-55 music normal (regression).
  2. Reboot, FRAMELOG /COM:1 /WATCH; FRAMELOG /STATUS must show "/WATCH (gap 4 ms)", not "needs".
- 3. FLIP 20 35 10 C: frames = FLIP's count; Heretic -timedemo demo1: CSV frames vs "timed N gametics".
- 4. Quake: QUAKE +vid_mode 0 +timedemo demo1: CSV fps vs Quake's; Duke ScreenMode 2 + Blood ScreenMode 2 attract.
- 5. FRAMELOG /STATUS after each (hits/merged/skipped line), copy HDPMI32I.OLD back.
+ 3. FLIP 20 35 10 C: CSV frames = FLIP's count; send FRAMELOG /STATUS + CSVs; copy HDPMI32I.OLD back.
 
 ## 2026-12-16 NEXT: FRAPS vs FRAMELOG overhead (not started)
 
