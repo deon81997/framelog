@@ -17,7 +17,8 @@ The tabs
                MODE COM1:9600,N,8,1 and ECHO HELLO > COM1 in plain DOS.
   Card test    The video-card test (CARDS1/2/3.BAT, WIN98\CARDS98.BAT on
                the retro PC): give the PC's name, press the part, then
-               just press keys on the retro PC. It waits for each step.
+               start the batch on the retro PC. No keys: every step runs,
+               is named and logged by itself (Duke quits by itself).
   Batch        Several timedemos back to back, one CSV per run.
   Results      Every run with avg fps, 1% / 0.1% lows and slowest frame.
                Tick runs and press Compare; Build the Shootout report

@@ -17,7 +17,7 @@ mcopy -o -i $W/pm.img@@32256 "${HDPMI:-$W/hdpmi.stock}" ::/NUKEDSB/FILES/HDPMI/H
 mcopy -o -i $W/pm.img@@32256 $H/../output/framelog.exe $H/../output/flip.exe $H/../output/flwctl.exe $H/GAME.BAT ::/ || exit 2
 # C:\FRAMELOG = the release folder layout (WATCHTST.BAT)
 mmd -i $W/pm.img@@32256 ::/FRAMELOG ::/FRAMELOG/HDPMI 2>/dev/null
-mcopy -o -i $W/pm.img@@32256 $H/../output/framelog.exe $H/../output/flip.exe $H/../output/flwctl.exe $H/../../pack/WATCHTST.BAT ::/FRAMELOG/
+mcopy -o -i $W/pm.img@@32256 $H/../output/framelog.exe $H/../output/flip.exe $H/../output/flwctl.exe $H/../output/dukecfg.exe $H/../../pack/WATCHTST.BAT $H/../../pack/CARDS1.BAT $H/../../pack/CARDS2.BAT $H/../../pack/CARDS3.BAT ::/FRAMELOG/
 mcopy -o -i $W/pm.img@@32256 $H/../hdpmi/HDPMI32I.EXE ::/FRAMELOG/HDPMI/
 # configs: SB 220/7/1/5 (SBEMU default A220 I7 D1 H5), General MIDI on the MPU-401 330h (SC-55)
 printf '[Setup]\nSetupVersion = "1.3D"\n\n[Screen Setup]\nScreenMode = %s\nScreenWidth = %s\nScreenHeight = %s\n\n[Sound Setup]\nFXDevice = %s\nMusicDevice = %s\nFXVolume = 220\nMusicVolume = 200\nNumBits = 16\nMixRate = 22000\nNumChannels = 2\nNumVoices = 8\nSoundToggle = 1\nMusicToggle = 1\nVoiceToggle = 1\nAmbienceToggle = 1\nReverseStereo = 0\nBlasterAddress = 0x220\nBlasterInterrupt = 7\nBlasterDma8 = 1\nBlasterDma16 = 5\nBlasterType = 6\nBlasterEmu = 0x620\nMidiPort = 0x330\n\n[Comm Setup]\nUserPath = ""\nRTSName = "DUKE.RTS"\n' "${DUKEMODE:-2}" "${DUKEW:-320}" "${DUKEH:-200}" "${DUKEFX:-0}" "${DUKEMUS:-4}" | sed 's/$/\r/' > $W/DUKE3D.CFG
@@ -38,7 +38,8 @@ if [ "${ENG:-86box}" = qemu ]; then   # ENG=qemu: QEMU pentium3 + AC97 (CPU data
   port=$((21000 + RANDOM % 2000))
   $MUX/common/run.sh -t $((SECS + ${BOOT:-60})) -k -s $W/$L.png $W/pm.img $W/T.BAT -- -chardev socket,id=c1,host=127.0.0.1,port=$port,server=on,wait=off -serial chardev:c1 > $W/$L.result 2>&1 &
   rp=$!
-  for i in $(seq 100); do sleep 0.3; python3 $SB/fllog.py socket://127.0.0.1:$port -o $W/$L.csv --seconds $((SECS + ${BOOT:-60} - 5)) --label "qemu-$L" -q 2> $W/$L.fllog && break
+  OUTA="-o $W/$L.csv"; [ -n "${SUITE:-}" ] && { rm -rf $W/$L; OUTA="--suite $SUITE -o $W/$L"; }   # SUITE=ini: host suite (card test)
+  for i in $(seq 100); do sleep 0.3; python3 $SB/fllog.py socket://127.0.0.1:$port $OUTA --seconds $((SECS + ${BOOT:-60} - 5)) --label "qemu-$L" -q 2> $W/$L.fllog && break
     grep -q "Connection refused\|could not open" $W/$L.fllog || break; done
 else
 $MUX/common/run.sh -e 86box -c $W/vm/86box.cfg -t $((SECS + 90)) -k -s $W/$L.png $W/pm.img $W/T.BAT > $W/$L.result 2>&1 &
@@ -47,5 +48,6 @@ $MUX/common/run.sh -e 86box -c $W/vm/86box.cfg -t $((SECS + 90)) -k -s $W/$L.png
 fi
 wait $rp; pkill -f "socat.*vcom1"
 d=$(sed -n 's/^work dir: //p' $W/$L.result); [ -n "$d" ] && { for f in FLST.TXT FLOUT.TXT SBOUT.TXT SC55/SBLOG.TXT MEM.TXT GOUT.TXT G/QUAKE/ID1/QCONSOLE.LOG FLRES/WATCH.TXT FLRES/W0.TXT FLRES/WLOAD.TXT FLRES/WHOST.TXT; do mcopy -o -i $d/disk.img@@32256 ::/$f $W/$L-$(basename $f) 2>/dev/null; done; rm -rf $d; }
+[ -n "${SUITE:-}" ] && { ls $W/$L; for f in $W/$L/*.csv; do python3 $SB/flstats.py $f | tail -1; done; exit 0; }
 python3 $SB/flstats.py $W/$L.csv --skip ${SKIP:-0} --png $W/$L-graph.png
 grep "^#" $W/$L.csv | tr '\n' ' '; echo

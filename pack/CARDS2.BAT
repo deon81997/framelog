@@ -1,7 +1,7 @@
 @ECHO OFF
 REM CARDS2.BAT [DUKEDIR] [FRAMELOGDIR] - FRAMELOG video-card test, part 2: FLIP V with FRAMELOG /3DA (vsync)
 REM Boot to MS-DOS (no SBEMU needed), then CARDS2. On the host PC: HOST\CARDS.BAT, part 2.
-REM Defaults C:\DUKE3D and C:\FRAMELOG. Results: C:\FLRES. Press a key at each step when the host says "waiting".
+REM Defaults C:\DUKE3D and C:\FRAMELOG. Results: C:\FLRES. No keys: start the host part first, every step runs and is logged by itself.
 SET DUKE=%1
 IF "%DUKE%"=="" SET DUKE=C:\DUKE3D
 SET FL=%2
@@ -15,12 +15,14 @@ IF NOT EXIST %FL%\HDPMI32I.EXE IF EXIST C:\NUKEDSB\HDPMI32I.EXE C:\NUKEDSB\HDPMI
 %FL%\FRAMELOG /3DA > C:\FLRES\LOAD2.TXT
 IF ERRORLEVEL 1 GOTO loadfail
 %FL%\FRAMELOG /STATUS > C:\FLRES\LOAD2S.TXT
+ECHO Start the host part now if it is not running (FRAMELOG HOST: Card test).
+%FL%\FRAMELOG /WAIT
 ECHO.
 ECHO Step 1 of 1: FLIP 20 35 10 V (waits for the retrace, 20 seconds)
-ECHO   Wait until the host window says "waiting for step", then
-IF "%FLNOPAUSE%"=="" PAUSE
+%FL%\FRAMELOG /NEXT:flipv-3da
 %FL%\FLIP 20 35 10 V > C:\FLRES\FLIPV.TXT
 %FL%\FRAMELOG /STATUS > C:\FLRES\S5.TXT
+%FL%\FRAMELOG /END
 ECHO.
 IF NOT EXIST C:\FLRES\S4.TXT GOTO done2
 FIND "window bank switches" C:\FLRES\S4.TXT > NUL

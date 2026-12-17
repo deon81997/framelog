@@ -11,6 +11,10 @@ each frame is the timestamp. It needs the `HDPMI32I.EXE` in the new `FRAMELOG\HD
 HDPMI32i plus a small FRAMELOG addition (source, diff and licence included). SBEMU and the SC-55 run on it; for
 everything else the stock HDPMI32i is the same. Tested in QEMU so far; real hardware wanted. See [[DOS FRAMELOG]].
 
+**No more keys in the tests.** `WATCHTST` checks `/WATCH` in about a minute and prints PASS or FAIL. The card test
+(CARDS1/2/3) no longer waits for a key at each step: start the part on the host, then the batch; every step is named and
+logged by itself, and Duke quits by itself (`FRAMELOG /NEXT`, `/WAIT`, `/QUIT`, `/END`).
+
 ## test14 (December 16, 2026)
 
 **FRAMELOG Host: no more command lines on the host PC.** Double-click `FRAMELOG HOST.BAT` and every host tool opens in

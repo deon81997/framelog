@@ -1,6 +1,7 @@
 @echo off
 rem CARDS.BAT - host side of the FRAMELOG video-card test (retro PC: FRAMELOG\CARDS1/2/3.BAT, WIN98\CARDS98.BAT).
-rem Keep it in HOST\command-line. CSVs go to results\<PC name>\. One window per part; it waits for each step itself.
+rem Keep it in HOST\command-line. CSVs go to results\<PC name>\<PC name>-<step>.csv. Start the part here first, then
+rem the batch on the retro PC: every step runs and is logged by itself (no keys).
 cd /d "%~dp0.."
 set PY=python
 py -3 -c "" >nul 2>&1 && set PY=py -3
@@ -19,17 +20,25 @@ echo   4 = Windows 98 (retro PC: double-click WIN98\CARDS98.BAT)    Q = quit
 set P=
 set /p P=Part? 
 if /i "%P%"=="q" goto end
-if "%P%"=="1" for %%s in (flip flipb duke-320x200 duke-640x480) do call :one %%s
-if "%P%"=="2" for %%s in (flipv-3da) do call :one %%s
-if "%P%"=="3" for %%s in (duke-640x480-bank flipk-bank) do call :one %%s
+if "%P%"=="1" call :dos 1 flip flipb duke-320x200 duke-640x480
+if "%P%"=="2" call :dos 2 flipv-3da
+if "%P%"=="3" call :dos 3 duke-640x480-bank flipk-bank
 if "%P%"=="4" call :w98
 goto menu
-:one
+:dos
+set N=%1
+(echo [suite]& echo name = %PC%-dos%1& echo gap = 0& echo min_frames = 30& echo idle = 120& echo prefix = %PC%) > results\%PC%\cards%1.ini
+:dossec
+shift
+if "%1"=="" goto dosrun
+echo [%1]>> results\%PC%\cards%N%.ini
+goto dossec
+:dosrun
 echo.
-echo ===== waiting for step "%1": now press a key on the retro PC =====
-%PY% app\fllog.py %PORT% -o "results\%PC%\%PC%-%1.csv" --label "%PC%-%1" --idle 15
+echo ===== logging DOS part %N%: now run CARDS%N% on the retro PC (CD \FRAMELOG, CARDS%N%). Every step runs by itself. =====
+%PY% app\fllog.py %PORT% --suite results\%PC%\cards%N%.ini -o results\%PC%
 if errorlevel 2 echo The port did not open or no byte came: run LINKTEST.BAT, see HOST.TXT "No bytes".& pause
-if exist "results\%PC%\%PC%-%1.csv" %PY% app\flstats.py "results\%PC%\%PC%-%1.csv"
+for %%f in (results\%PC%\%PC%-*.csv) do %PY% app\flstats.py "%%f"
 exit /b
 :w98
 (echo [suite]& echo name = %PC%-win98& echo gap = 0& echo min_frames = 30& echo [r1]& echo [r2]& echo [r3]& echo [r4]& echo [r5]& echo [r6]) > results\%PC%\cards98.ini

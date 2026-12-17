@@ -33,6 +33,7 @@ You'll rarely need more than `/COM`, but here's the full list:
 | `/NOVESA` | Leave VESA alone. Try this if a VESA game or UNIVBE acts up with FRAMELOG loaded. |
 | `/NOMETA` | Don't send the run info (card, resolution, CPU...). |
 | `/NOGLIDE` | Leave 3dfx Glide games alone (see "DOS Glide games" below). |
+| `/NEXT[:name]`, `/END`, `/WAIT[:s]`, `/QUIT:s` | For batch files, so a test runs with no keys: start the next run (named `name` on the host), end the run, wait until the host logs, and type Esc, Q, Y into the game after `s` seconds (quits Duke 3D). The card test uses them. |
 | `/STATUS` | Show what the loaded copy has seen so far: flips, frames, lost frames, bytes sent, bytes from the host, VESA calls, bank switches, run info blocks and so on. It also hints when a game needs `/BANK`. |
 
 ## DOS Glide (3dfx) games

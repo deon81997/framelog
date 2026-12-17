@@ -117,6 +117,7 @@ static int meta_build(void)
     }
     flm_name(name, vm, bm, unch, m.text);
     tl = flm_mode_text(meta_txt, tl, FLM_TEXT, ok ? &m : 0, name);
+    if (St.step[0]) tl = flm_add(meta_txt, tl, FLM_TEXT, "game", St.step);   /* /NEXT:name (card-test step) */
     return flm_encode(meta_txt, tl, meta_rec, sizeof meta_rec);
 }
 
@@ -147,9 +148,28 @@ static void stop_log(void)
     St.logging = 0;
 }
 
+static void frames_out(uint64_t before);
+static void quit_tick(void);
+
+/* /NEXT, /END from a batch file: frames from before the request belong to the old run; then E (+ H M B for /NEXT,
+ * B at the request time, frames after it stay queued). Not logging (host not started, no /AUTO): only the name. */
+static void do_cmd(void)
+{
+    uint32_t c = St.cmd;
+    uint64_t t = ((uint64_t)St.cmd_hi << 32) | St.cmd_lo;
+    St.cmd = 0;
+    if (!St.logging) return;
+    frames_out(t);
+    while (rtail != rhead && ring[rtail & (FL_RINGN - 1)] < t) { rtail++; St.lost++; }   /* no room left: lost */
+    stop_log();
+    if (c == 1) { uint32_t keep = rtail; start_log(t); rtail = keep; St.nexts++; }
+}
+
 /* host bytes + ring -> records -> UART, at most one FIFO load (called from the trap only) */
 static void pump(void)
 {
+    if (St.cmd) do_cmd();
+    if (St.quit_lo | St.quit_hi) quit_tick();
     uint8_t lsr = inportb(U.base + 5);
     while (lsr & 0x01) {             /* host commands, all bytes in the RX FIFO, in order */
         uint8_t c = inportb(U.base);
@@ -159,7 +179,15 @@ static void pump(void)
         lsr = inportb(U.base + 5);
     }
     if (meta_dirty && St.logging && UART_RING - (U.head - U.tail) >= FLM_MAXREC) { meta_dirty = 0; put_meta(); }
-    while (St.logging && !meta_dirty && rtail != rhead && UART_RING - (U.head - U.tail) >= 16) {   /* frames wait for a pending M */
+    frames_out(~0ull);
+    if ((lsr & 0x20) && U.head != U.tail) St.sent += uart_pump(&U);
+}
+
+/* queued flip times older than `before` -> F/G records (as far as the UART ring has room) */
+static void frames_out(uint64_t before)
+{
+    while (St.logging && !meta_dirty && rtail != rhead && UART_RING - (U.head - U.tail) >= 16
+           && ring[rtail & (FL_RINGN - 1)] < before) {   /* frames wait for a pending M */
         uint64_t t = ring[rtail++ & (FL_RINGN - 1)], d = t - prev_frame;
         prev_frame = t;
         if (lost_pending) { put_rec('D', &lost_pending, 4); lost_pending = 0; }
@@ -167,12 +195,33 @@ static void pump(void)
         if (d >> 32) { struct __attribute__((packed)) { uint16_t f; uint64_t d; } g = { f, d }; put_rec('G', &g, 10); }
         else { struct __attribute__((packed)) { uint16_t f; uint32_t d; } r = { f, (uint32_t)d }; put_rec('F', &r, 6); }
     }
-    if ((lsr & 0x20) && U.head != U.tail) St.sent += uart_pump(&U);
+}
+
+/* /QUIT:s - type keys into the game through the keyboard controller (8042 command D2h: the byte arrives as if from
+ * the keyboard, IRQ 1, the game's own handler reads it). Default Esc, Q, Y (Duke 3D, Blood, ROTT: menu, quit, yes),
+ * make + break, one key every 0.6 s so menus can open. Runs in the trap: the game must flip pages meanwhile. */
+static const uint8_t quit_keys[] = { 0x01, 0x10, 0x15 };
+static int kbc_wait(void) { for (int i = 0; i < 20000; i++) if (!(inportb(0x64) & 2)) return 1; return 0; }
+static void kbc_key(uint8_t sc)
+{
+    if (kbc_wait()) { outportb(0x64, 0xD2); if (kbc_wait()) outportb(0x60, sc); }
+}
+static void quit_tick(void)
+{
+    uint64_t due = ((uint64_t)St.quit_hi << 32) | St.quit_lo, now = rdtsc();
+    if (now < due) return;
+    uint32_t k = St.quit_n;
+    if (k >= 2 * sizeof quit_keys) { St.quit_lo = St.quit_hi = 0; return; }
+    kbc_key((k & 1) ? (uint8_t)(quit_keys[k / 2] | 0x80) : quit_keys[k / 2]);
+    St.quit_n = k + 1; St.keys++;
+    due = now + ((k & 1) ? St.tsc_hz / 5 * 3 : St.tsc_hz / 10);   /* key down 0.1 s, then 0.6 s to the next key */
+    St.quit_lo = (uint32_t)due; St.quit_hi = (uint32_t)(due >> 32);
 }
 
 #define FL_PMMAGIC 0x464Cu           /* EAX >> 16 of the VBE PM thunk's IN 3D4h (see vbepm_cb) */
 static void vesa_flip(void);
 static void gl_flip(void);
+#define FL_CMAGIC 0x4643u           /* 'FC' = EAX >> 16 of FRAMELOG /NEXT /END's IN 3D4h: run pump() now */
 #define FL_GLMAGIC 0x474Cu           /* 'GL' = EAX >> 16 of the Glide grBufferSwap thunk's IN 3D4h (glide/glhook.c) */
 
 static void frame_push(uint64_t now)
@@ -230,6 +279,7 @@ static uint32_t crtc_trap(uint32_t port, uint32_t val, uint32_t out)
         if (port == 0x3D4 && (val >> 16) == FL_PMMAGIC && St.vesa) vesa_flip();   /* VBE PM SetDisplayStart thunk */
         else if (port == 0x3D4 && (val >> 16) == FL_GLMAGIC && St.glide) gl_flip();   /* Glide grBufferSwap thunk */
         else if (port == 0x3D4 && (val >> 16) == FL_WMAGIC && St.watch == 1) watch_hit();   /* /WATCH host callback */
+        else if (port == 0x3D4 && (val >> 16) == FL_CMAGIC) pump();   /* a second FRAMELOG: /NEXT, /END, flush */
         return v;
     }
     uint8_t v = (uint8_t)val;
@@ -476,12 +526,14 @@ static void meta_init(void)
     meta_prelen = flm_add(meta_pre, meta_prelen, FLM_TEXT, "cpu", cpu);
 }
 
+static uint32_t res_lin;              /* linear address of the resident's FLSTATE (find_resident) */
 static int find_resident(FLSTATE *out)
 {   /* the DOS block holds our state's linear address; read it through a descriptor of our own */
     if (_farpeekw(_dos_ds, 0x4F2) != FL_SIG) return 0;
     uint32_t blk = (uint32_t)_farpeekw(_dos_ds, 0x4F0) << 4;
     if (_farpeekl(_dos_ds, blk) != FL_MAGIC) return 0;
     uint32_t lin = _farpeekl(_dos_ds, blk + 4);
+    res_lin = lin;
     int sel = __dpmi_allocate_ldt_descriptors(1);
     if (sel < 0) return 0;
     __dpmi_set_segment_base_address(sel, lin); __dpmi_set_segment_limit(sel, sizeof(FLSTATE) - 1);
@@ -489,6 +541,27 @@ static int find_resident(FLSTATE *out)
     __dpmi_free_ldt_descriptor(sel);
     return 1;
 }
+
+/* write part of the resident's FLSTATE (a second FRAMELOG run: /NEXT, /END, /QUIT) */
+static void res_write(uint32_t off, const void *p, uint32_t n)
+{
+    int sel = __dpmi_allocate_ldt_descriptors(1);
+    if (sel < 0) return;
+    __dpmi_set_segment_base_address(sel, res_lin); __dpmi_set_segment_limit(sel, sizeof(FLSTATE) - 1);
+    movedata(_my_ds(), (unsigned)p, sel, off, n);
+    __dpmi_free_ldt_descriptor(sel);
+}
+/* let the resident run its pump now (IN 3D4h with EAX = 'FC' << 16, trapped), 100 times 2 ms apart: sends the
+ * end of the run and the next run's header without waiting for the game's first flip */
+static void res_nudge_n(int n)
+{
+    for (int i = 0; i < n; i++) {
+        uint32_t a = (uint32_t)FL_CMAGIC << 16;
+        asm volatile("inb %%dx, %%al" : "+a"(a) : "d"(0x3D4));
+        uint64_t w = rdtsc() + St.tsc_hz / 500; while (rdtsc() < w) ;
+    }
+}
+static void res_nudge(void) { res_nudge_n(100); }
 
 static void usage(void)
 {
@@ -503,16 +576,26 @@ static void usage(void)
          "  /NOMETA: send no metadata (gpu, driver, cpu, resolution: 'M' records after the header)\n"
          "  /NOGLIDE: don't hook INT 21h (DOS Glide: GLIDE2X.OVL's grBufferSwap = a frame by default)\n"
          "FRAMELOG /STATUS                       - counters of the loaded copy\n"
+         "FRAMELOG /NEXT[:name]                  - batch files: end the current run, start the next one (name = its game=)\n"
+         "FRAMELOG /END                          - batch files: end the current run\n"
+         "FRAMELOG /WAIT[:s]                     - batch files: wait until the host logs (default 120 s; ERRORLEVEL 1 = it didn't)\n"
+         "FRAMELOG /QUIT:s                       - batch files: s seconds from now type Esc, Q, Y into the game (quit Duke 3D)\n"
          "Start/stop logging from the host PC (serial-bench: fllog.py). Needs HDPMI32i.");
 }
 
 int main(int argc, char **argv)
 {
-    const char *com = "COM1"; int autostart = 0, status = 0, novesa = 0, noglide = 0, bank = 0;
+    const char *com = "COM1"; int autostart = 0, status = 0, novesa = 0, noglide = 0, bank = 0, cmd = 0, quit_s = -1, wait_s = 0;
+    const char *stepname = "";
     for (int i = 1; i < argc; i++) {
         if (!strncasecmp(argv[i], "/COM:", 5)) com = argv[i] + 5;
         else if (!strcasecmp(argv[i], "/AUTO")) autostart = 1;
         else if (!strcasecmp(argv[i], "/STATUS")) status = 1;
+        else if (!strncasecmp(argv[i], "/NEXT", 5) && (argv[i][5] == 0 || argv[i][5] == ':')) { cmd = 1; if (argv[i][5]) stepname = argv[i] + 6; }
+        else if (!strcasecmp(argv[i], "/END")) cmd = 2;
+        else if (!strncasecmp(argv[i], "/WAIT", 5) && (argv[i][5] == 0 || argv[i][5] == ':')) {
+            wait_s = argv[i][5] ? atoi(argv[i] + 6) : 120; if (wait_s < 1 || wait_s > 3600) { usage(); return 1; } }
+        else if (!strncasecmp(argv[i], "/QUIT:", 6)) { quit_s = atoi(argv[i] + 6); if (quit_s < 1 || quit_s > 3600) { usage(); return 1; } }
         else if (!strcasecmp(argv[i], "/NOVESA")) novesa = 1;
         else if (!strcasecmp(argv[i], "/BANK")) bank = 1;
         else if (!strcasecmp(argv[i], "/NOMETA")) nometa = 1;
@@ -528,10 +611,37 @@ int main(int argc, char **argv)
         else { usage(); return 1; }
     }
     FLSTATE r;
+    if ((cmd || quit_s > 0 || wait_s) && !find_resident(&r)) { puts("FRAMELOG is not loaded."); return 1; }
+    if (wait_s) {   /* let the resident read the host's S (it only reads the UART in a trap) until it logs */
+        St.tsc_hz = r.tsc_hz;
+        uint64_t end = rdtsc() + (uint64_t)wait_s * r.tsc_hz;
+        if (!r.logging) printf("FRAMELOG: waiting up to %d s for the host PC to start logging ...\n", wait_s);
+        while (!r.logging && rdtsc() < end) { res_nudge_n(25); find_resident(&r); }
+        if (!r.logging) { puts("FRAMELOG: the host PC did not start logging (cable? host program?) - going on anyway."); return 1; }
+        return 0;
+    }
+    if (cmd || quit_s > 0) {
+        St.tsc_hz = r.tsc_hz;
+        if (cmd == 1) { char nm[16] = {0}; strncpy(nm, stepname, sizeof nm - 1); res_write(offsetof(FLSTATE, step), nm, sizeof nm); }
+        if (quit_s > 0) {
+            uint64_t due = rdtsc() + (uint64_t)quit_s * r.tsc_hz;
+            uint32_t q[3] = { (uint32_t)due, (uint32_t)(due >> 32), 0 };
+            res_write(offsetof(FLSTATE, quit_lo), q, sizeof q);
+        }
+        if (cmd) {
+            uint64_t t = rdtsc();
+            uint32_t c[3] = { 0, (uint32_t)t, (uint32_t)(t >> 32) };
+            res_write(offsetof(FLSTATE, cmd_lo), &c[1], 8);
+            c[0] = (uint32_t)cmd; res_write(offsetof(FLSTATE, cmd), c, 4);   /* last: the trap acts on cmd */
+            res_nudge();
+        }
+        return 0;
+    }
     if (find_resident(&r)) {
         if (!status) { printf("FRAMELOG is already loaded (COM %lX). FRAMELOG /STATUS shows its counters.\n", (unsigned long)r.base); return 1; }
         printf("FRAMELOG %s: UART %lX %lu baud, TSC %lu Hz, %s, %s\n", FL_VER, (unsigned long)r.base, (unsigned long)r.baud,
                (unsigned long)r.tsc_hz, r.mode3da ? "/3DA vsync mode" : "page-flip mode", r.logging ? "LOGGING" : "idle (waiting for the host's S)");
+        if (r.nexts || r.keys || r.step[0]) printf("  batch: /NEXT runs %lu (now \"%.15s\"), /QUIT keys typed %lu\n", (unsigned long)r.nexts, r.step, (unsigned long)r.keys);
         printf("  flips seen %lu, frames logged %lu, lost %lu, bytes sent %lu, record drops %lu, host bytes %lu, starts %lu, trap calls %lu\n",
                (unsigned long)r.flips, (unsigned long)r.frames, (unsigned long)r.lost, (unsigned long)r.sent,
                (unsigned long)r.txlost, (unsigned long)r.rx, (unsigned long)r.starts, (unsigned long)r.traps);

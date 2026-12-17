@@ -23,5 +23,10 @@ typedef struct {
     uint32_t watch, watch_ms;                      /* /WATCH: 1 on, 2 asked but no FRAMELOG HDPMI32i; quiet gap in ms */
     volatile uint32_t watch_calls, watch_frames, watch_flipwin, watch_arms;   /* callbacks, frames, ignored (flips win), re-arms */
     volatile uint32_t watch_lin[4], watch_bytes;    /* armed linear addresses (0 = off), visible bytes of the layout */
+    /* set by a second FRAMELOG run (batch files, no keys): /NEXT[:name], /END, /QUIT:s; done in the next trap */
+    volatile uint32_t cmd, cmd_lo, cmd_hi;          /* 1 = next run, 2 = end the log; TSC when it was asked */
+    volatile uint32_t quit_lo, quit_hi, quit_n;     /* /QUIT: TSC of the first key (0 = off), keys typed so far */
+    volatile uint32_t nexts, keys;                  /* /NEXT runs started, keys typed (/QUIT) */
+    char step[16];                                  /* /NEXT:name -> game=name in the run info */
 } FLSTATE;
 #endif

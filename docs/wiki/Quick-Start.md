@@ -46,8 +46,10 @@ The card test runs every check from my emulator tests on your own PC, and you ne
    Run **`CARDS3`** only if CARDS2 tells you to (that's for older cards that draw in banks).
 3. In Windows 98: pick part 4 on the host, then double-click **`WIN98\CARDS98.BAT`**.
 
-Each step waits for a key press on the retro PC. When Duke Nukem 3D is running, press Esc, Q, Y after about a minute.
-Duke's screen mode is set for you and put back afterwards. The CSVs end up in `results\<PC name>\` on the host, and
+Since test15 there are no keys to press: start the part on the host first, and the retro PC's batch waits for it, runs
+every step and names it for the host by itself. Duke Nukem 3D quits by itself after about a minute (FRAMELOG types
+Esc, Q, Y for you; if Duke shows no frames at all it can't, so press them yourself). The reboots between CARDS1,
+CARDS2 and CARDS3 stay: those parts load FRAMELOG with different options. Duke's screen mode is set for you and put back afterwards. The CSVs end up in `results\<PC name>\` on the host, and
 the retro PC's files in `C:\FLRES`. Send me both folders.
 
 The batch files look for `HDPMI32I.EXE` in the FRAMELOG folder, `C:\HDPMI`, `C:\SC55` or `C:\NUKEDSB`, and for Duke

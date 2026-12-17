@@ -1,7 +1,7 @@
 @ECHO OFF
 REM CARDS1.BAT [DUKEDIR] [FRAMELOGDIR] - FRAMELOG video-card test, part 1: FLIP, VESA FLIP, Duke 320x200 and 640x480
 REM Boot to MS-DOS (no SBEMU needed), then CARDS1. On the host PC: HOST\CARDS.BAT, part 1.
-REM Defaults C:\DUKE3D and C:\FRAMELOG. Results: C:\FLRES. Press a key at each step when the host says "waiting".
+REM Defaults C:\DUKE3D and C:\FRAMELOG. Results: C:\FLRES. No keys: start the host part first, every step runs and is logged by itself.
 SET DUKE=%1
 IF "%DUKE%"=="" SET DUKE=C:\DUKE3D
 SET FL=%2
@@ -15,41 +15,42 @@ IF NOT EXIST %FL%\HDPMI32I.EXE IF EXIST C:\NUKEDSB\HDPMI32I.EXE C:\NUKEDSB\HDPMI
 %FL%\FRAMELOG  > C:\FLRES\LOAD.TXT
 IF ERRORLEVEL 1 GOTO loadfail
 %FL%\FRAMELOG /STATUS > C:\FLRES\LOADS.TXT
+ECHO Start the host part now if it is not running (FRAMELOG HOST: Card test).
+%FL%\FRAMELOG /WAIT
 ECHO.
 ECHO Step 1 of 4: FLIP 20 70 (20 seconds)
-ECHO   Wait until the host window says "waiting for step", then
-IF "%FLNOPAUSE%"=="" PAUSE
+%FL%\FRAMELOG /NEXT:flip
 %FL%\FLIP 20 70 > C:\FLRES\FLIP.TXT
 %FL%\FRAMELOG /STATUS > C:\FLRES\S1.TXT
 ECHO.
 ECHO Step 2 of 4: FLIP 20 70 10 B (VESA, 20 seconds)
-ECHO   Wait until the host window says "waiting for step", then
-IF "%FLNOPAUSE%"=="" PAUSE
+%FL%\FRAMELOG /NEXT:flipb
 %FL%\FLIP 20 70 10 B > C:\FLRES\FLIPB.TXT
 %FL%\FRAMELOG /STATUS > C:\FLRES\S2.TXT
 IF NOT EXIST %DUKE%\DUKE3D.EXE GOTO noduke
 ECHO.
-ECHO Step 3 of 4: Duke 3D 320x200 (ScreenMode 0). It plays its demo: after about a minute press Esc, Q, Y.
-ECHO   Wait until the host window says "waiting for step", then
-IF "%FLNOPAUSE%"=="" PAUSE
+ECHO Step 3 of 4: Duke 3D 320x200 (ScreenMode 0). It plays its demo and quits by itself after a minute.
+%FL%\FRAMELOG /NEXT:duke-320x200
 %FL%\DUKECFG %DUKE% 0 320 200
 C:
 CD %DUKE%
+IF "%FLNODUKE%"=="" %FL%\FRAMELOG /QUIT:60
 IF "%FLNODUKE%"=="" DUKE3D.EXE
 CD \
 %FL%\DUKECFG %DUKE% /RESTORE > NUL
 %FL%\FRAMELOG /STATUS > C:\FLRES\S3.TXT
 ECHO.
-ECHO Step 4 of 4: Duke 3D 640x480 (ScreenMode 1). It plays its demo: after about a minute press Esc, Q, Y.
-ECHO   Wait until the host window says "waiting for step", then
-IF "%FLNOPAUSE%"=="" PAUSE
+ECHO Step 4 of 4: Duke 3D 640x480 (ScreenMode 1). It plays its demo and quits by itself after a minute.
+%FL%\FRAMELOG /NEXT:duke-640x480
 %FL%\DUKECFG %DUKE% 1 640 480
 C:
 CD %DUKE%
+IF "%FLNODUKE%"=="" %FL%\FRAMELOG /QUIT:60
 IF "%FLNODUKE%"=="" DUKE3D.EXE
 CD \
 %FL%\DUKECFG %DUKE% /RESTORE > NUL
 %FL%\FRAMELOG /STATUS > C:\FLRES\S4.TXT
+%FL%\FRAMELOG /END
 ECHO.
 ECHO Part 1 done. Reboot to MS-DOS and run CARDS2.
 GOTO end

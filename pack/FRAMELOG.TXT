@@ -37,6 +37,14 @@ OPTIONS
   FRAMELOG /NOMETA          send no run info (see RUN INFO below)
   FRAMELOG /NOGLIDE         do not watch DOS Glide games (INT 21h is
                             then left alone; see DOS GLIDE below)
+  FRAMELOG /NEXT[:name]     for batch files: end the current run and
+                            start the next one, named name on the host
+  FRAMELOG /END             for batch files: end the current run
+  FRAMELOG /WAIT[:s]        for batch files: wait until the host logs
+                            (default 120 s)
+  FRAMELOG /QUIT:s          for batch files: s seconds from now, type
+                            Esc, Q, Y into the game (quits Duke 3D; the
+                            game must be showing frames)
   FRAMELOG /STATUS          counters of the loaded copy (flips, frames,
                             lost, bytes sent, host bytes, starts, traps,
                             VESA display-start calls, bank switches
@@ -208,9 +216,12 @@ CARD TEST BATCHES (test13: test your own card, no typing)
     CD \FRAMELOG, CARDS1    FLIP, VESA FLIP, Duke 320x200 + 640x480
     reboot, CARDS2           FLIP V with /3DA (it says if you need CARDS3)
     reboot, CARDS3           /BANK: Duke 640x480 + FLIP K (banked cards)
-  Press a key when the host says "waiting for step"; in Duke press Esc,
-  Q, Y after about a minute. DUKECFG.EXE sets Duke's screen mode for each
-  step and puts your DUKE3D.CFG back afterwards. Results: C:\FLRES.
+  No keys (test15): start the part on the host first; the batch waits
+  for it (up to 2 minutes), then runs and names every step by itself
+  and Duke quits by itself after a minute (FRAMELOG types Esc, Q, Y).
+  DUKECFG.EXE sets Duke's screen mode for each step and puts your
+  DUKE3D.CFG back afterwards. Results: C:\FLRES. If Duke shows no
+  frames at all, FRAMELOG can't type for it: press Esc, Q, Y yourself.
   Windows 98: double-click WIN98\CARDS98.BAT (host part 4 first).
 
 VIDEO CARDS (86Box, Pentium II 450, test12)

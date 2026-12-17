@@ -1,5 +1,21 @@
 # HANDOFF — FRAMELOG
 
+## 2026-12-17 No keys: WATCHTST + card test fully automatic (branch claude/sleepy-goodall-swbuiv)
+
+User: every manual command automatic where possible.
+- pack/WATCHTST.BAT: loads FRAMELOG\HDPMI\HDPMI32I.EXE + FRAMELOG /WATCH /AUTO, FLIP 20 70 + FLIP 20 35 10 C, FLWCTL CHECK
+  PASS/FAIL (flips -2..+2+1%, /WATCH +-2), C:\FLRES\WATCH.TXT. QEMU PASS/PASS; stock host first -> clear stop (FLWCTL exit 2).
+- FRAMELOG /NEXT[:name] /END /WAIT[:s] /QUIT:s (second FRAMELOG run writes FLSTATE cmd/step/quit_*, then IN 3D4h with
+  EAX='FC'<<16 x100 = the resident's pump runs now: old-run frames out, E, H M(game=name) B at the request time).
+  /QUIT types Esc,Q,Y via 8042 D2h from the trap (needs the game's flips/traps: a step with no frames still needs keys).
+- CARDS1/2/3: PAUSE -> FRAMELOG /NEXT:<step>, /WAIT after load, /QUIT:60 before DUKE3D, /END at the end. Host: CARDS.BAT
+  and FRAMELOG HOST card test = one fllog --suite per part (gap 0, idle 120, new suite key prefix=<pc>: files
+  <pc>-<game from the game PC>.csv, same names as before). serial-bench tests/test_suite prefix test.
+- QEMU rig (cards1 + SUITE): rig-flip 1280, rig-flipb 1274, rig-duke-320x200 1418 frames / 60.5 s (quit by itself), all
+  stop=marker, game= names right; Duke 640x480 on QEMU's VBE logs nothing (no flip/VESA call) so /QUIT never fired there.
+- Still manual: reboots between CARDS1/2/3 (/3DA and /BANK are load options; runtime switching = trap install from
+  the resident + vesastub flag, not done); Win98 CARDS98's final pause (just keeps the window).
+
 ## 2026-12-16 /WATCH done on branch claude/sleepy-goodall-swbuiv (not merged; QEMU-tested, hardware next)
 
 Copy-to-screen games (no flip, no VESA call, no retrace wait) log with `FRAMELOG /WATCH` + FRAMELOG's HDPMI32I.EXE.
