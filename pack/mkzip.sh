@@ -1,6 +1,6 @@
 #!/bin/sh
 # mkzip.sh [SUFFIX] - build release/FRAMELOG-<FL_VER><SUFFIX>.zip (e.g. ./pack/mkzip.sh -test1)
-#   FRAMELOG/ FRAMELOG.EXE FLIP.EXE FRAMELOG.TXT DUKECFG.EXE CARDS1-3.BAT (card test)   (game PC, DOS 8.3 names)
+#   FRAMELOG/ FRAMELOG.EXE FLIP.EXE FRAMELOG.TXT DUKECFG.EXE CARDS1-3.BAT (card test) WATCHTST.BAT FLWCTL.EXE (/WATCH test)   (game PC, DOS 8.3 names)
 #   FRAMELOG/HDPMI/ HDPMI32I.EXE (+ FRAMELOG write watches, for /WATCH) README.TXT FLWATCH.DIF FIXES.DIF BUILD.SH
 #   WIN98/    FRAMELOG.EXE FLHOOK.DLL FRAMEL98.TXT, TEST/ DDTEST DDDYN D3DTEST D3D8TEST D3D9TEST GLTEST G2TEST
 #   HOST/     "FRAMELOG HOST.BAT" (the GUI) HOST.TXT app/ command-line/ (host PC; pack/mkhost.sh)
@@ -20,7 +20,7 @@ NAME=FRAMELOG-$VER${1:-}
 ZIP=$ROOT/release/$NAME.zip
 HZIP=$ROOT/release/FRAMELOG-HOST-$VER${1:-}.zip
 
-make -C "$ROOT/dos" output/framelog.exe output/flip.exe output/dukecfg.exe
+make -C "$ROOT/dos" output/framelog.exe output/flip.exe output/dukecfg.exe output/flwctl.exe
 make -C "$ROOT/win98" check
 
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
@@ -28,7 +28,8 @@ mkdir -p "$TMP/FRAMELOG/HDPMI" "$TMP/WIN98/TEST" "$ROOT/release"
 cp "$ROOT/dos/output/framelog.exe" "$TMP/FRAMELOG/FRAMELOG.EXE"
 cp "$ROOT/dos/output/flip.exe" "$TMP/FRAMELOG/FLIP.EXE"
 cp "$ROOT/dos/output/dukecfg.exe" "$TMP/FRAMELOG/DUKECFG.EXE"
-for b in CARDS1 CARDS2 CARDS3; do cp "$ROOT/pack/$b.BAT" "$TMP/FRAMELOG/"; done
+cp "$ROOT/dos/output/flwctl.exe" "$TMP/FRAMELOG/FLWCTL.EXE"
+for b in CARDS1 CARDS2 CARDS3 WATCHTST; do cp "$ROOT/pack/$b.BAT" "$TMP/FRAMELOG/"; done
 cp "$ROOT/pack/CARDS98.BAT" "$TMP/WIN98/"
 cp "$ROOT/pack/FRAMELOG.TXT" "$TMP/FRAMELOG/FRAMELOG.TXT"
 H=$ROOT/dos/hdpmi; cp "$H/HDPMI32I.EXE" "$H/README.TXT" "$TMP/FRAMELOG/HDPMI/"

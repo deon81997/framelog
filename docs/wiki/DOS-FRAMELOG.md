@@ -113,6 +113,9 @@ port to trap there, so `/WATCH` (test15) watches the screen memory itself:
   instead of the stock one (`C:\FRAMELOG\HDPMI\HDPMI32I.EXE -r -x`, or copy it over `C:\HDPMI\HDPMI32I.EXE` and
   keep the old one), then `FRAMELOG /COM:1 /WATCH`. For everything else the stock HDPMI32i works the same.
   Without it, `/STATUS` says "/WATCH needs FRAMELOG's HDPMI32I.EXE" and FRAMELOG logs flips as before.
+- **Quick check, no typing:** boot to plain MS-DOS (no SC55, no HDPMI), then `CD \FRAMELOG` and `WATCHTST`. In about
+  a minute it loads FRAMELOG's HDPMI32i and `FRAMELOG /WATCH`, runs FLIP (page flips) and FLIP C (screen copies) and
+  prints PASS or FAIL for each (also in `C:\FLRES\WATCH.TXT`). Logging on the host is optional. Reboot afterwards.
 - Tested on QEMU (86Box only honours data watches in a `DEBUGREGS486` build): Heretic `-timedemo demo1` logs 2769
   frames for its 2760 timed tics; Quake 1.06 `+vid_mode 0 +timedemo demo1` logs 973 frames at 43.2 fps where Quake
   itself says 969 frames at 42.9 fps; Duke ScreenMode 2 about 29 fps with none lost; FLIP C logs every copy. Blood

@@ -43,11 +43,11 @@ ow-snapshot, 86Box source (cmake -DDEBUGREGS486=ON), quake106.zip (archive.org Q
 blood.exe emulated.zip (archive.org blood.exe, installed shareware 1.11) + blood.zip (installer).
 Open: hardware FLIP checks (D810, P5PE-VM: list below); user 12/16: no game runs needed on hardware (Heretic, Quake,
 Duke SM2, Blood stay QEMU-only / Blood untested); VBE 1.2 banked copy games with /WATCH.
-Hardware steps (both PCs, MS-DOS mode, null-modem to the host, host logging with FRAMELOG HOST):
- 1. Copy FRAMELOG\HDPMI\HDPMI32I.EXE over C:\HDPMI\HDPMI32I.EXE (keep HDPMI32I.OLD); boot SC55 as usual; FLIP 20 70
-    with plain FRAMELOG /COM:1 = same fps/0 lost as before, SC-55 music normal (regression).
- 2. Reboot, FRAMELOG /COM:1 /WATCH; FRAMELOG /STATUS must show "/WATCH (gap 4 ms)", not "needs".
- 3. FLIP 20 35 10 C: CSV frames = FLIP's count; send FRAMELOG /STATUS + CSVs; copy HDPMI32I.OLD back.
+Hardware steps (both PCs): boot plain MS-DOS (no SC55/HDPMI), CD \FRAMELOG, WATCHTST (12/17, fully automatic, ~1 min:
+loads FRAMELOG\HDPMI\HDPMI32I.EXE + FRAMELOG /WATCH /AUTO, FLIP 20 70 + FLIP 20 35 10 C, FLWCTL CHECK prints PASS/FAIL
+per test: flips = FLIP's count -2..+2+1% (FLIP exit / BIOS start writes), /WATCH = exact +-2); send C:\FLRES\WATCH.TXT.
+QEMU: patched host PASS/PASS (1274 -> 1282, 638 = 638); stock host loaded first -> stops with "already loaded" (FLWCTL
+exit 2; FIND did not work in the rig's DOS). Rig: game86.sh watchtst nofl (C:\FRAMELOG = release layout).
 
 ## 2026-12-16 NEXT: FRAPS vs FRAMELOG overhead (not started)
 

@@ -15,6 +15,10 @@ fi
 # HDPMI=path: this HDPMI32I.EXE replaces the pack's (SETUP copies it to C:\HDPMI); unset = the pack's own (stock)
 mcopy -o -i $W/pm.img@@32256 "${HDPMI:-$W/hdpmi.stock}" ::/NUKEDSB/FILES/HDPMI/HDPMI32I.EXE 2>/dev/null || { [ -n "${HDPMI:-}" ] && exit 2; }
 mcopy -o -i $W/pm.img@@32256 $H/../output/framelog.exe $H/../output/flip.exe $H/../output/flwctl.exe $H/GAME.BAT ::/ || exit 2
+# C:\FRAMELOG = the release folder layout (WATCHTST.BAT)
+mmd -i $W/pm.img@@32256 ::/FRAMELOG ::/FRAMELOG/HDPMI 2>/dev/null
+mcopy -o -i $W/pm.img@@32256 $H/../output/framelog.exe $H/../output/flip.exe $H/../output/flwctl.exe $H/../../pack/WATCHTST.BAT ::/FRAMELOG/
+mcopy -o -i $W/pm.img@@32256 $H/../hdpmi/HDPMI32I.EXE ::/FRAMELOG/HDPMI/
 # configs: SB 220/7/1/5 (SBEMU default A220 I7 D1 H5), General MIDI on the MPU-401 330h (SC-55)
 printf '[Setup]\nSetupVersion = "1.3D"\n\n[Screen Setup]\nScreenMode = %s\nScreenWidth = %s\nScreenHeight = %s\n\n[Sound Setup]\nFXDevice = %s\nMusicDevice = %s\nFXVolume = 220\nMusicVolume = 200\nNumBits = 16\nMixRate = 22000\nNumChannels = 2\nNumVoices = 8\nSoundToggle = 1\nMusicToggle = 1\nVoiceToggle = 1\nAmbienceToggle = 1\nReverseStereo = 0\nBlasterAddress = 0x220\nBlasterInterrupt = 7\nBlasterDma8 = 1\nBlasterDma16 = 5\nBlasterType = 6\nBlasterEmu = 0x620\nMidiPort = 0x330\n\n[Comm Setup]\nUserPath = ""\nRTSName = "DUKE.RTS"\n' "${DUKEMODE:-2}" "${DUKEW:-320}" "${DUKEH:-200}" "${DUKEFX:-0}" "${DUKEMUS:-4}" | sed 's/$/\r/' > $W/DUKE3D.CFG
 printf 'snd_musicdevice 6\nsnd_sfxdevice 3\nsnd_sbport 544\nsnd_sbirq 7\nsnd_sbdma 1\nsnd_mport 816\n' | sed 's/$/\r/' > $W/HERETIC.CFG
@@ -42,6 +46,6 @@ $MUX/common/run.sh -e 86box -c $W/vm/86box.cfg -t $((SECS + 90)) -k -s $W/$L.png
   python3 $SB/fllog.py /tmp/hcom1 -o $W/$L.csv --seconds $((SECS + 55)) --label "86box-PII450-$L" -q 2> $W/$L.fllog
 fi
 wait $rp; pkill -f "socat.*vcom1"
-d=$(sed -n 's/^work dir: //p' $W/$L.result); [ -n "$d" ] && { for f in FLST.TXT FLOUT.TXT SBOUT.TXT SC55/SBLOG.TXT MEM.TXT GOUT.TXT G/QUAKE/ID1/QCONSOLE.LOG; do mcopy -o -i $d/disk.img@@32256 ::/$f $W/$L-$(basename $f) 2>/dev/null; done; rm -rf $d; }
+d=$(sed -n 's/^work dir: //p' $W/$L.result); [ -n "$d" ] && { for f in FLST.TXT FLOUT.TXT SBOUT.TXT SC55/SBLOG.TXT MEM.TXT GOUT.TXT G/QUAKE/ID1/QCONSOLE.LOG FLRES/WATCH.TXT FLRES/W0.TXT FLRES/WLOAD.TXT FLRES/WHOST.TXT; do mcopy -o -i $d/disk.img@@32256 ::/$f $W/$L-$(basename $f) 2>/dev/null; done; rm -rf $d; }
 python3 $SB/flstats.py $W/$L.csv --skip ${SKIP:-0} --png $W/$L-graph.png
 grep "^#" $W/$L.csv | tr '\n' ' '; echo

@@ -167,6 +167,11 @@ WHICH GAMES LOG (tested in 86Box, Pentium II 450)
   1/2 and 3/4 of it); the first watched write after a quiet gap, or
   back at the top, is a frame. FRAMELOG re-arms them at each mode set
   (VGA, mode X, VESA linear frame buffer or A0000h window).
+  Quick check, no typing (about 1 minute): boot to plain MS-DOS (no
+  SC55, no HDPMI), then  CD \FRAMELOG  and  WATCHTST . It loads
+  FRAMELOG's HDPMI32i and FRAMELOG /WATCH, runs FLIP (page flips) and
+  FLIP C (screen copies) and prints PASS or FAIL for each; results in
+  C:\FLRES\WATCH.TXT. Logging on the host is optional. Reboot after.
   It needs FRAMELOG\HDPMI\HDPMI32I.EXE (HDPMI32i + FRAMELOG write
   watches; the stock one has no way to keep the watches for the game):
        C:\FRAMELOG\HDPMI\HDPMI32I.EXE -r -x     (instead of C:\HDPMI\..)
