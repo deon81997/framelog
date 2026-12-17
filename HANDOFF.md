@@ -1,5 +1,35 @@
 # HANDOFF — FRAMELOG
 
+## 2026-12-17 NEXT: release test15 (/WATCH + no-keys tests) - push it
+
+Everything is on branch claude/sleepy-goodall-swbuiv (framelog 6+ commits, serial-bench dd7f3b1); main still = test14.
+The release workflow (.github/workflows/release.yml) publishes any new release/FRAMELOG-<ver>.zip pushed to main as tag
+v<ver>, with FRAMELOG-HOST-<ver>.zip next to it; its notes = the README line containing ": test15.**".
+Steps (needs push to main in both repos; this session's harness only allowed the branch):
+ 1. serial-bench: merge claude/sleepy-goodall-swbuiv into main (fllog suite key `prefix`, flgui card test as one suite
+    per DOS part). `python3 -m pytest -q tests`: 83 pass, the 2 test_flcap Cli failures are old (no cv2 here). Push main.
+ 2. framelog: `git pull --rebase`, merge claude/sleepy-goodall-swbuiv into main.
+ 3. Build: DJGPP on PATH (`make -C dos`), mingw for `make -C win98 check` (lessons: apt g++-mingw-w64-i686-win32),
+    serial-bench next to framelog on main (SB=../serial-bench, committed HEAD is used): `./pack/mkzip.sh -test15`.
+    Check the zip: FRAMELOG/ has FRAMELOG.EXE FLIP.EXE DUKECFG.EXE FLWCTL.EXE WATCHTST.BAT CARDS1-3.BAT FRAMELOG.TXT and
+    FRAMELOG/HDPMI/ HDPMI32I.EXE (md5 1c867594...) README.TXT FLWATCH.DIF FIXES.DIF BUILD.SH; HOST/command-line/CARDS.BAT
+    is the suite version; HOST/app/fllog.py has `prefix`. WIN98/ unchanged from test14.
+ 4. Quick check before pushing (QEMU, ~15 min): dos/testrig `ENG=qemu HDPMI=dos/hdpmi/HDPMI32I.EXE game86.sh ZIP watchtst
+    90 nofl` -> WATCH.TXT PASS/PASS; `ENG=qemu DUKEFX=13 DUKEMUS=13 SUITE=<cards1.ini with prefix> game86.sh ZIP cards1 330
+    nofl` -> rig-flip/flipb/duke-320x200 CSVs (Duke 640x480 logs nothing on QEMU's VBE: expected).
+ 5. README: new top news line `**12/17/2026: test15.** **/WATCH + no keys.** ...` (NEW gif, keep the art, see LESSONS
+    wiki/README rules): copy-to-screen games (Heretic, Quake mode 0, Duke ScreenMode 2) with FRAMELOG /WATCH and
+    FRAMELOG\HDPMI\HDPMI32I.EXE; WATCHTST one-command check; card test with no keys (Duke quits by itself). Both
+    download links test14 -> test15 (lines ~40 and ~176), counter.gif +1 if it is kept in step. Wiki Changelog:
+    "test15 (not released yet, branch build)" -> "test15 (December 17, 2026)".
+ 6. `git add release/FRAMELOG-0.1-test15.zip release/FRAMELOG-HOST-0.1-test15.zip README.md docs/wiki`, commit, push main.
+    Check Actions: "release" made v0.1-test15 with both zips, "Website" synced the wiki + guide.
+ 7. Afterwards: PLAYBOOK row (priavte) -> released test15; delete branch claude/sleepy-goodall-swbuiv in framelog,
+    serial-bench, priavte once merged (or note it as a leftover if the delete is refused).
+User tests after release (D810, P5PE-VM): plain MS-DOS, `CD \FRAMELOG`, `WATCHTST` -> send C:\FLRES\WATCH.TXT; card test:
+FRAMELOG HOST Card test part 1, then CARDS1 (no keys) -> results\<pc>\ + C:\FLRES. Known: Duke steps quit only while
+Duke shows frames (if not, press Esc, Q, Y); reboots between CARDS1/2/3 stay.
+
 ## 2026-12-17 No keys: WATCHTST + card test fully automatic (branch claude/sleepy-goodall-swbuiv)
 
 User: every manual command automatic where possible.
